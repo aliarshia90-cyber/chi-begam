@@ -39,7 +39,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Custom 3D Semi-Glassmorphic Icon System for «چی می‌گه؟».
+ * Custom 3D Semi-Glassmorphic Icon System for «هوش برنده» (Hoosh-e Barandeh).
  * Every icon renders multi-layered translucent glass bodies, soft drop shadows,
  * beveled specular highlights, and luminous rim borders directly in Canvas.
  */

@@ -55,7 +55,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: chi-begam-test-reports
+          name: hoosh-e-barandeh-test-reports
           path: app/build/reports/tests/
           if-no-files-found: ignore
           retention-days: 14
@@ -64,7 +64,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: chi-begam-debug-apk
+          name: hoosh-e-barandeh-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
