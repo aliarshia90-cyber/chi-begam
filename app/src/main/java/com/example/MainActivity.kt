@@ -54,6 +54,7 @@ import com.example.ui.components.GlassHomeIcon
 import com.example.ui.components.GlassProfileIcon
 import com.example.ui.components.GlassRewardsIcon
 import com.example.ui.components.GlassShopIcon
+import com.example.ui.screens.AboutScreen
 import com.example.ui.screens.CrosswordHubScreen
 import com.example.ui.screens.CrosswordPlayScreen
 import com.example.ui.screens.DecoderHubScreen
@@ -219,7 +220,8 @@ class MainActivity : ComponentActivity() {
                                                 onTypedAnswerChange = viewModel::onTypedAnswerChanged,
                                                 onSubmitAnswer = viewModel::submitAnswer,
                                                 onUseHint = viewModel::useHint,
-                                                onNextLevel = viewModel::startNextLevel
+                                                onNextLevel = viewModel::startNextLevel,
+                                                onStarRevealed = viewModel.audioManager::playStarEarned
                                             )
                                         } else {
                                             viewModel.selectTab(MainTab.HOME)
@@ -364,13 +366,21 @@ class MainActivity : ComponentActivity() {
                                         onMusicVolumeChange = viewModel::setMusicVolume,
                                         onSfxToggle = viewModel::toggleSfx,
                                         onSfxVolumeChange = viewModel::setSfxVolume,
+                                        onMasterMuteToggle = viewModel::toggleMasterMute,
                                         onVibrationToggle = viewModel::toggleVibration,
                                         onGraphicsChange = viewModel::setGraphicsQuality,
                                         onReduceAnimationsToggle = viewModel::toggleReduceAnimations,
                                         onFontScaleChange = viewModel::setFontScale,
                                         onShowTimerToggle = viewModel::toggleShowTimer,
                                         onNotificationsToggle = viewModel::toggleNotifications,
+                                        onOpenAbout = { viewModel.navigateTo(AppScreen.About) },
                                         onResetData = viewModel::resetAllGameData
+                                    )
+
+                                    AppScreen.About -> AboutScreen(
+                                        coins = uiState.saveData.coins,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) }
                                     )
                                 }
                             }

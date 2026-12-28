@@ -78,51 +78,37 @@ class CafeBazaarBillingManager(
         const val BAZAAR_PACKAGE_NAME = "com.farsitel.bazaar"
         const val BAZAAR_BILLING_ACTION = "ir.cafebazaar.pardakht.InAppBillingService.BIND"
 
-        const val SKU_COINS_100 = "chimeegay_coins_100"
+        // Primary configurable SKUs (register matching IDs in Cafe Bazaar Developer Panel)
         const val SKU_COINS_500 = "chimeegay_coins_500"
-        const val SKU_COINS_1200 = "chimeegay_coins_1200"
-        const val SKU_COINS_3000 = "chimeegay_coins_3000"
+        const val SKU_COINS_1000 = "chimeegay_coins_1000"
+        const val SKU_COINS_2000 = "chimeegay_coins_2000"
+
+        // Legacy SKU references preserved only for safe historical transaction parsing
         const val SKU_REMOVE_ADS = "chimeegay_remove_ads"
 
         val DEFAULT_CATALOG: List<StoreProduct> = listOf(
             StoreProduct(
-                sku = SKU_COINS_100,
-                titleFa = "بسته ۱۰۰ سکه",
-                descriptionFa = "مناسب برای شروع سریع و استفاده از راهنماها",
-                type = ProductType.CONSUMABLE_COINS,
-                coinAmount = 100
-            ),
-            StoreProduct(
                 sku = SKU_COINS_500,
                 titleFa = "بسته ۵۰۰ سکه",
-                descriptionFa = "انتخاب محبوب بازیکنان حرفه‌ای معماها",
+                descriptionFa = "شروع عالی برای باز کردن راهنماهای هوش و عبور از مراحل سخت",
                 type = ProductType.CONSUMABLE_COINS,
-                coinAmount = 500,
-                badgeFa = "محبوب"
+                coinAmount = 500
             ),
             StoreProduct(
-                sku = SKU_COINS_1200,
-                titleFa = "بسته ۱۲۰۰ سکه",
-                descriptionFa = "مناسب برای باز کردن راهنماهای جدول، پازل و رمزگشا",
+                sku = SKU_COINS_1000,
+                titleFa = "بسته ۱۰۰۰ سکه",
+                descriptionFa = "انتخاب پیشنهادی فروشگاه با ارزش عالی برای پیشرفت در تمام ۹ بازی",
                 type = ProductType.CONSUMABLE_COINS,
-                coinAmount = 1200,
-                badgeFa = "به‌صرفه"
+                coinAmount = 1000,
+                badgeFa = "پیشنهادی فروشگاه"
             ),
             StoreProduct(
-                sku = SKU_COINS_3000,
-                titleFa = "صندوقچه ۳۰۰۰ سکه",
-                descriptionFa = "بزرگ‌ترین بسته سکه برای فتح تمام ۹ بازی",
+                sku = SKU_COINS_2000,
+                titleFa = "بسته ۲۰۰۰ سکه",
+                descriptionFa = "مناسب برای معماچی‌های حرفه‌ای و تکمیل تمام مجموعه‌ها",
                 type = ProductType.CONSUMABLE_COINS,
-                coinAmount = 3000,
-                badgeFa = "طلایی"
-            ),
-            StoreProduct(
-                sku = SKU_REMOVE_ADS,
-                titleFa = "حذف همیشگی تبلیغات",
-                descriptionFa = "یک‌بار خرید دائمی • بازی بدون وقفه و کاملاً پاک (در نسخه متصل به تبلیغات فعال می‌شود)",
-                type = ProductType.NON_CONSUMABLE_REMOVE_ADS,
-                coinAmount = 0,
-                badgeFa = "دائمی"
+                coinAmount = 2000,
+                badgeFa = "بیشترین ظرفیت"
             )
         )
     }

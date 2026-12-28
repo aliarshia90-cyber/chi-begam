@@ -186,33 +186,36 @@ data class LevelData(
 enum class HintType(
     val titleFa: String,
     val shortTitleFa: String,
-    val descriptionFa: String,
-    val coinCost: Int
+    val descriptionFa: String
 ) {
     REVEAL_LETTER(
         titleFa = "نمایش یک حرف",
         shortTitleFa = "حرف کمکی",
-        descriptionFa = "یکی از خانه‌های خالی پاسخ را به صورت خودکار پر می‌کند.",
-        coinCost = CoinManager.COST_REVEAL_LETTER
+        descriptionFa = "یکی از خانه‌های خالی پاسخ را به صورت خودکار پر می‌کند."
     ),
     REMOVE_EXTRAS(
         titleFa = "حذف حروف اضافی",
         shortTitleFa = "حذف اضافی",
-        descriptionFa = "حروف اشتباه و اضافی صفحه‌کلید را کنار می‌زند.",
-        coinCost = CoinManager.COST_REMOVE_EXTRAS
+        descriptionFa = "حروف اشتباه و اضافی صفحه‌کلید را کنار می‌زند."
     ),
     SHOW_CLUE(
         titleFa = "نمایش سرنخ / تصویر",
         shortTitleFa = "سرنخ کمکی",
-        descriptionFa = "یک سرنخ یا تصویر کمکی جدید باز می‌کند.",
-        coinCost = CoinManager.COST_SHOW_CLUE
+        descriptionFa = "یک سرنخ یا تصویر کمکی جدید باز می‌کند."
     ),
     SKIP_LEVEL(
         titleFa = "رد کردن مرحله",
         shortTitleFa = "رد مرحله",
-        descriptionFa = "پاسخ درست را نشان می‌دهد و مرحله را تکمیل می‌کند.",
-        coinCost = CoinManager.COST_SKIP_LEVEL
-    )
+        descriptionFa = "پاسخ درست را نشان می‌دهد و مرحله را تکمیل می‌کند."
+    );
+
+    val coinCost: Int
+        get() = when (this) {
+            REVEAL_LETTER -> CoinManager.COST_REVEAL_LETTER
+            REMOVE_EXTRAS -> CoinManager.COST_REMOVE_EXTRAS
+            SHOW_CLUE -> CoinManager.COST_SHOW_CLUE
+            SKIP_LEVEL -> CoinManager.COST_SKIP_LEVEL
+        }
 }
 
 data class ShopBundle(
@@ -262,6 +265,7 @@ data class HintInventory(
 data class GameSettings(
     val musicEnabled: Boolean = true,
     val sfxEnabled: Boolean = true,
+    val masterMuted: Boolean = false,
     val vibrationEnabled: Boolean = true,
     val themeMode: ThemeMode = ThemeMode.DARK_GLASS,
     val musicVolume: Float = 0.55f,
@@ -286,7 +290,9 @@ data class GameStats(
     val triviaAnswered: Int = 0,
     val triviaCorrect: Int = 0,
     val triviaBestStreak: Int = 0,
-    val triviaBestScore: Int = 0
+    val triviaBestScore: Int = 0,
+    val currentWinStreak: Int = 0,
+    val bestWinStreak: Int = 0
 )
 
 data class SaveData(
@@ -315,13 +321,13 @@ data class SaveData(
     val stats: GameStats = GameStats()
 ) {
     val playerLevel: Int
-        get() = (xp / 250) + 1
+        get() = (xp / CoinManager.config.xpPerPlayerLevel) + 1
 
     val xpInCurrentLevel: Int
-        get() = xp % 250
+        get() = xp % CoinManager.config.xpPerPlayerLevel
 
     companion object {
-        const val CURRENT_SCHEMA_VERSION = 2
+        const val CURRENT_SCHEMA_VERSION = 3
     }
 }
 
@@ -340,6 +346,7 @@ sealed interface AppScreen {
     data object TriviaHub : AppScreen
     data class TriviaPlay(val category: PuzzleCategory?) : AppScreen
     data object Settings : AppScreen
+    data object About : AppScreen
 }
 
 data class LetterTile(

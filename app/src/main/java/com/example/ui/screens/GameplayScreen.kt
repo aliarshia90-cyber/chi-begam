@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.MonetizationOn
 import androidx.compose.material.icons.rounded.Spellcheck
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.TipsAndUpdates
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -49,6 +50,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -109,13 +111,24 @@ fun GameplayScreen(
     onTypedAnswerChange: (String) -> Unit,
     onSubmitAnswer: () -> Unit,
     onUseHint: (HintType) -> Unit,
-    onNextLevel: () -> Unit
+    onNextLevel: () -> Unit,
+    onStarRevealed: (Int) -> Unit = {}
 ) {
     BackHandler { onBack() }
 
     val level = gameplay.level
     val mode = level.mode
     var showHintSheet by remember { mutableStateOf(false) }
+    var pendingHintConfirm by remember { mutableStateOf<HintType?>(null) }
+
+    val requestHintWithConfirm: (HintType) -> Unit = { hintType ->
+        val owned = uiState.saveData.inventory.countOf(hintType)
+        if (owned > 0) {
+            onUseHint(hintType)
+        } else {
+            pendingHintConfirm = hintType
+        }
+    }
 
     val modeLevels = levelManager.levelsForMode(mode)
     val indexInMode = modeLevels.indexOfFirst { it.id == level.id }.let { if (it >= 0) it + 1 else 1 }
@@ -228,7 +241,7 @@ fun GameplayScreen(
                                     visuals = level.visuals,
                                     bonusVisual = level.bonusVisual,
                                     bonusVisualUnlocked = gameplay.bonusVisualUnlocked,
-                                    onUnlockBonusClick = { onUseHint(HintType.SHOW_CLUE) }
+                                    onUnlockBonusClick = { requestHintWithConfirm(HintType.SHOW_CLUE) }
                                 )
                             }
 
@@ -291,7 +304,7 @@ fun GameplayScreen(
                                                     .heightIn(min = 48.dp)
                                                     .border(1.dp, borderCol, RoundedCornerShape(14.dp))
                                                     .clip(RoundedCornerShape(14.dp))
-                                                    .clickable { onUseHint(HintType.SHOW_CLUE) }
+                                                    .clickable { requestHintWithConfirm(HintType.SHOW_CLUE) }
                                                     .testTag("unlock_clue_button_${idx + 1}")
                                             ) {
                                                 Row(
@@ -501,7 +514,8 @@ fun GameplayScreen(
                 CelebrationOverlay(
                     victory = gameplay.victory,
                     onNextLevel = onNextLevel,
-                    onBackToLevels = onBack
+                    onBackToLevels = onBack,
+                    onStarRevealed = onStarRevealed
                 )
             }
         }
@@ -557,7 +571,7 @@ fun GameplayScreen(
                     ownedCount = uiState.saveData.inventory.countOf(HintType.REVEAL_LETTER),
                     onClick = {
                         showHintSheet = false
-                        onUseHint(HintType.REVEAL_LETTER)
+                        requestHintWithConfirm(HintType.REVEAL_LETTER)
                     }
                 )
                 HintOptionRow(
@@ -567,7 +581,7 @@ fun GameplayScreen(
                     ownedCount = uiState.saveData.inventory.countOf(HintType.REMOVE_EXTRAS),
                     onClick = {
                         showHintSheet = false
-                        onUseHint(HintType.REMOVE_EXTRAS)
+                        requestHintWithConfirm(HintType.REMOVE_EXTRAS)
                     }
                 )
                 HintOptionRow(
@@ -577,7 +591,7 @@ fun GameplayScreen(
                     ownedCount = uiState.saveData.inventory.countOf(HintType.SHOW_CLUE),
                     onClick = {
                         showHintSheet = false
-                        onUseHint(HintType.SHOW_CLUE)
+                        requestHintWithConfirm(HintType.SHOW_CLUE)
                     }
                 )
                 HintOptionRow(
@@ -587,11 +601,57 @@ fun GameplayScreen(
                     ownedCount = uiState.saveData.inventory.countOf(HintType.SKIP_LEVEL),
                     onClick = {
                         showHintSheet = false
-                        onUseHint(HintType.SKIP_LEVEL)
+                        requestHintWithConfirm(HintType.SKIP_LEVEL)
                     }
                 )
             }
         }
+    }
+
+    pendingHintConfirm?.let { hintType ->
+        val cost = hintType.coinCost
+        val currentCoins = uiState.saveData.coins
+        val remaining = (currentCoins - cost).coerceAtLeast(0)
+        val canAfford = currentCoins >= cost
+        AlertDialog(
+            onDismissRequest = { pendingHintConfirm = null },
+            title = {
+                Text(
+                    text = "تأیید استفاده از «${hintType.titleFa}»",
+                    fontFamily = EstedadFontFamily,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    text = if (canAfford) {
+                        "برای این راهنما ${PersianText.toPersianDigits(cost)} سکه از موجودی شما (${PersianText.toPersianDigits(currentCoins)} سکه) کسر می‌شود.\nموجودی باقی‌مانده: ${PersianText.toPersianDigits(remaining)} سکه."
+                    } else {
+                        "سکه کافی نیست! هزینه این راهنما ${PersianText.toPersianDigits(cost)} سکه است اما موجودی فعلی شما ${PersianText.toPersianDigits(currentCoins)} سکه است."
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingHintConfirm = null
+                        if (canAfford) onUseHint(hintType) else onShopClick()
+                    },
+                    modifier = Modifier.testTag("confirm_hint_spend_button")
+                ) {
+                    Text(
+                        text = if (canAfford) "تأیید و مصرف (${PersianText.toPersianDigits(cost)} سکه)" else "رفتن به فروشگاه",
+                        fontWeight = FontWeight.Bold,
+                        color = if (canAfford) CoinGoldDark else BrandCoral
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingHintConfirm = null }) {
+                    Text("انصراف")
+                }
+            }
+        )
     }
 }
 

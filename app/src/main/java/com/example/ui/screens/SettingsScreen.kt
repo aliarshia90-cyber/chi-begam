@@ -95,12 +95,14 @@ fun SettingsScreen(
     onMusicVolumeChange: (Float) -> Unit,
     onSfxToggle: (Boolean) -> Unit,
     onSfxVolumeChange: (Float) -> Unit,
+    onMasterMuteToggle: (Boolean) -> Unit = {},
     onVibrationToggle: (Boolean) -> Unit,
     onGraphicsChange: (GraphicsQuality) -> Unit,
     onReduceAnimationsToggle: (Boolean) -> Unit,
     onFontScaleChange: (Float) -> Unit,
     onShowTimerToggle: (Boolean) -> Unit,
     onNotificationsToggle: (Boolean) -> Unit,
+    onOpenAbout: () -> Unit = {},
     onResetData: () -> Unit
 ) {
     BackHandler(onBack = onBack)
@@ -274,8 +276,9 @@ fun SettingsScreen(
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SectionTitle(Icons.Rounded.MusicNote, "موسیقی چندصدایی و لرزش", LuminousTurquoise)
-                        ToggleRow(Icons.Rounded.MusicNote, "موسیقی پس‌زمینه ۹ فضایی", settings.musicEnabled, onMusicToggle)
-                        if (settings.musicEnabled) {
+                        ToggleRow(Icons.Rounded.VolumeUp, "قطع کامل همه صداها", settings.masterMuted, onMasterMuteToggle)
+                        ToggleRow(Icons.Rounded.MusicNote, "موسیقی پس‌زمینه ۹ فضایی", settings.musicEnabled && !settings.masterMuted, onMusicToggle)
+                        if (settings.musicEnabled && !settings.masterMuted) {
                             Text(
                                 text = "حجم موسیقی: ${PersianText.toPersianDigits((settings.musicVolume * 100).toInt())}٪",
                                 style = NumericSemiBoldStyle.copy(fontSize = 12.sp),
@@ -341,11 +344,10 @@ fun SettingsScreen(
                             infoDialogTitle = "حریم خصوصی"
                             infoDialogBody = "بازی «چی می‌گه؟» کاملاً آفلاین اجرا می‌شود و هیچ اطلاعات شخصی، مخاطبین یا موقعیت مکانی شما را جمع‌آوری یا ارسال نمی‌کند."
                         }
-                        InfoRow(Icons.Rounded.SupportAgent, "پشتیبانی و کافه‌بازار") {
-                            infoDialogTitle = "پشتیبانی"
-                            infoDialogBody = "برای فعال‌سازی پرداخت واقعی کافه‌بازار در نسخه انتشار، کافی است شناسه‌های محصول را در پنل توسعه‌دهندگان کافه‌بازار ثبت و کلید عمومی RSA خود را متصل کنید."
+                        InfoRow(Icons.Rounded.Info, "درباره بازی و ارتباط با ما") {
+                            onOpenAbout()
                         }
-                        InfoRow(Icons.Rounded.Info, "نسخه برنامه: ${PersianText.toPersianDigits(BuildConfig.VERSION_NAME)} (Glass Edition)") {
+                        InfoRow(Icons.Rounded.SupportAgent, "نسخه برنامه: ${PersianText.toPersianDigits(BuildConfig.VERSION_NAME)} (Glass Edition)") {
                             infoDialogTitle = "درباره نسخه"
                             infoDialogBody = "چی می‌گه؟ نسخه ${BuildConfig.VERSION_NAME} • طراحی Premium Glassmorphism با فونت‌های Estedad Bold و Vazirmatn • موتور صوتی چندصدایی آفلاین."
                         }

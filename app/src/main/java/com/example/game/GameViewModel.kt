@@ -15,6 +15,10 @@ data class VictoryInfo(
     val rewardEarned: Int,
     val stars: Int,
     val score: Int,
+    val xpEarned: Int = 0,
+    val streakBonusCoins: Int = 0,
+    val levelUpBonusCoins: Int = 0,
+    val leveledUp: Boolean = false,
     val wasAlreadyClaimed: Boolean,
     val wasSkipped: Boolean,
     val hasNextLevel: Boolean
@@ -34,6 +38,7 @@ data class GameplayState(
     val infoBanner: String? = null,
     val hintsUsedThisAttempt: Int = 0,
     val wrongAttemptsThisRun: Int = 0,
+    val startedAtMillis: Long = System.currentTimeMillis(),
     val victory: VictoryInfo? = null
 )
 
@@ -127,7 +132,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             AppScreen.MazeHub, is AppScreen.MazePlay -> MusicTheme.MAZE
             AppScreen.DecoderHub, is AppScreen.DecoderPlay -> MusicTheme.DECODER
             AppScreen.TriviaHub, is AppScreen.TriviaPlay -> MusicTheme.TRIVIA
-            AppScreen.Settings -> MusicTheme.HOME
+            AppScreen.Settings, AppScreen.About -> MusicTheme.HOME
         }
         audioManager.setTheme(theme)
     }
@@ -389,38 +394,74 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             gp.hintsUsedThisAttempt <= 1 && gp.wrongAttemptsThisRun <= 2 -> 2
             else -> 1
         }
-        val score = if (skipped) 0 else (100 + stars * 25 - gp.hintsUsedThisAttempt * 15).coerceAtLeast(50)
+        val elapsedSec = ((System.currentTimeMillis() - gp.startedAtMillis) / 1000L).toInt().coerceAtLeast(0)
+        val useTimeBonus = !skipped && state.saveData.settings.showTimer
+        val score = CoinManager.calculateLevelScore(
+            difficulty = level.difficulty,
+            hintsUsed = gp.hintsUsedThisAttempt,
+            wrongAttempts = gp.wrongAttemptsThisRun,
+            elapsedSec = elapsedSec,
+            useTimeBonus = useTimeBonus,
+            skipped = skipped
+        )
 
         val wasAlreadyClaimed: Boolean
         val rewardEarned: Int
+        val xpEarned: Int
+        val streakBonus: Int
+        val levelUpBonus: Int
+        val leveledUp: Boolean
         val updatedSave: SaveData
 
         if (level.isDaily) {
             val todayKey = levelManager.todayDateKey()
             wasAlreadyClaimed = state.saveData.completedDailyDates.contains(todayKey)
-            rewardEarned = if (skipped || wasAlreadyClaimed) 0 else level.reward
-            updatedSave = if (skipped) state.saveData else CoinManager.grantDailyReward(state.saveData, todayKey, level.reward).let {
-                it.copy(xp = it.xp + if (wasAlreadyClaimed) 0 else 80)
+            val baseDaily = if (skipped || wasAlreadyClaimed) 0 else level.reward
+            xpEarned = if (skipped || wasAlreadyClaimed) 0 else CoinManager.calculateLevelXp(level.difficulty, stars, gp.hintsUsedThisAttempt, state.saveData.stats.currentWinStreak, false)
+            val tempSave = if (skipped) state.saveData else CoinManager.grantDailyReward(state.saveData, todayKey, level.reward).let {
+                it.copy(xp = it.xp + xpEarned)
             }
+            val gainedLevels = (tempSave.playerLevel - prevLevel).coerceAtLeast(0)
+            leveledUp = gainedLevels > 0
+            levelUpBonus = gainedLevels * CoinManager.config.levelUpCoinBonus
+            streakBonus = 0
+            rewardEarned = baseDaily + levelUpBonus
+            updatedSave = if (levelUpBonus > 0) tempSave.copy(
+                coins = tempSave.coins + levelUpBonus,
+                stats = tempSave.stats.copy(totalCoinsEarned = tempSave.stats.totalCoinsEarned + levelUpBonus)
+            ) else tempSave
         } else {
             wasAlreadyClaimed = state.saveData.levelProgress[level.id]?.rewardClaimed == true
-            rewardEarned = if (skipped || wasAlreadyClaimed) 0 else level.reward
-            updatedSave = if (skipped) CoinManager.markLevelSkipped(state.saveData, level)
-            else CoinManager.grantLevelReward(state.saveData, level, stars, score, gp.hintsUsedThisAttempt)
+            if (skipped) {
+                updatedSave = CoinManager.markLevelSkipped(state.saveData, level)
+                rewardEarned = 0
+                xpEarned = 0
+                streakBonus = 0
+                levelUpBonus = 0
+                leveledUp = false
+            } else {
+                val breakdown = CoinManager.grantLevelRewardDetailed(state.saveData, level, stars, score, gp.hintsUsedThisAttempt)
+                updatedSave = breakdown.saveData
+                rewardEarned = breakdown.totalCoinsEarned
+                xpEarned = breakdown.xpEarned
+                streakBonus = breakdown.streakBonusCoins
+                levelUpBonus = breakdown.levelUpBonusCoins
+                leveledUp = breakdown.leveledUp
+            }
         }
 
         saveManager.save(updatedSave)
         audioManager.setTheme(MusicTheme.VICTORY)
         audioManager.playCorrect()
-        if (updatedSave.playerLevel > prevLevel) {
+        if (leveledUp) {
             viewModelScope.launch {
-                delay(320L)
+                delay(380L)
                 audioManager.playLevelUp()
-                showToast("تبریک! به سطح ${PersianText.toPersianDigits(updatedSave.playerLevel)} رسیدید!", isError = false)
+                showToast("تبریک! به سطح ${PersianText.toPersianDigits(updatedSave.playerLevel)} رسیدید (+${PersianText.toPersianDigits(levelUpBonus)} سکه)!", isError = false)
             }
         } else if (rewardEarned > 0) {
             viewModelScope.launch {
-                delay(280L)
+                delay(320L)
                 audioManager.playCoin()
             }
         }
@@ -433,7 +474,19 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 dailyCompletedToday = updatedSave.completedDailyDates.contains(todayKey),
                 gameplay = gp.copy(
                     wrongMessage = null,
-                    victory = VictoryInfo(level, rewardEarned, stars, score, wasAlreadyClaimed, skipped, hasNext)
+                    victory = VictoryInfo(
+                        level = level,
+                        rewardEarned = rewardEarned,
+                        stars = stars,
+                        score = score,
+                        xpEarned = xpEarned,
+                        streakBonusCoins = streakBonus,
+                        levelUpBonusCoins = levelUpBonus,
+                        leveledUp = leveledUp,
+                        wasAlreadyClaimed = wasAlreadyClaimed,
+                        wasSkipped = skipped,
+                        hasNextLevel = hasNext
+                    )
                 )
             )
         }
@@ -693,12 +746,19 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun persistWithLevelUpCheck(updated: SaveData, prevLevel: Int, coinGain: Int, msg: String) {
-        saveManager.save(updated)
-        _uiState.update { it.copy(saveData = updated) }
-        audioManager.playCorrect()
-        if (updated.playerLevel > prevLevel) {
+        val finalSave = if (updated.playerLevel > prevLevel) {
+            val bonus = (updated.playerLevel - prevLevel) * CoinManager.config.levelUpCoinBonus
+            updated.copy(
+                coins = updated.coins + bonus,
+                stats = updated.stats.copy(totalCoinsEarned = updated.stats.totalCoinsEarned + bonus)
+            )
+        } else updated
+        saveManager.save(finalSave)
+        _uiState.update { it.copy(saveData = finalSave) }
+        audioManager.playPuzzleComplete()
+        if (finalSave.playerLevel > prevLevel) {
             audioManager.playLevelUp()
-            showToast("$msg • ارتقا به سطح ${PersianText.toPersianDigits(updated.playerLevel)}!", isError = false)
+            showToast("$msg • ارتقا به سطح ${PersianText.toPersianDigits(finalSave.playerLevel)}!", isError = false)
         } else if (coinGain > 0) {
             audioManager.playCoin()
             showToast("$msg (+${PersianText.toPersianDigits(coinGain)} سکه)", isError = false)
@@ -865,7 +925,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
             is HintManager.PurchaseResult.Success -> {
                 saveManager.save(result.updatedSave)
-                audioManager.playCoin()
+                audioManager.playPurchaseSuccess()
                 _uiState.update { it.copy(saveData = result.updatedSave) }
                 showToast(successMsg, isError = false)
             }
@@ -876,6 +936,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun toggleMusic(enabled: Boolean) { updateSettings { it.copy(musicEnabled = enabled) }; if (enabled) audioManager.playButtonClick() }
     fun toggleSfx(enabled: Boolean) { updateSettings { it.copy(sfxEnabled = enabled) }; if (enabled) audioManager.playButtonClick() }
+    fun toggleMasterMute(muted: Boolean) { updateSettings { it.copy(masterMuted = muted) }; if (!muted) audioManager.playButtonClick() }
     fun toggleVibration(enabled: Boolean) { updateSettings { it.copy(vibrationEnabled = enabled) }; audioManager.playButtonClick() }
     fun setMusicVolume(volume: Float) = updateSettings { it.copy(musicVolume = volume.coerceIn(0f, 1f)) }
     fun setSfxVolume(volume: Float) = updateSettings { it.copy(sfxVolume = volume.coerceIn(0f, 1f)) }

@@ -207,13 +207,16 @@ fun ShopScreen(
                         itemsIndexed(storeProducts, key = { _, p -> p.sku }) { index, product ->
                             val isRemoveAds = product.type == ProductType.NON_CONSUMABLE_REMOVE_ADS
                             val owned = isRemoveAds && saveData.adsRemoved
-                            val coinBadgeSize = (32 + (index.coerceAtMost(3) * 4)).dp
+                            val isRecommended = product.sku == com.example.game.CafeBazaarBillingManager.SKU_COINS_1000
+                            val coinBadgeSize = if (isRecommended) 42.dp else (32 + (index.coerceAtMost(2) * 5)).dp
                             GlassCard(
                                 borderColor = when {
                                     owned -> SuccessGreen
-                                    product.badgeFa != null -> PremiumGold.copy(alpha = 0.80f)
+                                    isRecommended -> PremiumGold
+                                    product.badgeFa != null -> LuminousTurquoise.copy(alpha = 0.72f)
                                     else -> null
                                 },
+                                backgroundColor = if (isRecommended) PremiumGold.copy(alpha = 0.14f) else null,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .testTag("bazaar_sku_${product.sku}")
@@ -274,9 +277,9 @@ fun ShopScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                         Text(
-                                            text = product.dynamicPriceText ?: "قیمت زنده از کافه‌بازار",
+                                            text = product.dynamicPriceText ?: "قیمت زنده پس از اتصال به کافه‌بازار",
                                             style = NumericSemiBoldStyle.copy(fontSize = 12.sp),
-                                            color = LuminousTurquoise
+                                            color = if (isRecommended) PremiumGold else LuminousTurquoise
                                         )
                                     }
                                     ChunkyButton(

@@ -22,7 +22,22 @@ class SaveManager(
         return try {
             when {
                 saveFile.exists() && saveFile.length() > 0L -> {
-                    parseJson(saveFile.readText(Charsets.UTF_8))
+                    val raw = saveFile.readText(Charsets.UTF_8)
+                    val parsed = parseJson(raw)
+                    if (parsed.schemaVersion < SaveData.CURRENT_SCHEMA_VERSION) {
+                        val backupFile = File(saveFile.parentFile, "chimeegay_save_v${parsed.schemaVersion}.bak.json")
+                        if (!backupFile.exists()) {
+                            try {
+                                backupFile.writeText(raw, Charsets.UTF_8)
+                            } catch (_: Exception) {
+                            }
+                        }
+                        val migrated = parsed.copy(schemaVersion = SaveData.CURRENT_SCHEMA_VERSION)
+                        save(migrated)
+                        migrated
+                    } else {
+                        parsed
+                    }
                 }
                 legacyV1File != null && legacyV1File.exists() && legacyV1File.length() > 0L -> {
                     // Phase 1: Backup v1 before migrating seamlessly to v2
@@ -145,6 +160,7 @@ class SaveManager(
                 JSONObject().apply {
                     put("musicEnabled", data.settings.musicEnabled)
                     put("sfxEnabled", data.settings.sfxEnabled)
+                    put("masterMuted", data.settings.masterMuted)
                     put("vibrationEnabled", data.settings.vibrationEnabled)
                     put("themeMode", data.settings.themeMode.name)
                     put("musicVolume", data.settings.musicVolume.toDouble())
@@ -173,6 +189,8 @@ class SaveManager(
                     put("triviaCorrect", data.stats.triviaCorrect.coerceAtLeast(0))
                     put("triviaBestStreak", data.stats.triviaBestStreak.coerceAtLeast(0))
                     put("triviaBestScore", data.stats.triviaBestScore.coerceAtLeast(0))
+                    put("currentWinStreak", data.stats.currentWinStreak.coerceAtLeast(0))
+                    put("bestWinStreak", data.stats.bestWinStreak.coerceAtLeast(0))
                 }
             )
             return root.toString()
@@ -254,6 +272,7 @@ class SaveManager(
             val settings = GameSettings(
                 musicEnabled = setObj?.optBoolean("musicEnabled", true) ?: true,
                 sfxEnabled = setObj?.optBoolean("sfxEnabled", true) ?: true,
+                masterMuted = setObj?.optBoolean("masterMuted", false) ?: false,
                 vibrationEnabled = setObj?.optBoolean("vibrationEnabled", true) ?: true,
                 themeMode = ThemeMode.fromLegacy(themeName),
                 musicVolume = (setObj?.optDouble("musicVolume", 0.55) ?: 0.55).toFloat().coerceIn(0f, 1f),
@@ -279,7 +298,9 @@ class SaveManager(
                 triviaAnswered = statsObj?.optInt("triviaAnswered", 0)?.coerceAtLeast(0) ?: 0,
                 triviaCorrect = statsObj?.optInt("triviaCorrect", 0)?.coerceAtLeast(0) ?: 0,
                 triviaBestStreak = statsObj?.optInt("triviaBestStreak", 0)?.coerceAtLeast(0) ?: 0,
-                triviaBestScore = statsObj?.optInt("triviaBestScore", 0)?.coerceAtLeast(0) ?: 0
+                triviaBestScore = statsObj?.optInt("triviaBestScore", 0)?.coerceAtLeast(0) ?: 0,
+                currentWinStreak = statsObj?.optInt("currentWinStreak", 0)?.coerceAtLeast(0) ?: 0,
+                bestWinStreak = statsObj?.optInt("bestWinStreak", 0)?.coerceAtLeast(0) ?: 0
             )
 
             return SaveData(

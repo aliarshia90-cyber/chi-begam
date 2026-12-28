@@ -191,38 +191,46 @@ class GameEngineTest {
         assertEquals(100, save.coins)
 
         save = CoinManager.grantLevelReward(save, level1, stars = 3, score = 175, hintsUsed = 0)
-        assertEquals(110, save.coins)
-        assertEquals(80, save.xp)
+        val expectedReward = CoinManager.balancedLevelCoins(level1.reward, level1.difficulty, 0)
+        val expectedXp = CoinManager.calculateLevelXp(level1.difficulty, 3, 0, 1, false)
+        assertEquals(100 + expectedReward, save.coins)
+        assertEquals(expectedXp, save.xp)
         assertEquals(1, save.stats.totalNoHintWins)
+        assertEquals(1, save.stats.currentWinStreak)
 
         // Replaying same level must NOT grant duplicate coins or XP
         save = CoinManager.grantLevelReward(save, level1, stars = 3, score = 175, hintsUsed = 0)
-        assertEquals(110, save.coins)
-        assertEquals(80, save.xp)
+        assertEquals(100 + expectedReward, save.coins)
+        assertEquals(expectedXp, save.xp)
 
-        save = CoinManager.grantDailyReward(save, "2026-12-27", 20)
-        assertEquals(130, save.coins)
-        save = CoinManager.grantDailyReward(save, "2026-12-27", 20)
-        assertEquals(130, save.coins)
+        val afterDaily = CoinManager.grantDailyReward(save, "2026-12-27", 20)
+        assertEquals(save.coins + 20, afterDaily.coins)
+        val afterDailyAgain = CoinManager.grantDailyReward(afterDaily, "2026-12-27", 20)
+        assertEquals(afterDaily.coins, afterDailyAgain.coins)
 
-        assertNull(CoinManager.spend(save.coins, 500))
-        assertEquals(130, save.coins)
+        assertNull(CoinManager.spend(afterDailyAgain.coins, 500))
+
+        // Reduced hint costs check
+        assertEquals(5, HintType.REVEAL_LETTER.coinCost)
+        assertEquals(8, HintType.REMOVE_EXTRAS.coinCost)
+        assertEquals(10, HintType.SHOW_CLUE.coinCost)
+        assertEquals(20, HintType.SKIP_LEVEL.coinCost)
 
         // Default inventory grants 2 free revealLetter hints
-        val useReveal = HintManager.acquireHint(save, HintType.REVEAL_LETTER)
+        val useReveal = HintManager.acquireHint(afterDailyAgain, HintType.REVEAL_LETTER)
         val okReveal = useReveal as HintManager.PurchaseResult.Success
         assertTrue(okReveal.usedInventory)
-        assertEquals(130, okReveal.updatedSave.coins)
+        assertEquals(afterDailyAgain.coins, okReveal.updatedSave.coins)
 
         val useReveal2 = HintManager.acquireHint(okReveal.updatedSave, HintType.REVEAL_LETTER)
         val okReveal2 = useReveal2 as HintManager.PurchaseResult.Success
         assertTrue(okReveal2.usedInventory)
-        assertEquals(130, okReveal2.updatedSave.coins)
+        assertEquals(afterDailyAgain.coins, okReveal2.updatedSave.coins)
 
         val useReveal3 = HintManager.acquireHint(okReveal2.updatedSave, HintType.REVEAL_LETTER)
         val okReveal3 = useReveal3 as HintManager.PurchaseResult.Success
         assertFalse(okReveal3.usedInventory)
-        assertEquals(115, okReveal3.updatedSave.coins)
+        assertEquals(afterDailyAgain.coins - 5, okReveal3.updatedSave.coins)
     }
 
     @Test
@@ -257,8 +265,10 @@ class GameEngineTest {
     @Test
     fun verifyBillingManagerNeverFakesPurchases() {
         val billing = CafeBazaarBillingManager(context)
+        assertEquals(3, billing.products.size)
+        assertEquals(listOf(500, 1000, 2000), billing.products.map { it.coinAmount })
         billing.connect()
-        val outcome = billing.launchPurchase(CafeBazaarBillingManager.SKU_COINS_100, emptySet())
+        val outcome = billing.launchPurchase(CafeBazaarBillingManager.SKU_COINS_1000, emptySet())
         assertTrue(
             "Disconnected billing MUST return Unavailable, never fake Success!",
             outcome is BillingPurchaseOutcome.Unavailable

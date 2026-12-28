@@ -134,12 +134,13 @@ class AudioManager(context: Context) {
     }
 
     fun applySettings(settings: GameSettings) {
-        sfxEnabled = settings.sfxEnabled
+        val masterOff = settings.masterMuted
+        sfxEnabled = settings.sfxEnabled && !masterOff
         vibrationEnabled = settings.vibrationEnabled
-        musicVolume = settings.musicVolume.coerceIn(0f, 1f)
-        sfxVolume = settings.sfxVolume.coerceIn(0f, 1f)
+        musicVolume = if (masterOff) 0f else settings.musicVolume.coerceIn(0f, 1f)
+        sfxVolume = if (masterOff) 0f else settings.sfxVolume.coerceIn(0f, 1f)
         val wasMusicOn = musicEnabled
-        musicEnabled = settings.musicEnabled
+        musicEnabled = settings.musicEnabled && !masterOff
         if (musicEnabled && musicVolume > 0.01f && !wasMusicOn) {
             startBackgroundMusic()
         } else if (!musicEnabled || musicVolume <= 0.01f) {
@@ -286,6 +287,53 @@ class AudioManager(context: Context) {
                     synthesizeChime(659.25, 85, sfxAmp(0.23f), 0.36),
                     synthesizeChime(783.99, 90, sfxAmp(0.24f), 0.38),
                     synthesizeChord(doubleArrayOf(1046.50, 1318.51, 1567.98), 290, sfxAmp(0.25f))
+                )
+            )
+        }
+    }
+
+    fun playStarEarned(starIndex: Int) {
+        vibrate(18L)
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        val freq = when (starIndex.coerceIn(1, 3)) {
+            1 -> 659.25
+            2 -> 880.0
+            else -> 1174.66
+        }
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(freq, 95, sfxAmp(0.22f), 0.42),
+                    synthesizeChime(freq * 1.25, 135, sfxAmp(0.18f), 0.38)
+                )
+            )
+        }
+    }
+
+    fun playPurchaseSuccess() {
+        vibratePattern(longArrayOf(0L, 28L, 35L, 48L))
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(587.33, 75, sfxAmp(0.20f), 0.36),
+                    synthesizeChime(880.0, 80, sfxAmp(0.22f), 0.40),
+                    synthesizeChord(doubleArrayOf(1174.66, 1479.98, 1760.0), 280, sfxAmp(0.24f))
+                )
+            )
+        }
+    }
+
+    fun playPuzzleComplete() {
+        vibratePattern(longArrayOf(0L, 35L, 40L, 65L))
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(440.0, 80, sfxAmp(0.20f), 0.30),
+                    synthesizeChime(554.37, 80, sfxAmp(0.21f), 0.34),
+                    synthesizeChime(659.25, 85, sfxAmp(0.22f), 0.36),
+                    synthesizeChord(doubleArrayOf(880.0, 1108.73, 1318.51), 340, sfxAmp(0.25f))
                 )
             )
         }

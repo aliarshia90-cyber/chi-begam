@@ -228,6 +228,7 @@ fun DecoderPlayScreen(
     var showHint by remember(level.id) { mutableStateOf(false) }
     var solved by remember(level.id) { mutableStateOf(false) }
     val tier = DifficultyTier.fromLevel(level.difficulty)
+    val visual = com.example.ui.theme.LocalVisualConfig.current
 
     WarmCartoonBackground(accentBlob = ModeDecoderEmerald) {
         Column(modifier = Modifier.fillMaxSize()) {
