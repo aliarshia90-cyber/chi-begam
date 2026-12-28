@@ -1,0 +1,1034 @@
+[
+  {
+    "id": 1, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 1,
+    "question": "حروف را کنار هم بچینید: یعنی همه چیز آرام و بی‌دردسر است.",
+    "answer": "آب از آب",
+    "alternatives": ["اب از اب"],
+    "clues": ["عبارتی بسیار کوتاه با یک کلمه تکراری درباره مایع حیات.", "در ادامه آن می‌گویند: تکان نخورد.", "شروع ضرب‌المثل معروف برای آرامش کامل است."],
+    "reward": 10
+  },
+  {
+    "id": 2, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 1,
+    "question": "کسی که بسیار مهربان و ساده است:",
+    "answer": "دل نازک",
+    "alternatives": ["دلنازک"],
+    "clues": ["یک عضو احساسی + صفت ظرافت.", "زود می‌رنجد یا اشکش درمی‌آید.", "مخالف دل‌سنگ و بی‌احساس است."],
+    "reward": 10
+  },
+  {
+    "id": 3, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 1,
+    "question": "شخصی که بی‌نهایت باهوش و زیرک است:",
+    "answer": "تیر خلاص",
+    "alternatives": [],
+    "clues": ["معمولاً برای حرف یا ضربه آخر به کار می‌رود.", "دو کلمه است؛ اولی وسیله کمان یا تفنگ.", "وقتی بحثی تمام می‌شود می‌گویند ... را زد."],
+    "reward": 10
+  },
+  {
+    "id": 4, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 1,
+    "question": "وقتی دو نفر با هم کاملاً شبیه یا موافق باشند:",
+    "answer": "یک رنگ",
+    "alternatives": ["یکرنگ"],
+    "clues": ["دوست واقعی باید چنین باشد.", "عدد یک + ویژگی ظاهری چیزها.", "نقطه مقابل دورو و ریاکار است."],
+    "reward": 10
+  },
+  {
+    "id": 5, "mode": "HIDDEN_LETTERS", "category": "GENERAL", "difficulty": 1,
+    "question": "مهم‌ترین شب جشن آغاز زمستان در فرهنگ ایرانی:",
+    "answer": "شب یلدا",
+    "alternatives": ["شب چله"],
+    "clues": ["انار و هندوانه و حافظ خوانی در این شب مرسوم است.", "طولانی‌ترین شب سال است.", "اولین کلمه «شب» است."],
+    "reward": 10
+  },
+  {
+    "id": 6, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 1,
+    "question": "وقتی کاری بسیار آسان و بی‌زحمت باشد:",
+    "answer": "آب خوردن",
+    "alternatives": ["اب خوردن"],
+    "clues": ["می‌گویند مثل ... است!", "کاری که روزی بارها بدون زحمت انجام می‌دهی.", "یک نوشیدنی ساده + مصدر آن."],
+    "reward": 10
+  },
+  {
+    "id": 7, "mode": "HIDDEN_LETTERS", "category": "HUMOR", "difficulty": 1,
+    "question": "وقتی کسی با عجله بدون فکر حرفی می‌زند:",
+    "answer": "سوتی دادن",
+    "alternatives": [],
+    "clues": ["اصطلاحی بامزه و بسیار رایج بین دوستان.", "وقتی همه از حرف اشتباهی می‌خندند!", "کلمه دوم «دادن» است."],
+    "reward": 10
+  },
+  {
+    "id": 8, "mode": "HIDDEN_LETTERS", "category": "GENERAL", "difficulty": 1,
+    "question": "پایتخت تاریخی و نصف جهان ایران:",
+    "answer": "اصفهان",
+    "alternatives": [],
+    "clues": ["میدان نقش جهان در آنجاست.", "پل خواجو و سی‌وسه‌پل را دارد.", "شهر گز و زاینده‌رود."],
+    "reward": 10
+  },
+  {
+    "id": 9, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 1,
+    "question": "عصبانی شدن و از کوره در رفتن به زبان روزمره:",
+    "answer": "جوش آوردن",
+    "alternatives": [],
+    "clues": ["شبیه اتفاقی که برای کتری روی شعله می‌افتد.", "کلمه دوم «آوردن» است.", "وقتی خیلی خشمگین شوی، از دستش ..."],
+    "reward": 10
+  },
+  {
+    "id": 10, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 1,
+    "question": "یعنی همه چیز دقیقاً مطابق میل پیش می‌رود:",
+    "answer": "رو به راه",
+    "alternatives": ["روبراه", "روبه راه"],
+    "clues": ["وقتی می‌پرسند اوضاع چطور است؟", "کلمه آخر «راه» است.", "یعنی مرتب و در مسیر درست."],
+    "reward": 10
+  },
+  {
+    "id": 11, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 2,
+    "question": "آدمی که ظاهرش آرام اما در باطن زیرک است:",
+    "answer": "گربه ملوس",
+    "alternatives": [],
+    "clues": ["یک حیوان خانگی ناز + صفت دوست‌داشتنی.", "در شوخی‌ها به آدم شیرین و تودار می‌گویند.", "میاو می‌کند!"],
+    "reward": 10
+  },
+  {
+    "id": 12, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 2,
+    "question": "دوست خوب و واقعی چه زمانی شناخته می‌شود؟",
+    "answer": "روز سختی",
+    "alternatives": ["روز تنگدستی"],
+    "clues": ["دوست در ... شناخته می‌شود.", "وقتی همه‌چیز آسان نیست.", "مخالف روز راحتی."],
+    "reward": 10
+  },
+  {
+    "id": 13, "mode": "HIDDEN_LETTERS", "category": "HUMOR", "difficulty": 2,
+    "question": "دلیل طنزآمیز همیشگی برای به هم ریختن همه چیز:",
+    "answer": "تقصیر من نیست",
+    "alternatives": [],
+    "clues": ["جمله‌ای سه کلمه‌ای برای فرار از مسئولیت!", "شروع آن با «تقصیر» است.", "آخر آن «نیست» است."],
+    "reward": 10
+  },
+  {
+    "id": 14, "mode": "HIDDEN_LETTERS", "category": "GENERAL", "difficulty": 2,
+    "question": "نام رسمی نوروز و جشن سیزده روز پس از آن:",
+    "answer": "روز طبیعت",
+    "alternatives": ["سیزده بدر"],
+    "clues": ["در این روز خانواده‌ها به پارک و دشت می‌روند.", "سبزه را گره می‌زنند.", "سیزدهم فروردین است."],
+    "reward": 10
+  },
+  {
+    "id": 15, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 2,
+    "question": "به کسی که رازدار نیست و حرف را پخش می‌کند می‌گویند:",
+    "answer": "دهن لق",
+    "alternatives": ["دهان لق"],
+    "clues": ["عضوی که با آن حرف می‌زنیم + صفت شُل و بی‌ثبات.", "هیچ رازی پیشش نمی‌ماند!", "کلمه دوم دو حرفی است."],
+    "reward": 10
+  },
+  {
+    "id": 16, "mode": "HIDDEN_LETTERS", "category": "LOGIC", "difficulty": 2,
+    "question": "هرچه بیشتر از آن برداری بزرگ‌تر می‌شود:",
+    "answer": "چاله",
+    "alternatives": ["گودال"],
+    "clues": ["در زمین یا خیابان هم ممکن است دیده شود.", "با بیل کندن درست می‌شود.", "پاسخ فقط یک کلمه چهار حرفی است."],
+    "reward": 10
+  },
+  {
+    "id": 17, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 2,
+    "question": "به کسی که همیشه بهانه می‌آورد چه می‌گویند؟",
+    "answer": "بهانه گیر",
+    "alternatives": ["بهانه جو"],
+    "clues": ["کلمه اول «بهانه» است.", "با هر چیزی مخالفت می‌کند.", "پسوند آن «گیر» است."],
+    "reward": 10
+  },
+  {
+    "id": 18, "mode": "HIDDEN_LETTERS", "category": "HUMOR", "difficulty": 2,
+    "question": "وضعیت کسی که بعد از ناهار سنگین خوابش می‌گیرد:",
+    "answer": "سنگین خواب",
+    "alternatives": ["خواب آلود"],
+    "clues": ["روی مبل لم می‌دهد و پلک‌هایش سنگین می‌شود.", "ربط مستقیم به چرت بعدازظهر دارد.", "کلمه دوم «خواب» است."],
+    "reward": 10
+  },
+  {
+    "id": 19, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 2,
+    "question": "دقیقاً به هدف زدن و کار بی‌نقص انجام دادن:",
+    "answer": "گل کاشتن",
+    "alternatives": [],
+    "clues": ["وقتی کارت عالی بوده، دوستانت تشویقت می‌کنند.", "انگار یک دانه زیبا در باغچه گذاشته‌ای!", "کلمه اول «گل» است."],
+    "reward": 10
+  },
+  {
+    "id": 20, "mode": "HIDDEN_LETTERS", "category": "GENERAL", "difficulty": 2,
+    "question": "ساز اصیل و زهی معروف در موسیقی سنتی ایران:",
+    "answer": "سنتور",
+    "alternatives": ["تار", "سه تار"],
+    "clues": ["با دو مضراب چوبی ظریف نواخته می‌شود.", "شکل آن ذوزنقه‌ای است.", "پاسخ پنج حرف دارد و با س شروع می‌شود."],
+    "reward": 10
+  },
+  {
+    "id": 21, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 3,
+    "question": "کنایه از کاری که فقط ظاهر زیبا دارد ولی بی‌فایده است:",
+    "answer": "پوسته خالی",
+    "alternatives": ["ظاهر خالی"],
+    "clues": ["درونش هیچ محتوایی ندارد.", "کلمه اول مثل پوست گردو است.", "کلمه دوم «خالی» است."],
+    "reward": 10
+  },
+  {
+    "id": 22, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 3,
+    "question": "وقتی کسی برای کار کوچکی جنجال بزرگی به پا کند:",
+    "answer": "قشقرق",
+    "alternatives": ["هیاهو"],
+    "clues": ["یک کلمه پنج حرفی پر از صدای ق و ش.", "معادل شلوغ‌کاری و دعوای شدید است.", "می‌گویند چه ... به پا کرده!"],
+    "reward": 10
+  },
+  {
+    "id": 23, "mode": "HIDDEN_LETTERS", "category": "LOGIC", "difficulty": 3,
+    "question": "مال توست اما دیگران بیشتر از تو صدایش می‌زنند:",
+    "answer": "نام تو",
+    "alternatives": ["اسم تو", "نامت", "اسمت"],
+    "clues": ["دو کلمه کوتاه است.", "روی شناسنامه و کارت ملی نوشته شده.", "دیگران برای صدا زدنت از آن استفاده می‌کنند."],
+    "reward": 10
+  },
+  {
+    "id": 24, "mode": "HIDDEN_LETTERS", "category": "HUMOR", "difficulty": 3,
+    "question": "وقتی آدم تمام پس‌اندازش را برای یک خرید خرج می‌کند:",
+    "answer": "جیب خالی",
+    "alternatives": [],
+    "clues": ["آدم‌های پز عالی معمولاً چنین وضعی دارند!", "در ضرب‌المثل همراه با پز عالی می‌آید.", "دو کلمه ساده؛ اولی محل نگهداری پول."],
+    "reward": 10
+  },
+  {
+    "id": 25, "mode": "HIDDEN_LETTERS", "category": "GENERAL", "difficulty": 3,
+    "question": "قله مرتفع و آتشفشانیِ خاموش در شمال ایران:",
+    "answer": "دماوند",
+    "alternatives": ["کوه دماوند"],
+    "clues": ["در رشته کوه البرز قرار دارد.", "بلندترین قله ایران و خاورمیانه.", "در شعر و اسطوره‌های ایرانی بسیار معروف است."],
+    "reward": 10
+  },
+  {
+    "id": 26, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 3,
+    "question": "یعنی حرف و نصیحت در دل او اثر نمی‌کند:",
+    "answer": "آب در هاون",
+    "alternatives": ["اب در هاون"],
+    "clues": ["کوبیدن آن هیچ نتیجه‌ای ندارد.", "یک مایع + یک ظرف قدیمی کوبیدن.", "در ادامه: کوبیدن!"],
+    "reward": 10
+  },
+  {
+    "id": 27, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 3,
+    "question": "وقتی آدم خیلی خوش‌شانس باشد و موفق شود:",
+    "answer": "گل آوردن",
+    "alternatives": ["شانس آوردن"],
+    "clues": ["معنای شیرینی دارد و مثل بردن در مسابقه است.", "کلمه اول «گل» است.", "در ورزش هم وقتی توپ به دروازه می‌رود."],
+    "reward": 10
+  },
+  {
+    "id": 28, "mode": "HIDDEN_LETTERS", "category": "LOGIC", "difficulty": 3,
+    "question": "هرگز خیس نمی‌شود حتی اگر باران ببارد:",
+    "answer": "سایه",
+    "alternatives": ["سایه تو"],
+    "clues": ["فقط در روشنایی دیده می‌شود.", "همیشه دنبال تو راه می‌آید.", "چهار حرف دارد و با س شروع می‌شود."],
+    "reward": 10
+  },
+  {
+    "id": 29, "mode": "HIDDEN_LETTERS", "category": "HUMOR", "difficulty": 3,
+    "question": "حس کسی که دوشنبه صبح باید زود بیدار شود:",
+    "answer": "بی حوصله",
+    "alternatives": ["بیحوصله"],
+    "clues": ["نیازمند یک لیوان چای پررنگ یا قهوه است!", "وقتی اصلا حوصله کار نداری.", "کلمه اول «بی» است."],
+    "reward": 10
+  },
+  {
+    "id": 30, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 3,
+    "question": "ارزش هر چیز وقتی معلوم می‌شود که آن را از دست بدهیم:",
+    "answer": "قدر عافیت",
+    "alternatives": [],
+    "clues": ["سعدی در شعر معروفش به آن اشاره کرده.", "کسی داند که به مصیبتی گرفتار آید.", "دو کلمه رسمی و زیبا."],
+    "reward": 10
+  },
+
+  {
+    "id": 31, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 1,
+    "question": "این تصویرها چه عبارتی را نشان می‌دهند؟",
+    "answer": "گل آفتابگردان",
+    "alternatives": ["آفتابگردان", "افتابگردان"],
+    "clues": ["گل زرد بزرگی که رو به خورشید می‌چرخد.", "ترکیبی از گل + خورشید.", "دانه آن از محبوب‌ترین آجیل‌های ایرانی است."],
+    "visuals": [
+      {"icon": "FLOWER", "label": "گل", "color": "#EC4899", "connector": "+"},
+      {"icon": "SUN", "label": "خورشید", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "COMPASS", "label": "چرخان رو به نور", "color": "#10B981"},
+    "reward": 10
+  },
+  {
+    "id": 32, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 1,
+    "question": "نام این خوراکی یا عبارت چیست؟",
+    "answer": "ماه عسل",
+    "alternatives": ["ماهعسل"],
+    "clues": ["سفر اول بعد از جشن ازدواج!", "ترکیبی از آسمان شب + خوراکی زنبور.", "کلمه اول «ماه» است."],
+    "visuals": [
+      {"icon": "MOON", "label": "ماه", "color": "#6366F1", "connector": "+"},
+      {"icon": "HONEY", "label": "شیرین", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "HEART", "label": "سفر عاشقانه", "color": "#EF4444"},
+    "reward": 10
+  },
+  {
+    "id": 33, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 1,
+    "question": "تصویرها به چه اصطلاحی اشاره دارند؟",
+    "answer": "چای نبات",
+    "alternatives": ["چای و نبات"],
+    "clues": ["نوشیدنی محبوب ایرانی برای آرامش و دل‌درد!", "فنجان داغ + شیرینی بلوری زرد.", "در مهمانی‌ها هم بسیار محبوب است."],
+    "visuals": [
+      {"icon": "TEA", "label": "فنجان داغ", "color": "#D97706", "connector": "+"},
+      {"icon": "DIAMOND", "label": "بلور شیرین", "color": "#FBBF24", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SPARKLE", "label": "درمان دل‌درد", "color": "#14B8A6"},
+    "reward": 10
+  },
+  {
+    "id": 34, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 1,
+    "question": "این دو نشانه کنار هم چه می‌شوند؟",
+    "answer": "رنگین کمان",
+    "alternatives": ["رنگینکمان"],
+    "clues": ["بعد از باران و تابش آفتاب در آسمان ظاهر می‌شود.", "هفت رنگ زیبا دارد.", "ترکیبی از رنگ + کمان."],
+    "visuals": [
+      {"icon": "RAIN", "label": "باران", "color": "#3B82F6", "connector": "+"},
+      {"icon": "SUN", "label": "آفتاب", "color": "#F59E0B", "connector": "="}
+    ],
+    "bonusVisual": {"icon": "PALETTE", "label": "هفت رنگ آسمان", "color": "#8B5CF6"},
+    "reward": 10
+  },
+  {
+    "id": 35, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 1,
+    "question": "نام این چیز خوشبو و قیمتی چیست؟",
+    "answer": "گلاب",
+    "alternatives": [],
+    "clues": ["سوغات معروف کاشان و قمصر.", "از تقطیر گل محمدی ساخته می‌شود.", "گل + آب!"],
+    "visuals": [
+      {"icon": "FLOWER", "label": "گل", "color": "#F43F5E", "connector": "+"},
+      {"icon": "WATER", "label": "آب", "color": "#0EA5E9", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "DROP_STAR", "label": "معطر کاشان", "color": "#EC4899"},
+    "reward": 10
+  },
+  {
+    "id": 36, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 1,
+    "question": "این ترکیب تصویری چه عبارتی را می‌سازد؟",
+    "answer": "دل دریا",
+    "alternatives": ["دردریا", "دریا دل"],
+    "clues": ["کنایه از آدم بسیار بخشنده و صبور.", "عضو محبت + آب پهناور.", "می‌گویند خیلی ... دارد."],
+    "visuals": [
+      {"icon": "HEART", "label": "دل", "color": "#EF4444", "connector": "+"},
+      {"icon": "WAVES", "label": "دریا", "color": "#0284C7", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SMILE", "label": "آدم بخشنده", "color": "#10B981"},
+    "reward": 10
+  },
+  {
+    "id": 37, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 1,
+    "question": "چه کسی یا چه چیزی از این دو نشانه ساخته می‌شود؟",
+    "answer": "ستاره دریایی",
+    "alternatives": [],
+    "clues": ["موجود پنج‌پر و بامزه در اقیانوس!", "در آسمان هم اسمش هست.", "ستاره + دریا."],
+    "visuals": [
+      {"icon": "STAR", "label": "ستاره", "color": "#EAB308", "connector": "+"},
+      {"icon": "WAVES", "label": "دریا", "color": "#06B6D4", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "FISH", "label": "زیستگاه اقیانوس", "color": "#2563EB"},
+    "reward": 10
+  },
+  {
+    "id": 38, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 1,
+    "question": "از این دو تصویر چه کلمه‌ای درمی‌آید؟",
+    "answer": "چشم نظر",
+    "alternatives": ["چشمنظر"],
+    "clues": ["آویز آبی‌رنگ سنتی برای دوری از بدی.", "مربوط به دیدن + نگاه.", "خیلی‌ها در خانه یا ماشین می‌آویزند."],
+    "visuals": [
+      {"icon": "EYE", "label": "چشم", "color": "#2563EB", "connector": "+"},
+      {"icon": "SHIELD", "label": "محافظ", "color": "#0EA5E9", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "DIAMOND", "label": "مهره آبی", "color": "#1D4ED8"},
+    "reward": 10
+  },
+  {
+    "id": 39, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 2,
+    "question": "نام این خوراکی یا ابزار آشنا چیست؟",
+    "answer": "آب گرمکن",
+    "alternatives": ["ابگرمکن"],
+    "clues": ["وسیله‌ای در خانه برای دوش گرفتن گرم.", "ترکیب آب + شعله آتش.", "در فصل زمستان خیلی عزیز است!"],
+    "visuals": [
+      {"icon": "WATER", "label": "آب", "color": "#0EA5E9", "connector": "+"},
+      {"icon": "FIRE", "label": "حرارت", "color": "#F97316", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "HOME", "label": "لوازم خانه", "color": "#64748B"},
+    "reward": 10
+  },
+  {
+    "id": 40, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 2,
+    "question": "این عبارت پرکاربرد فارسی چیست؟",
+    "answer": "شیر برنج",
+    "alternatives": [],
+    "clues": ["دسر سنتی سفید و خوشمزه با گلاب و دارچین.", "نوشیدنی سفید صبحانه + غله اصلی پلو.", "خیلی وقت‌ها با شیره یا مربا می‌خورند."],
+    "visuals": [
+      {"icon": "MILK", "label": "شیر", "color": "#64748B", "connector": "+"},
+      {"icon": "BOWL", "label": "دانه سفید", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "HONEY", "label": "دسر شیرین", "color": "#D97706"},
+    "reward": 10
+  },
+  {
+    "id": 41, "mode": "PICTURE_PHRASE", "category": "PROVERB", "difficulty": 2,
+    "question": "تصویرها کدام اصطلاح معروف را می‌گویند؟",
+    "answer": "وقت طلا",
+    "alternatives": ["وقت طلاست", "زمان طلا"],
+    "clues": ["یعنی زمان بسیار ارزشمند است.", "ساعت + فلز قیمتی زرد.", "مثل معروف: وقت ... است."],
+    "visuals": [
+      {"icon": "CLOCK", "label": "زمان", "color": "#6366F1", "connector": "="},
+      {"icon": "COIN", "label": "طلا", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "CROWN", "label": "بسیار باارزش", "color": "#D97706"},
+    "reward": 10
+  },
+  {
+    "id": 42, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 2,
+    "question": "چه پدیده یا اختراعی از این تصویرها می‌فهمی؟",
+    "answer": "کتابخانه",
+    "alternatives": ["کتاب خانه"],
+    "clues": ["جایی ساکت و پر از دانش.", "کتاب + خانه.", "همه‌جا باید سکوت رعایت شود!"],
+    "visuals": [
+      {"icon": "BOOK", "label": "کتاب", "color": "#8B5CF6", "connector": "+"},
+      {"icon": "HOME", "label": "خانه", "color": "#10B981", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "KEY", "label": "کلید دانش", "color": "#F59E0B"},
+    "reward": 10
+  },
+  {
+    "id": 43, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 2,
+    "question": "معنای این ترکیب دو تصویری چیست؟",
+    "answer": "قلب یخی",
+    "alternatives": ["دل یخی"],
+    "clues": ["کنایه از آدم بی‌احساس و سرد.", "دل + سرما و برف.", "نقطه مقابل دلگرم."],
+    "visuals": [
+      {"icon": "HEART", "label": "قلب", "color": "#EF4444", "connector": "+"},
+      {"icon": "SNOW", "label": "سرد", "color": "#38BDF8", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SHIELD", "label": "بی‌تفاوت", "color": "#64748B"},
+    "reward": 10
+  },
+  {
+    "id": 44, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 2,
+    "question": "نام این وسیله سفر چیست؟",
+    "answer": "کشتی بادبانی",
+    "alternatives": ["کشتی"],
+    "clues": ["روی موج‌های دریا با کمک باد حرکت می‌کند.", "دریا + پارچه بزرگ.", "سفری قدیمی روی آب."],
+    "visuals": [
+      {"icon": "SHIP", "label": "شناور", "color": "#0284C7", "connector": "+"},
+      {"icon": "WIND", "label": "باد", "color": "#14B8A6", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "ANCHOR", "label": "در بندر", "color": "#334155"},
+    "reward": 10
+  },
+  {
+    "id": 45, "mode": "PICTURE_PHRASE", "category": "PROVERB", "difficulty": 2,
+    "question": "این عبارت پرمعنی چیست؟",
+    "answer": "کلید قفل",
+    "alternatives": ["کلید موفقیت", "شاه کلید"],
+    "clues": ["هر مشکلی راه‌حلی دارد.", "دو وسیله فلزی که جفت هم هستند.", "با آن درهای بسته باز می‌شود."],
+    "visuals": [
+      {"icon": "KEY", "label": "کلید", "color": "#F59E0B", "connector": "→"},
+      {"icon": "LOCK", "label": "قفل", "color": "#64748B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SPARKLE", "label": "گشایش کار", "color": "#10B981"},
+    "reward": 10
+  },
+  {
+    "id": 46, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 2,
+    "question": "کدام گیاه یا میوه؟",
+    "answer": "درخت سیب",
+    "alternatives": [],
+    "clues": ["داستان کشف جاذبه با همین شروع شد!", "درخت + میوه گرد قرمز.", "نیوتن زیر آن نشسته بود."],
+    "visuals": [
+      {"icon": "TREE", "label": "درخت", "color": "#16A34A", "connector": "+"},
+      {"icon": "APPLE", "label": "سیب", "color": "#DC2626", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "BULB", "label": "ایده نیوتن", "color": "#F59E0B"},
+    "reward": 10
+  },
+  {
+    "id": 47, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 2,
+    "question": "این دو تصویر چه اصطلاحی را تداعی می‌کنند؟",
+    "answer": "چراغ راه",
+    "alternatives": ["فانوس راه"],
+    "clues": ["یعنی راهنما و الگو برای زندگی.", "نور + جاده.", "پدر و مادر و معلم خوب ... هستند."],
+    "visuals": [
+      {"icon": "BULB", "label": "چراغ", "color": "#EAB308", "connector": "+"},
+      {"icon": "ROAD", "label": "راه", "color": "#475569", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "COMPASS", "label": "هدایت", "color": "#0D9488"},
+    "reward": 10
+  },
+  {
+    "id": 48, "mode": "PICTURE_PHRASE", "category": "HUMOR", "difficulty": 3,
+    "question": "وقتی هوا و حال دلت با هم تضاد دارد:",
+    "answer": "باران شوق",
+    "alternatives": ["اشک شوق"],
+    "clues": ["گریه از شدت خوشحالی یا هیجان!", "قطره‌های آبی + لبخند بزرگ.", "لحظه موفقیت پیش می‌آید."],
+    "visuals": [
+      {"icon": "RAIN", "label": "اشک", "color": "#3B82F6", "connector": "+"},
+      {"icon": "SMILE", "label": "شادی", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "TROPHY", "label": "لحظه پیروزی", "color": "#EAB308"},
+    "reward": 10
+  },
+  {
+    "id": 49, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 3,
+    "question": "نام این شگفتی شبانه در آسمان:",
+    "answer": "شهاب سنگ",
+    "alternatives": ["شهابسنگ"],
+    "clues": ["تکه سنگی که از فضا به جو می‌افتد و می‌درخشد.", "ستاره سریع + آتش و سنگ.", "می‌گویند هنگام دیدنش آرزو کن!"],
+    "visuals": [
+      {"icon": "STAR", "label": "ستاره", "color": "#FBBF24", "connector": "+"},
+      {"icon": "FIRE", "label": "شعله", "color": "#EF4444", "connector": "+"},
+      {"icon": "MOUNTAIN", "label": "سنگ", "color": "#64748B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "NIGHT", "label": "آسمان شب", "color": "#312E81"},
+    "reward": 10
+  },
+  {
+    "id": 50, "mode": "PICTURE_PHRASE", "category": "PROVERB", "difficulty": 3,
+    "question": "این سه تصویر یادآور چه عبارت معروفی است؟",
+    "answer": "آب و آتش",
+    "alternatives": ["اب و اتش"],
+    "clues": ["کنایه از دو چیز کاملاً مخالف که کنار هم جمع نمی‌شوند.", "قطره آبی + شعله نارنجی.", "می‌گویند مثل ... هستند."],
+    "visuals": [
+      {"icon": "WATER", "label": "آب", "color": "#0284C7", "connector": "+"},
+      {"icon": "FIRE", "label": "آتش", "color": "#EA580C", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "BOLT", "label": "تضاد شدید", "color": "#7C3AED"},
+    "reward": 10
+  },
+  {
+    "id": 51, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 3,
+    "question": "این تصاویر چه سازه‌ای را نشان می‌دهند؟",
+    "answer": "فانوس دریایی",
+    "alternatives": [],
+    "clues": ["برج بلند کنار ساحل که راه کشتی‌ها را روشن می‌کند.", "نور در شب + دریا و کشتی.", "نگهبان ساحل در طوفان."],
+    "visuals": [
+      {"icon": "BULB", "label": "نور", "color": "#F59E0B", "connector": "+"},
+      {"icon": "WAVES", "label": "دریا", "color": "#0284C7", "connector": "+"},
+      {"icon": "SHIP", "label": "کشتی", "color": "#475569", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "ANCHOR", "label": "راهنمای ساحل", "color": "#0F766E"},
+    "reward": 10
+  },
+  {
+    "id": 52, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 3,
+    "question": "چیز زیبایی که در سختی پدیدار می‌شود:",
+    "answer": "گنج پنهان",
+    "alternatives": ["گنج مخفی"],
+    "clues": ["زیر زمین یا درون یک قفل پنهان است.", "سکه و تاج + قفل بسته.", "ارزشش تا پیدا نشود معلوم نیست."],
+    "visuals": [
+      {"icon": "COIN", "label": "ثروت", "color": "#F59E0B", "connector": "+"},
+      {"icon": "LOCK", "label": "پنهان", "color": "#475569", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "KEY", "label": "نیازمند جستجو", "color": "#8B5CF6"},
+    "reward": 10
+  },
+  {
+    "id": 53, "mode": "PICTURE_PHRASE", "category": "PROVERB", "difficulty": 3,
+    "question": "نماد صلح و پیام‌آور آرامش:",
+    "answer": "کبوتر صلح",
+    "alternatives": ["کبوتر سفید"],
+    "clues": ["پرنده‌ای که شاخه زیتون در منقار دارد.", "پرنده + برگ سبز.", "در نقاشی‌ها بسیار دیده می‌شود."],
+    "visuals": [
+      {"icon": "BIRD", "label": "پرنده", "color": "#38BDF8", "connector": "+"},
+      {"icon": "LEAF", "label": "شاخه سبز", "color": "#16A34A", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "HEART", "label": "آرامش و دوستی", "color": "#10B981"},
+    "reward": 10
+  },
+  {
+    "id": 54, "mode": "PICTURE_PHRASE", "category": "HUMOR", "difficulty": 3,
+    "question": "اتفاق شیرین وقتی اصلاً منتظرش نیستی:",
+    "answer": "هدیه غافلگیر",
+    "alternatives": ["سورپرایز", "هدیه ناگهانی"],
+    "clues": ["جعبه کادو + جرقه تعجب!", "معمولاً روز تولد رخ می‌دهد.", "آدم را از جا می‌پراند!"],
+    "visuals": [
+      {"icon": "GIFT", "label": "هدیه", "color": "#EC4899", "connector": "+"},
+      {"icon": "BOLT", "label": "ناگهانی", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SMILE", "label": "خوشحالی", "color": "#16A34A"},
+    "reward": 10
+  },
+  {
+    "id": 55, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 3,
+    "question": "معروف‌ترین نغمه صبحگاهی در فرهنگ شعر فارسی:",
+    "answer": "آواز بلبل",
+    "alternatives": ["گل و بلبل", "اواز بلبل"],
+    "clues": ["نت موسیقی + پرنده خوش‌خوان کنار گل.", "در اشعار حافظ و سعدی بارها آمده.", "کلمه اول «آواز» است."],
+    "visuals": [
+      {"icon": "MUSIC", "label": "آواز", "color": "#8B5CF6", "connector": "+"},
+      {"icon": "BIRD", "label": "پرنده", "color": "#0EA5E9", "connector": "+"},
+      {"icon": "FLOWER", "label": "گل", "color": "#F43F5E", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SUN", "label": "سحرگاه", "color": "#F59E0B"},
+    "reward": 10
+  },
+
+  {
+    "id": 56, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 1,
+    "question": "با سه سرنخ حدس بزنید این چیست؟",
+    "answer": "چتر",
+    "alternatives": ["چتر باران"],
+    "clues": ["در روزهای ابری همراه همیشگی مردم است.", "وقتی باز می‌شود مثل یک گنبد کوچک بالای سر قرار می‌گیرد.", "تو را از خیس شدن زیر باران نجات می‌دهد."],
+    "reward": 10
+  },
+  {
+    "id": 57, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 1,
+    "question": "با خواندن سرنخ‌ها پاسخ را پیدا کنید:",
+    "answer": "آینه",
+    "alternatives": ["اینه"],
+    "clues": ["بدون اینکه حرف بزند جواب همه‌چیز را می‌دهد.", "در خانه و حمام و خودرو دیده می‌شود.", "تصویر خودت را دقیقاً روبه‌رویت نشان می‌دهد."],
+    "reward": 10
+  },
+  {
+    "id": 58, "mode": "THREE_CLUES", "category": "PROVERB", "difficulty": 1,
+    "question": "این ضرب‌المثل کوتاه چه می‌گوید؟",
+    "answer": "نوش دارو",
+    "alternatives": ["نوشدارو"],
+    "clues": ["در داستان رستم و سهراب نامش خیلی معروف است.", "اگر دیر برسد دیگر هیچ فایده‌ای ندارد!", "کلمه معروف: ... بعد از مرگ سهراب."],
+    "reward": 10
+  },
+  {
+    "id": 59, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 1,
+    "question": "سرنخ‌ها به چه وسیله‌ای اشاره دارند؟",
+    "answer": "قطب نما",
+    "alternatives": ["قطبنما"],
+    "clues": ["همراه ضروری کوهنوردان و دریانوردان است.", "عقربه‌ای دارد که همیشه یک سمت را نشان می‌دهد.", "جهت شمال جغرافیایی را مشخص می‌کند."],
+    "reward": 10
+  },
+  {
+    "id": 60, "mode": "THREE_CLUES", "category": "LOGIC", "difficulty": 1,
+    "question": "معمای کلاسیک سه سرنخی:",
+    "answer": "شمع",
+    "alternatives": [],
+    "clues": ["وقتی جوان است قد بلندی دارد.", "وقتی پیر می‌شود قدش کوتاه‌تر می‌شود.", "روی کیک تولد هم فوتش می‌کنند!"],
+    "reward": 10
+  },
+  {
+    "id": 61, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 1,
+    "question": "کدام میوه خوشمزه ایرانی؟",
+    "answer": "انار",
+    "alternatives": [],
+    "clues": ["تاج کوچکی بالای سرش دارد.", "درونش پر از دانه‌های یاقوتی قرمز است.", "پای ثابت سفره شب یلدا."],
+    "reward": 10
+  },
+  {
+    "id": 62, "mode": "THREE_CLUES", "category": "IDIOM", "difficulty": 1,
+    "question": "چه اصطلاحی در مورد آدم مهربان است؟",
+    "answer": "نان و نمک",
+    "alternatives": ["نون و نمک"],
+    "clues": ["دو خوراکی بسیار ساده سر هر سفره.", "اگر با کسی بخوری، حرمت دوستی به وجود می‌آید.", "می‌گویند حق ... را نگه دار!"],
+    "reward": 10
+  },
+  {
+    "id": 63, "mode": "THREE_CLUES", "category": "HUMOR", "difficulty": 1,
+    "question": "پدیده آشنا در همه مهمانی‌های ایرانی:",
+    "answer": "تعارف",
+    "alternatives": ["تعارف کردن"],
+    "clues": ["گاهی باعث می‌شود سه‌بار از یک چیز رد کنی!", "می‌گویند بفرمایید اما تو اول می‌گویی نه ممنون.", "فرهنگ مودبانه و بامزه ایرانی‌ها."],
+    "reward": 10
+  },
+  {
+    "id": 64, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 2,
+    "question": "این مکان مشهور در شیراز چیست؟",
+    "answer": "تخت جمشید",
+    "alternatives": ["پرسپولیس"],
+    "clues": ["میراث باشکوه باستانی ایران و ثبت‌شده در یونسکو.", "در استان فارس و نزدیک شهر شیراز قرار دارد.", "پایتخت تشریفاتی هخامنشیان بوده است."],
+    "reward": 10
+  },
+  {
+    "id": 65, "mode": "THREE_CLUES", "category": "LOGIC", "difficulty": 2,
+    "question": "این چه چیزی است؟",
+    "answer": "ساعت",
+    "alternatives": [],
+    "clues": ["روی دیوار یا دور مچ دست بسته می‌شود.", "هم صورت دارد هم دو یا سه دست نازک.", "گذشت زمان را به ما نشان می‌دهد."],
+    "reward": 10
+  },
+  {
+    "id": 66, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 2,
+    "question": "نام این شاعر بزرگ ایرانی چیست؟",
+    "answer": "فردوسی",
+    "alternatives": ["ابوالقاسم فردوسی"],
+    "clues": ["در شهر توس زندگی می‌کرد و آرامگاهش آنجاست.", "سی سال برای زنده کردن زبان فارسی تلاش کرد.", "سراینده حماسه بزرگ شاهنامه."],
+    "reward": 10
+  },
+  {
+    "id": 67, "mode": "THREE_CLUES", "category": "IDIOM", "difficulty": 2,
+    "question": "کدام ویژگی یا اصطلاح است؟",
+    "answer": "هفت خوان",
+    "alternatives": ["هفتخان"],
+    "clues": ["نام مسیر بسیار دشوار و پر از آزمایش در شاهنامه.", "عدد مقدس هفت + یک کلمه قدیمی به معنای مرحله.", "برای هر کار سختی می‌گویند باید از ... گذشت!"],
+    "reward": 10
+  },
+  {
+    "id": 68, "mode": "THREE_CLUES", "category": "LOGIC", "difficulty": 2,
+    "question": "با سه سرنخ حدس بزنید:",
+    "answer": "حوله",
+    "alternatives": [],
+    "clues": ["در حمام یا کنار استخر پیدا می‌شود.", "هرچه بیشتر تو را خشک کند، خودش خیس‌تر می‌شود!", "بعد از شستن دست و صورت به کار می‌رود."],
+    "reward": 10
+  },
+  {
+    "id": 69, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 2,
+    "question": "نام این ادویه ارزشمند ایرانی چیست؟",
+    "answer": "زعفران",
+    "alternatives": [],
+    "clues": ["به آن «طلای سرخ» می‌گویند.", "بیشترین تولید آن در استان خراسان است.", "رنگ طلایی و عطر بی‌نظیر به برنج و شله‌زرد می‌دهد."],
+    "reward": 10
+  },
+  {
+    "id": 70, "mode": "THREE_CLUES", "category": "PROVERB", "difficulty": 2,
+    "question": "کدام ضرب‌المثل معروف است؟",
+    "answer": "کاسه صبر",
+    "alternatives": [],
+    "clues": ["یک ظرف خیالی درون هر انسان است.", "وقتی خیلی تحمل کنی پرتر می‌شود.", "وقتی دیگر نتوانی تحمل کنی، می‌گویند لبریز شد!"],
+    "reward": 10
+  },
+  {
+    "id": 71, "mode": "THREE_CLUES", "category": "HUMOR", "difficulty": 2,
+    "question": "اتفاق همیشگی موقع خرید آنلاین:",
+    "answer": "تخفیف",
+    "alternatives": ["حراج"],
+    "clues": ["کلمه‌ای جادویی که چشم‌ها را برق می‌اندازد!", "گاه آدم چیزهایی را می‌خرد که اصلاً لازم ندارد.", "وقتی قیمت از عدد اصلی پایین‌تر می‌آید."],
+    "reward": 10
+  },
+  {
+    "id": 72, "mode": "THREE_CLUES", "category": "LOGIC", "difficulty": 2,
+    "question": "چیستان قدیمی و شیرین:",
+    "answer": "شانه",
+    "alternatives": ["شونه"],
+    "clues": ["دندان‌های زیادی دارد ولی هیچ وقت گاز نمی‌گیرد.", "روی میز آرایش یا توی کیف پیدا می‌شود.", "برای مرتب کردن موها به کار می‌رود."],
+    "reward": 10
+  },
+  {
+    "id": 73, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 3,
+    "question": "این دانشمند بزرگ ایرانی کیست؟",
+    "answer": "ابوعلی سینا",
+    "alternatives": ["ابن سینا", "پورسینا"],
+    "clues": ["آرامگاه مشهورش در شهر همدان قرار دارد.", "نویسنده کتاب بزرگ «قانون در طب».", "پزشک و فیلسوف نامدار ایرانی."],
+    "reward": 10
+  },
+  {
+    "id": 74, "mode": "THREE_CLUES", "category": "LOGIC", "difficulty": 3,
+    "question": "با دقت به سرنخ‌ها فکر کنید:",
+    "answer": "نقشه",
+    "alternatives": [],
+    "clues": ["شهرها دارد اما هیچ خانه‌ای ندارد.", "رودخانه و دریا دارد اما هیچ آبی ندارد.", "برای پیدا کردن مسیر در سفر از آن استفاده می‌کنی."],
+    "reward": 10
+  },
+  {
+    "id": 75, "mode": "THREE_CLUES", "category": "PROVERB", "difficulty": 3,
+    "question": "این اصطلاح ادبی و فلسفی چیست؟",
+    "answer": "چشم دل",
+    "alternatives": [],
+    "clues": ["بینش و فهم درونی انسان.", "حافظ و مولانا بارها از آن گفته‌اند.", "می‌گویند باید با آن حقیقت را دید، نه با چشم ظاهر."],
+    "reward": 10
+  },
+  {
+    "id": 76, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 3,
+    "question": "این هنر قدیمی ایرانی چیست؟",
+    "answer": "قالی بافی",
+    "alternatives": ["فرش بافی", "قالیبافی"],
+    "clues": ["روی دار چوبی و با گره‌های ظریف ساخته می‌شود.", "در شهرهایی مثل تبریز، کاشان و اصفهان مشهور است.", "می‌گویند دست‌باف ایرانی در جهان بی‌نظیر است."],
+    "reward": 10
+  },
+  {
+    "id": 77, "mode": "THREE_CLUES", "category": "LOGIC", "difficulty": 3,
+    "question": "معمای هوش:",
+    "answer": "راز",
+    "alternatives": [],
+    "clues": ["اگر آن را نگه داری مال توست.", "اگر به یکی بگویی دیگر دست خودت نیست.", "حرف پنهانی که نباید فاش شود."],
+    "reward": 10
+  },
+  {
+    "id": 78, "mode": "THREE_CLUES", "category": "HUMOR", "difficulty": 3,
+    "question": "حرف کلاسیک همه مادرهای ایرانی:",
+    "answer": "کفش درآر",
+    "alternatives": ["دمپایی بپوش"],
+    "clues": ["وقتی با پا وارد خانه تمیز می‌شوی می‌شنوی!", "ترکیبی از یک پوشیدنی پا + فعل امر.", "باید دم در خانه رعایت شود."],
+    "reward": 10
+  },
+  {
+    "id": 79, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 3,
+    "question": "این بنای بلند و قدیمی در یزد چیست؟",
+    "answer": "بادگیر",
+    "alternatives": [],
+    "clues": ["هواکش طبیعی و هوشمند در معماری کویری ایران.", "بدون برق خانه را خنک می‌کند.", "باد را از بالای پشت‌بام به داخل خانه هدایت می‌کند."],
+    "reward": 10
+  },
+  {
+    "id": 80, "mode": "THREE_CLUES", "category": "PROVERB", "difficulty": 3,
+    "question": "عبارتی زیبا درباره ارزش یادگیری:",
+    "answer": "توانا بود",
+    "alternatives": ["توانا بود هر که دانا بود"],
+    "clues": ["مصرع بسیار معروف از حکیم توس.", "در ادامه: هر که دانا بود.", "ز دانش دل پیر برنا بود."],
+    "reward": 10
+  },
+
+  {
+    "id": 81, "mode": "HYBRID", "category": "GENERAL", "difficulty": 1,
+    "question": "تصویر + سرنخ: چه عبارتی از آسمان است؟",
+    "answer": "شب پرستاره",
+    "alternatives": ["آسمان شب"],
+    "clues": ["اثر نقاشی مشهور ون گوگ هم همین نام را دارد.", "ماه + ستارگان درخشان در تاریکی.", "زمان آرامش و خواب."],
+    "visuals": [
+      {"icon": "MOON", "label": "شب", "color": "#4338CA", "connector": "+"},
+      {"icon": "STAR", "label": "ستاره", "color": "#FBBF24", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "PALETTE", "label": "تابلوی نقاشی معروف", "color": "#2563EB"},
+    "reward": 10
+  },
+  {
+    "id": 82, "mode": "HYBRID", "category": "IDIOM", "difficulty": 1,
+    "question": "از تصویر و سرنخ به جواب برسید:",
+    "answer": "چشم روشن",
+    "alternatives": ["چشم و دل روشن"],
+    "clues": ["وقتی خبر خوش یا دیدار عزیزی پیش می‌آید می‌گویند!", "چشم + نور خورشید.", "عبارت تبریک صمیمی ایرانی."],
+    "visuals": [
+      {"icon": "EYE", "label": "چشم", "color": "#0EA5E9", "connector": "+"},
+      {"icon": "SUN", "label": "روشنی", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "GIFT", "label": "تبریک خبر خوش", "color": "#EC4899"},
+    "reward": 10
+  },
+  {
+    "id": 83, "mode": "HYBRID", "category": "GENERAL", "difficulty": 1,
+    "question": "معمای ترکیبی طبیعت:",
+    "answer": "دشت سرسبز",
+    "alternatives": ["چمنزار"],
+    "clues": ["در بهار پر از گل و گیاه تازه می‌شود.", "درخت و برگ + آب باران بهاری.", "مناظر زیبای شمال ایران."],
+    "visuals": [
+      {"icon": "LEAF", "label": "سبزی", "color": "#16A34A", "connector": "+"},
+      {"icon": "MOUNTAIN", "label": "طبیعت", "color": "#0D9488", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "FLOWER", "label": "بهار و شکوفه", "color": "#EC4899"},
+    "reward": 10
+  },
+  {
+    "id": 84, "mode": "HYBRID", "category": "HUMOR", "difficulty": 1,
+    "question": "چیزی که صبح زود نجات‌بخش است:",
+    "answer": "قهوه تلخ",
+    "alternatives": ["قهوه"],
+    "clues": ["بوی آن آدم خواب‌آلود را بیدار می‌کند.", "فنجان داغ + صاعقه انرژی!", "هم‌نام یک سریال طنز معروف ایرانی هم هست."],
+    "visuals": [
+      {"icon": "TEA", "label": "فنجان داغ", "color": "#78350F", "connector": "+"},
+      {"icon": "BOLT", "label": "بیداری", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "CLOCK", "label": "شروع صبح", "color": "#6366F1"},
+    "reward": 10
+  },
+  {
+    "id": 85, "mode": "HYBRID", "category": "GENERAL", "difficulty": 2,
+    "question": "نام این سفر تاریخی و فضایی:",
+    "answer": "سفر به ماه",
+    "alternatives": [],
+    "clues": ["انسان اولین بار در سال ۱۹۶۹ آن را تجربه کرد.", "آسمان + کره نقره‌ای شب.", "پرواز به مدار زمین و آن‌سوتر."],
+    "visuals": [
+      {"icon": "PLANE", "label": "پرواز", "color": "#2563EB", "connector": "→"},
+      {"icon": "MOON", "label": "ماه", "color": "#6366F1", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "STAR", "label": "فضا", "color": "#EAB308"},
+    "reward": 10
+  },
+  {
+    "id": 86, "mode": "HYBRID", "category": "IDIOM", "difficulty": 2,
+    "question": "ترکیب هوش و تصویر:",
+    "answer": "عینک دودی",
+    "alternatives": ["عینک آفتابی"],
+    "clues": ["روزهای تابستان از چشم‌ها محافظت می‌کند.", "آفتاب داغ + نگاه.", "به ظاهر هم تیپ باحالی می‌دهد!"],
+    "visuals": [
+      {"icon": "SUN", "label": "تابش", "color": "#F59E0B", "connector": "+"},
+      {"icon": "EYE", "label": "چشم", "color": "#1E293B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SHIELD", "label": "محافظ نور", "color": "#475569"},
+    "reward": 10
+  },
+  {
+    "id": 87, "mode": "HYBRID", "category": "PROVERB", "difficulty": 2,
+    "question": "کنایه از دوستی ماندگار و واقعی:",
+    "answer": "یار غار",
+    "alternatives": ["رفیق شفیق"],
+    "clues": ["دوست بسیار نزدیک در همه سختی‌ها.", "قلب صمیمی + کوه و غار.", "در فرهنگ ایرانی نشان وفاداری کامل است."],
+    "visuals": [
+      {"icon": "HEART", "label": "رفاقت", "color": "#EF4444", "connector": "+"},
+      {"icon": "MOUNTAIN", "label": "غار", "color": "#64748B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SHIELD", "label": "وفادار", "color": "#0D9488"},
+    "reward": 10
+  },
+  {
+    "id": 88, "mode": "HYBRID", "category": "LOGIC", "difficulty": 2,
+    "question": "اگر زمان را با تلاش ترکیب کنیم:",
+    "answer": "ثمره تلاش",
+    "alternatives": ["نتیجه تلاش"],
+    "clues": ["پس از کار و صبوری به دست می‌آید.", "ساعت + درخت پربار.", "میوه‌ای که از زحمت می‌چینی."],
+    "visuals": [
+      {"icon": "CLOCK", "label": "زمان", "color": "#6366F1", "connector": "+"},
+      {"icon": "TREE", "label": "رشد", "color": "#16A34A", "connector": "="}
+    ],
+    "bonusVisual": {"icon": "TROPHY", "label": "موفقیت", "color": "#F59E0B"},
+    "reward": 10
+  },
+  {
+    "id": 89, "mode": "HYBRID", "category": "GENERAL", "difficulty": 2,
+    "question": "صدای آشنای طبیعت هنگام طوفان:",
+    "answer": "رعد و برق",
+    "alternatives": ["رعدوبرق"],
+    "clues": ["نور ناگهانی در آسمان ابری و سپس صدای بلند.", "ابر تیره + صاعقه درخشان.", "معمولاً قبل از باران شدید می‌آید."],
+    "visuals": [
+      {"icon": "RAIN", "label": "ابر بارانی", "color": "#3B82F6", "connector": "+"},
+      {"icon": "BOLT", "label": "صاعقه", "color": "#EAB308", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "WIND", "label": "طوفان", "color": "#475569"},
+    "reward": 10
+  },
+  {
+    "id": 90, "mode": "HYBRID", "category": "HUMOR", "difficulty": 2,
+    "question": "عکسی که هرگز فراموش نمی‌شود:",
+    "answer": "قاب خاطره",
+    "alternatives": ["خاطره شیرین"],
+    "clues": ["ثبت یک لحظه خنده‌دار یا زیبا با دوربین.", "دوربین + قلب مهربان.", "روی دیوار اتاق می‌گذاریم."],
+    "visuals": [
+      {"icon": "CAMERA", "label": "عکس", "color": "#6366F1", "connector": "+"},
+      {"icon": "HEART", "label": "خاطره", "color": "#EC4899", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SMILE", "label": "لبخند", "color": "#F59E0B"},
+    "reward": 10
+  },
+  {
+    "id": 91, "mode": "HYBRID", "category": "IDIOM", "difficulty": 2,
+    "question": "تلفن، زنگ، انتظار:",
+    "answer": "زنگ امید",
+    "alternatives": ["خبر خوش"],
+    "clues": ["صدای تماس که حالت را خوب می‌کند.", "زنگوله + ستاره روشن.", "وقتی منتظر یک خبر عالی هستی."],
+    "visuals": [
+      {"icon": "BELL", "label": "زنگ", "color": "#F59E0B", "connector": "+"},
+      {"icon": "STAR", "label": "امید", "color": "#10B981", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SMILE", "label": "خوشحالی", "color": "#0EA5E9"},
+    "reward": 10
+  },
+  {
+    "id": 92, "mode": "HYBRID", "category": "LOGIC", "difficulty": 3,
+    "question": "ابزاری که فکرها را روی کاغذ می‌آورد:",
+    "answer": "قلم جادویی",
+    "alternatives": ["مداد جادویی", "قلم"],
+    "clues": ["با آن می‌توان دنیاهای خیالی نوشت یا کشید.", "نوشتن + جرقه تخیل.", "بخش اصلی کار نویسنده‌ها."],
+    "visuals": [
+      {"icon": "BOOK", "label": "نوشته", "color": "#8B5CF6", "connector": "+"},
+      {"icon": "SPARKLE", "label": "خیال", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "BULB", "label": "خلاقیت", "color": "#0D9488"},
+    "reward": 10
+  },
+  {
+    "id": 93, "mode": "HYBRID", "category": "PROVERB", "difficulty": 3,
+    "question": "ترکیب صبر و زمان چه می‌سازد؟",
+    "answer": "صبر و ظفر",
+    "alternatives": ["صبروظفر"],
+    "clues": ["بیت معروف حافظ: هر دو دوستان قدیم‌اند.", "ساعت + جام پیروزی.", "بعد از شکیبایی پیروزی می‌رسد."],
+    "visuals": [
+      {"icon": "CLOCK", "label": "صبر", "color": "#64748B", "connector": "+"},
+      {"icon": "TROPHY", "label": "ظفر", "color": "#EAB308", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "CROWN", "label": "پیروزی", "color": "#D97706"},
+    "reward": 10
+  },
+  {
+    "id": 94, "mode": "HYBRID", "category": "GENERAL", "difficulty": 3,
+    "question": "زیبایی زمستان بر فراز بلندی‌ها:",
+    "answer": "کوه برفی",
+    "alternatives": ["قله برفی"],
+    "clues": ["لباس سفید بر تن بلندی‌ها.", "کوه + دانه برف.", "مقصد اسکی و عکاسی زمستانی."],
+    "visuals": [
+      {"icon": "MOUNTAIN", "label": "کوه", "color": "#475569", "connector": "+"},
+      {"icon": "SNOW", "label": "برف", "color": "#38BDF8", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "WIND", "label": "هوای سرد", "color": "#0284C7"},
+    "reward": 10
+  },
+  {
+    "id": 95, "mode": "HYBRID", "category": "LOGIC", "difficulty": 3,
+    "question": "مسیر پیدا کردن حقیقت در میان تاریکی:",
+    "answer": "نور خرد",
+    "alternatives": ["چراغ خرد"],
+    "clues": ["فهم و دانایی مثل روشنایی است.", "لامپ روشن + کتاب دانش.", "با آن اشتباهات کم می‌شود."],
+    "visuals": [
+      {"icon": "BULB", "label": "نور", "color": "#F59E0B", "connector": "+"},
+      {"icon": "BOOK", "label": "خرد", "color": "#4338CA", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "COMPASS", "label": "راه راست", "color": "#0D9488"},
+    "reward": 10
+  },
+  {
+    "id": 96, "mode": "HYBRID", "category": "GENERAL", "difficulty": 3,
+    "question": "میوه‌ای سرخ و پرطراوت یا یادآور تابستان:",
+    "answer": "توت فرنگی",
+    "alternatives": [],
+    "clues": ["دانه‌های ریز زرد روی پوست قرمزش دارد.", "رنگ قرمز + برگ سبز کوچک.", "روی کیک و بستنی بسیار محبوب است."],
+    "visuals": [
+      {"icon": "HEART", "label": "سرخ", "color": "#E11D48", "connector": "+"},
+      {"icon": "LEAF", "label": "تاج سبز", "color": "#16A34A", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "APPLE", "label": "میوه تابستانی", "color": "#DC2626"},
+    "reward": 10
+  },
+  {
+    "id": 97, "mode": "HYBRID", "category": "IDIOM", "difficulty": 3,
+    "question": "آرامشی که بعد از توفان می‌رسد:",
+    "answer": "آرامش پس از طوفان",
+    "alternatives": ["آرامش بعد از طوفان", "ارامش پس از طوفان"],
+    "clues": ["بعد از روزهای شلوغ و سخت می‌آید.", "باد و باران ← سپس آفتاب و لبخند.", "یکی از معروف‌ترین تعبیرهای امید."],
+    "visuals": [
+      {"icon": "BOLT", "label": "طوفان", "color": "#475569", "connector": "→"},
+      {"icon": "SUN", "label": "آرامش", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "BIRD", "label": "صلح و سکوت", "color": "#10B981"},
+    "reward": 10
+  },
+  {
+    "id": 98, "mode": "HYBRID", "category": "GENERAL", "difficulty": 3,
+    "question": "شیرین‌ترین هنر در شب‌های گرم ایران:",
+    "answer": "بستنی زعفرانی",
+    "alternatives": ["بستنی سنتی"],
+    "clues": ["دسر سرد با طعم گلاب و خامه و خلال پسته.", "برف و سرما + عطر طلایی.", "به اسم بستنی سنتی هم می‌شناسندش!"],
+    "visuals": [
+      {"icon": "SNOW", "label": "سرد", "color": "#38BDF8", "connector": "+"},
+      {"icon": "FLOWER", "label": "زعفران", "color": "#F59E0B", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SMILE", "label": "خوراکی تابستانی", "color": "#EC4899"},
+    "reward": 10
+  },
+  {
+    "id": 99, "mode": "HYBRID", "category": "LOGIC", "difficulty": 3,
+    "question": "رمز واقعی برنده شدن در این بازی:",
+    "answer": "هوش و دقت",
+    "alternatives": ["دقت و هوش"],
+    "clues": ["چیزهایی که در تمام این ۹۹ مرحله استفاده کردی!", "مغز روشن + نگاه تیزبین.", "نه فقط سرعت، بلکه توجه به جزئیات."],
+    "visuals": [
+      {"icon": "BULB", "label": "هوش", "color": "#F59E0B", "connector": "+"},
+      {"icon": "EYE", "label": "دقت", "color": "#0D9488", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "TROPHY", "label": "قهرمان بازی", "color": "#EAB308"},
+    "reward": 10
+  },
+  {
+    "id": 100, "mode": "HYBRID", "category": "PROVERB", "difficulty": 3,
+    "question": "مرحله پایانی! این جمله طلایی چه می‌گوید؟",
+    "answer": "پایان شب سیه",
+    "alternatives": ["پایان شب سیه سپید است"],
+    "clues": ["بیت امیدبخش از نظامی گنجوی.", "بعد از سخت‌ترین تاریکی، روشنی می‌آید.", "ادامه‌اش: سپید است!"],
+    "visuals": [
+      {"icon": "NIGHT", "label": "شب تیره", "color": "#312E81", "connector": "→"},
+      {"icon": "SUN", "label": "سپیده", "color": "#F59E0B", "connector": "+"},
+      {"icon": "CROWN", "label": "پیروزی", "color": "#EAB308", "connector": ""}
+    ],
+    "bonusVisual": {"icon": "SPARKLE", "label": "تبریک ۱۰۰ مرحله!", "color": "#10B981"},
+    "reward": 10
+  }
+]

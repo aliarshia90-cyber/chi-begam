@@ -1,0 +1,6 @@
+{
+  "name": "چی می‌گه؟",
+  "description": "بازی معمایی و حدس عبارت فارسی — کاملاً آفلاین با ۱۰۰ مرحله، ۴ حالت بازی و چالش روزانه",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,506 @@
+package com.example
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.game.AppScreen
+import com.example.game.GameViewModel
+import com.example.game.GraphicsQuality
+import com.example.game.MainTab
+import com.example.ui.components.FloatingToast
+import com.example.ui.components.GlassGamesHubIcon
+import com.example.ui.components.GlassHomeIcon
+import com.example.ui.components.GlassProfileIcon
+import com.example.ui.components.GlassRewardsIcon
+import com.example.ui.components.GlassShopIcon
+import com.example.ui.screens.CrosswordHubScreen
+import com.example.ui.screens.CrosswordPlayScreen
+import com.example.ui.screens.DecoderHubScreen
+import com.example.ui.screens.DecoderPlayScreen
+import com.example.ui.screens.GameplayScreen
+import com.example.ui.screens.GamesHubScreen
+import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.LevelSelectScreen
+import com.example.ui.screens.MazeHubScreen
+import com.example.ui.screens.MazePlayScreen
+import com.example.ui.screens.ProfileScreen
+import com.example.ui.screens.PuzzleHubScreen
+import com.example.ui.screens.PuzzlePlayScreen
+import com.example.ui.screens.RewardsScreen
+import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.ShopScreen
+import com.example.ui.screens.TriviaHubScreen
+import com.example.ui.screens.TriviaPlayScreen
+import com.example.ui.theme.ChiMigeTheme
+import com.example.ui.theme.LocalVisualConfig
+import com.example.ui.theme.LuminousTurquoise
+import com.example.ui.theme.LuminousTurquoiseBright
+import com.example.ui.theme.PremiumGold
+import com.example.ui.theme.RoyalPurpleLight
+import com.example.ui.theme.VazirmatnFontFamily
+
+class MainActivity : ComponentActivity() {
+
+    private val viewModel: GameViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val settings = uiState.saveData.settings
+
+            ChiMigeTheme(
+                themeMode = settings.themeMode,
+                fontScale = settings.fontScale,
+                reduceAnimations = settings.reduceAnimations,
+                highGraphics = settings.graphicsQuality != GraphicsQuality.LOW,
+                blurIntensity = settings.blurIntensity,
+                animationIntensity = settings.animationIntensity
+            ) {
+                val activeTab = (uiState.currentScreen as? AppScreen.TabHost)?.tab
+                val totalClassicCompleted = viewModel.levelManager.allLevels.count {
+                    uiState.saveData.levelProgress[it.id]?.completed == true
+                }
+                val totalClassicCount = viewModel.levelManager.allLevels.size
+                val totalStars = viewModel.levelManager.allLevels.sumOf {
+                    uiState.saveData.levelProgress[it.id]?.stars ?: 0
+                }
+                val animDuration = if (settings.reduceAnimations || settings.animationIntensity <= 0.05f) {
+                    0
+                } else {
+                    (240f * settings.animationIntensity.coerceIn(0.3f, 1f)).toInt()
+                }
+
+                Box(modifier = Modifier.fillMaxSize()) {
+                    Scaffold(
+                        containerColor = MaterialTheme.colorScheme.background,
+                        bottomBar = {
+                            if (activeTab != null) {
+                                FloatingGlassBottomNavBar(
+                                    selectedTab = activeTab,
+                                    onSelectTab = viewModel::selectTab
+                                )
+                            }
+                        }
+                    ) { innerPadding ->
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding)
+                        ) {
+                            Crossfade(
+                                targetState = uiState.currentScreen,
+                                animationSpec = tween(animDuration),
+                                label = "screen_transition"
+                            ) { screen ->
+                                when (screen) {
+                                    is AppScreen.TabHost -> when (screen.tab) {
+                                        MainTab.HOME -> HomeScreen(
+                                            saveData = uiState.saveData,
+                                            totalClassicCompleted = totalClassicCompleted,
+                                            totalClassicCount = totalClassicCount,
+                                            dailyDateKey = uiState.dailyDateKey,
+                                            dailyCompletedToday = uiState.dailyCompletedToday,
+                                            onContinueClick = viewModel::continueLastLevel,
+                                            onOpenGame = viewModel::openHubGame,
+                                            onOpenAllGames = { viewModel.selectTab(MainTab.GAMES) },
+                                            onOpenDaily = viewModel::openDailyChallenge,
+                                            onOpenShop = { viewModel.selectTab(MainTab.SHOP) },
+                                            onOpenRewards = { viewModel.selectTab(MainTab.REWARDS) },
+                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) }
+                                        )
+
+                                        MainTab.GAMES -> GamesHubScreen(
+                                            levelManager = viewModel.levelManager,
+                                            proRepo = viewModel.proRepo,
+                                            saveData = uiState.saveData,
+                                            onOpenGame = viewModel::openHubGame,
+                                            onOpenShop = { viewModel.selectTab(MainTab.SHOP) }
+                                        )
+
+                                        MainTab.SHOP -> ShopScreen(
+                                            saveData = uiState.saveData,
+                                            billingState = uiState.billingState,
+                                            storeProducts = uiState.storeProducts,
+                                            onBuySingleHint = viewModel::buySingleHint,
+                                            onBuyBundle = viewModel::buyBundle,
+                                            onRequestBazaarPurchase = viewModel::requestBazaarPurchase,
+                                            onRefreshBilling = viewModel::refreshBillingConnection,
+                                            onRestorePurchases = viewModel::restoreBazaarPurchases,
+                                            onOpenRewards = { viewModel.selectTab(MainTab.REWARDS) }
+                                        )
+
+                                        MainTab.REWARDS -> RewardsScreen(
+                                            saveData = uiState.saveData,
+                                            todayDateKey = uiState.dailyDateKey,
+                                            totalClassicCompleted = totalClassicCompleted,
+                                            totalStars = totalStars,
+                                            onClaimDailyLogin = viewModel::claimDailyLoginReward,
+                                            onOpenChest = viewModel::openMysteryChest,
+                                            onClaimMission = viewModel::claimMission,
+                                            onClaimAchievement = viewModel::claimAchievement,
+                                            onOpenShop = { viewModel.selectTab(MainTab.SHOP) }
+                                        )
+
+                                        MainTab.PROFILE -> ProfileScreen(
+                                            saveData = uiState.saveData,
+                                            totalClassicCompleted = totalClassicCompleted,
+                                            totalClassicCount = totalClassicCount,
+                                            totalStars = totalStars,
+                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) }
+                                        )
+                                    }
+
+                                    is AppScreen.LevelSelect -> LevelSelectScreen(
+                                        mode = screen.mode,
+                                        uiState = uiState,
+                                        levelManager = viewModel.levelManager,
+                                        onLevelClick = viewModel::startLevel,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) }
+                                    )
+
+                                    is AppScreen.Gameplay -> {
+                                        val gp = uiState.gameplay
+                                        if (gp != null) {
+                                            GameplayScreen(
+                                                uiState = uiState,
+                                                gameplay = gp,
+                                                levelManager = viewModel.levelManager,
+                                                onBack = viewModel::navigateBack,
+                                                onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                                onTileClick = viewModel::onTileClicked,
+                                                onSlotClick = viewModel::onSlotClicked,
+                                                onEraseLast = viewModel::onEraseLastLetter,
+                                                onClearAll = viewModel::onClearAllLetters,
+                                                onToggleKeyboard = viewModel::toggleInputMode,
+                                                onTypedAnswerChange = viewModel::onTypedAnswerChanged,
+                                                onSubmitAnswer = viewModel::submitAnswer,
+                                                onUseHint = viewModel::useHint,
+                                                onNextLevel = viewModel::startNextLevel
+                                            )
+                                        } else {
+                                            viewModel.selectTab(MainTab.HOME)
+                                        }
+                                    }
+
+                                    AppScreen.CrosswordHub -> CrosswordHubScreen(
+                                        levels = viewModel.proRepo.crosswordLevels,
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onOpenLevel = { id -> viewModel.navigateTo(AppScreen.CrosswordPlay(id)) }
+                                    )
+
+                                    is AppScreen.CrosswordPlay -> {
+                                        val level = viewModel.proRepo.getCrosswordById(screen.levelId)
+                                            ?: viewModel.proRepo.crosswordLevels.first()
+                                        val nextId = viewModel.proRepo.crosswordLevels
+                                            .indexOfFirst { it.id == level.id }
+                                            .takeIf { it >= 0 && it < viewModel.proRepo.crosswordLevels.lastIndex }
+                                            ?.let { viewModel.proRepo.crosswordLevels[it + 1].id }
+                                        CrosswordPlayScreen(
+                                            level = level,
+                                            saveData = uiState.saveData,
+                                            viewModel = viewModel,
+                                            onBack = viewModel::navigateBack,
+                                            onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                            onNextLevel = nextId?.let { nid ->
+                                                { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.CrosswordPlay(nid)) }
+                                            }
+                                        )
+                                    }
+
+                                    AppScreen.PuzzleHub -> PuzzleHubScreen(
+                                        levels = viewModel.proRepo.puzzleLevels,
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onOpenLevel = { id -> viewModel.navigateTo(AppScreen.PuzzlePlay(id)) }
+                                    )
+
+                                    is AppScreen.PuzzlePlay -> {
+                                        val level = viewModel.proRepo.getPuzzleById(screen.levelId)
+                                            ?: viewModel.proRepo.puzzleLevels.first()
+                                        val nextId = viewModel.proRepo.puzzleLevels
+                                            .indexOfFirst { it.id == level.id }
+                                            .takeIf { it >= 0 && it < viewModel.proRepo.puzzleLevels.lastIndex }
+                                            ?.let { viewModel.proRepo.puzzleLevels[it + 1].id }
+                                        PuzzlePlayScreen(
+                                            level = level,
+                                            saveData = uiState.saveData,
+                                            viewModel = viewModel,
+                                            onBack = viewModel::navigateBack,
+                                            onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                            onNextLevel = nextId?.let { nid ->
+                                                { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.PuzzlePlay(nid)) }
+                                            }
+                                        )
+                                    }
+
+                                    AppScreen.MazeHub -> MazeHubScreen(
+                                        levels = viewModel.proRepo.mazeLevels,
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onOpenLevel = { id -> viewModel.navigateTo(AppScreen.MazePlay(id)) }
+                                    )
+
+                                    is AppScreen.MazePlay -> {
+                                        val level = viewModel.proRepo.getMazeById(screen.levelId)
+                                            ?: viewModel.proRepo.mazeLevels.first()
+                                        val nextId = viewModel.proRepo.mazeLevels
+                                            .indexOfFirst { it.id == level.id }
+                                            .takeIf { it >= 0 && it < viewModel.proRepo.mazeLevels.lastIndex }
+                                            ?.let { viewModel.proRepo.mazeLevels[it + 1].id }
+                                        MazePlayScreen(
+                                            level = level,
+                                            saveData = uiState.saveData,
+                                            viewModel = viewModel,
+                                            onBack = viewModel::navigateBack,
+                                            onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                            onNextLevel = nextId?.let { nid ->
+                                                { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.MazePlay(nid)) }
+                                            }
+                                        )
+                                    }
+
+                                    AppScreen.DecoderHub -> DecoderHubScreen(
+                                        levels = viewModel.proRepo.decoderLevels,
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onOpenLevel = { id -> viewModel.navigateTo(AppScreen.DecoderPlay(id)) }
+                                    )
+
+                                    is AppScreen.DecoderPlay -> {
+                                        val level = viewModel.proRepo.getDecoderById(screen.levelId)
+                                            ?: viewModel.proRepo.decoderLevels.first()
+                                        val nextId = viewModel.proRepo.decoderLevels
+                                            .indexOfFirst { it.id == level.id }
+                                            .takeIf { it >= 0 && it < viewModel.proRepo.decoderLevels.lastIndex }
+                                            ?.let { viewModel.proRepo.decoderLevels[it + 1].id }
+                                        DecoderPlayScreen(
+                                            level = level,
+                                            saveData = uiState.saveData,
+                                            viewModel = viewModel,
+                                            onBack = viewModel::navigateBack,
+                                            onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                            onNextLevel = nextId?.let { nid ->
+                                                { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.DecoderPlay(nid)) }
+                                            }
+                                        )
+                                    }
+
+                                    AppScreen.TriviaHub -> TriviaHubScreen(
+                                        allQuestions = viewModel.proRepo.triviaQuestions,
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onStartCategory = { cat -> viewModel.navigateTo(AppScreen.TriviaPlay(cat)) }
+                                    )
+
+                                    is AppScreen.TriviaPlay -> TriviaPlayScreen(
+                                        category = screen.category,
+                                        questions = viewModel.proRepo.triviaForCategory(screen.category),
+                                        saveData = uiState.saveData,
+                                        viewModel = viewModel,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) }
+                                    )
+
+                                    AppScreen.Settings -> SettingsScreen(
+                                        settings = settings,
+                                        coins = uiState.saveData.coins,
+                                        hasMigrationBackup = viewModel.hasMigrationBackup(),
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onThemeModeChange = viewModel::setThemeMode,
+                                        onBlurIntensityChange = viewModel::setBlurIntensity,
+                                        onAnimationIntensityChange = viewModel::setAnimationIntensity,
+                                        onMusicToggle = viewModel::toggleMusic,
+                                        onMusicVolumeChange = viewModel::setMusicVolume,
+                                        onSfxToggle = viewModel::toggleSfx,
+                                        onSfxVolumeChange = viewModel::setSfxVolume,
+                                        onVibrationToggle = viewModel::toggleVibration,
+                                        onGraphicsChange = viewModel::setGraphicsQuality,
+                                        onReduceAnimationsToggle = viewModel::toggleReduceAnimations,
+                                        onFontScaleChange = viewModel::setFontScale,
+                                        onShowTimerToggle = viewModel::toggleShowTimer,
+                                        onNotificationsToggle = viewModel::toggleNotifications,
+                                        onResetData = viewModel::resetAllGameData
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    FloatingToast(
+                        message = uiState.toastMessage,
+                        isError = uiState.toastIsError,
+                        onDismiss = viewModel::dismissToast,
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .statusBarsPadding()
+                            .safeDrawingPadding()
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.onAppResumed()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        viewModel.onAppPaused()
+    }
+}
+
+/**
+ * Floating translucent frosted Glass Bottom Navigation Bar with custom 3D icons,
+ * luminous active glow pill, and smooth spring lift.
+ */
+@Composable
+private fun FloatingGlassBottomNavBar(
+    selectedTab: MainTab,
+    onSelectTab: (MainTab) -> Unit
+) {
+    val visual = LocalVisualConfig.current
+    val navShape = RoundedCornerShape(28.dp)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = if (visual.isDark) 18.dp else 10.dp,
+                    shape = navShape,
+                    ambientColor = Color.Black.copy(alpha = 0.4f),
+                    spotColor = Color.Black.copy(alpha = 0.4f)
+                )
+                .clip(navShape)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            visual.glassTopTint.copy(alpha = if (visual.isDark) 0.34f else 0.94f),
+                            visual.glassBottomTint.copy(alpha = if (visual.isDark) 0.92f else 0.90f)
+                        )
+                    )
+                )
+                .border(
+                    1.2.dp,
+                    Brush.linearGradient(listOf(visual.glassRimLight, visual.glassRimDark)),
+                    navShape
+                )
+                .padding(horizontal = 6.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            MainTab.entries.forEach { tab ->
+                val selected = selectedTab == tab
+                val liftDp by animateDpAsState(
+                    targetValue = if (selected && visual.animationIntensity > 0.05f) (-2).dp else 0.dp,
+                    animationSpec = spring(stiffness = 550f),
+                    label = "nav_lift"
+                )
+                val pillColor = if (selected) {
+                    if (visual.isDark) PremiumGold.copy(alpha = 0.22f) else PremiumGold.copy(alpha = 0.28f)
+                } else Color.Transparent
+                val interactionSource = remember { MutableInteractionSource() }
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 52.dp)
+                        .offset(y = liftDp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(pillColor)
+                        .let {
+                            if (selected) it.border(1.dp, PremiumGold.copy(alpha = 0.55f), RoundedCornerShape(20.dp)) else it
+                        }
+                        .clickable(
+                            interactionSource = interactionSource,
+                            indication = null,
+                            onClick = { onSelectTab(tab) }
+                        )
+                        .padding(vertical = 6.dp)
+                        .testTag("nav_tab_${tab.name.lowercase()}"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        when (tab) {
+                            MainTab.HOME -> GlassHomeIcon(iconSize = 23.dp, accent = if (selected) PremiumGold else LuminousTurquoiseBright)
+                            MainTab.GAMES -> GlassGamesHubIcon(iconSize = 22.dp, accent = if (selected) PremiumGold else RoyalPurpleLight)
+                            MainTab.SHOP -> GlassShopIcon(iconSize = 22.dp, tintAccent = if (selected) PremiumGold else LuminousTurquoise)
+                            MainTab.REWARDS -> GlassRewardsIcon(iconSize = 22.dp, accent = if (selected) PremiumGold else Color(0xFFFDE047))
+                            MainTab.PROFILE -> GlassProfileIcon(iconSize = 23.dp, accent = if (selected) PremiumGold else Color(0xFF8B5CF6))
+                        }
+                        Text(
+                            text = tab.titleFa,
+                            fontFamily = VazirmatnFontFamily,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            fontSize = 10.5.sp,
+                            color = if (selected) PremiumGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
