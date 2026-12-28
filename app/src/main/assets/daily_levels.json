@@ -1,152 +1,396 @@
 [
   {
-    "id": 1001, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 1,
+    "id": 1001,
+    "mode": "THREE_CLUES",
+    "category": "GENERAL",
+    "difficulty": 1,
     "question": "چالش روزانه: این وسیله کوچک همراه هر خانه است.",
     "answer": "سنجاق قفلی",
-    "alternatives": ["سنجاق"],
-    "clues": ["از جنس فلز و بسیار کوچک است.", "وقتی دکمه یا لباسی باز شود نجاتت می‌دهد.", "قفل ایمنی کوچکی در سرش دارد."],
-    "reward": 20
+    "alternatives": [
+      "سنجاق"
+    ],
+    "clues": [
+      "از جنس فلز و بسیار کوچک است.",
+      "وقتی دکمه یا لباسی باز شود نجاتت می‌دهد.",
+      "قفل ایمنی کوچکی در سرش دارد."
+    ],
+    "reward": 20,
+    "explanation": "سنجاق قفلی وسیله‌ای فلزی و ایمن با قفل فنری است که برای بستن موقت لباس و پارچه به کار می‌رود.",
+    "source": "دانستنی‌های روزمره"
   },
   {
-    "id": 1002, "mode": "HIDDEN_LETTERS", "category": "PROVERB", "difficulty": 1,
+    "id": 1002,
+    "mode": "HIDDEN_LETTERS",
+    "category": "PROVERB",
+    "difficulty": 1,
     "question": "چالش روزانه: یعنی بسیار خوشحال و هیجان‌زده شدن.",
     "answer": "بال در آوردن",
-    "alternatives": ["بال درآوردن"],
-    "clues": ["انگار می‌خواهی پرواز کنی!", "مثل پرنده‌ها هنگام شادی.", "کلمه اول «بال» است."],
-    "reward": 20
+    "alternatives": [
+      "بال درآوردن"
+    ],
+    "clues": [
+      "انگار می‌خواهی پرواز کنی!",
+      "مثل پرنده‌ها هنگام شادی.",
+      "کلمه اول «بال» است."
+    ],
+    "reward": 20,
+    "explanation": "«بال درآوردن» اصطلاح و کنایه‌ای فارسی برای بیان اوج شادی، ذوق و هیجان است.",
+    "source": "فرهنگ معین و اصطلاحات فارسی"
   },
   {
-    "id": 1003, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 1,
+    "id": 1003,
+    "mode": "PICTURE_PHRASE",
+    "category": "GENERAL",
+    "difficulty": 1,
     "question": "چالش روزانه: این ترکیب تصویری چه کلمه‌ای است؟",
     "answer": "آفتاب تابان",
-    "alternatives": ["آفتاب"],
-    "clues": ["در روزهای صاف تابستان می‌درخشد.", "خورشید + گرما و نور.", "همه زمین را روشن می‌کند."],
-    "visuals": [
-      {"icon": "SUN", "label": "خورشید", "color": "#F59E0B", "connector": "+"},
-      {"icon": "SPARKLE", "label": "درخشش", "color": "#EAB308", "connector": ""}
+    "alternatives": [
+      "آفتاب"
     ],
-    "bonusVisual": {"icon": "FIRE", "label": "گرما", "color": "#F97316"},
-    "reward": 20
+    "clues": [
+      "در روزهای صاف تابستان می‌درخشد.",
+      "خورشید + گرما و نور.",
+      "همه زمین را روشن می‌کند."
+    ],
+    "visuals": [
+      {
+        "icon": "SUN",
+        "label": "خورشید",
+        "color": "#F59E0B",
+        "connector": "+"
+      },
+      {
+        "icon": "SPARKLE",
+        "label": "درخشش",
+        "color": "#EAB308",
+        "connector": ""
+      }
+    ],
+    "bonusVisual": {
+      "icon": "FIRE",
+      "label": "گرما",
+      "color": "#F97316"
+    },
+    "reward": 20,
+    "explanation": "ترکیب وصفی «آفتاب تابان» به خورشید درخشان و گرمای روشن روز اشاره دارد.",
+    "source": "زبان و ادبیات فارسی"
   },
   {
-    "id": 1004, "mode": "THREE_CLUES", "category": "LOGIC", "difficulty": 2,
+    "id": 1004,
+    "mode": "THREE_CLUES",
+    "category": "LOGIC",
+    "difficulty": 2,
     "question": "چالش روزانه هوش: این چیست؟",
     "answer": "پنجره",
     "alternatives": [],
-    "clues": ["از دیوار می‌گذرد اما آن را خراب نمی‌کند.", "نور خورشید را به داخل اتاق می‌آورد.", "شیشه دارد و باز و بسته می‌شود."],
-    "reward": 20
+    "clues": [
+      "از دیوار می‌گذرد اما آن را خراب نمی‌کند.",
+      "نور خورشید را به داخل اتاق می‌آورد.",
+      "شیشه دارد و باز و بسته می‌شود."
+    ],
+    "reward": 20,
+    "explanation": "پنجره با وجود شفافیت شیشه امکان دیدن بیرون را بدون خروج از ساختمان فراهم می‌کند.",
+    "source": "چیستان‌های سنتی ایرانی"
   },
   {
-    "id": 1005, "mode": "HYBRID", "category": "IDIOM", "difficulty": 2,
+    "id": 1005,
+    "mode": "HYBRID",
+    "category": "IDIOM",
+    "difficulty": 2,
     "question": "چالش روزانه: اصطلاح شیرین فارسی!",
     "answer": "شیرین زبان",
-    "alternatives": ["شیرینزبان"],
-    "clues": ["آدمی که بسیار زیبا و دلنشین صحبت می‌کند.", "عسل شیرین + گفتگو.", "همه از حرف زدن با او لذت می‌برند."],
-    "visuals": [
-      {"icon": "HONEY", "label": "شیرین", "color": "#F59E0B", "connector": "+"},
-      {"icon": "MUSIC", "label": "بیان", "color": "#EC4899", "connector": ""}
+    "alternatives": [
+      "شیرینزبان"
     ],
-    "bonusVisual": {"icon": "SMILE", "label": "دلنشین", "color": "#10B981"},
-    "reward": 20
+    "clues": [
+      "آدمی که بسیار زیبا و دلنشین صحبت می‌کند.",
+      "عسل شیرین + گفتگو.",
+      "همه از حرف زدن با او لذت می‌برند."
+    ],
+    "visuals": [
+      {
+        "icon": "HONEY",
+        "label": "شیرین",
+        "color": "#F59E0B",
+        "connector": "+"
+      },
+      {
+        "icon": "MUSIC",
+        "label": "بیان",
+        "color": "#EC4899",
+        "connector": ""
+      }
+    ],
+    "bonusVisual": {
+      "icon": "SMILE",
+      "label": "دلنشین",
+      "color": "#10B981"
+    },
+    "reward": 20,
+    "explanation": "«شیرین‌زبان» به فردی خوش‌سخن، مؤدب و دلنشین در گفتار گفته می‌شود.",
+    "source": "فرهنگ معین و دهخدا"
   },
   {
-    "id": 1006, "mode": "HIDDEN_LETTERS", "category": "GENERAL", "difficulty": 1,
+    "id": 1006,
+    "mode": "HIDDEN_LETTERS",
+    "category": "GENERAL",
+    "difficulty": 1,
     "question": "چالش روزانه: شهر شعر، حافظ و نارنجستان.",
     "answer": "شیراز",
     "alternatives": [],
-    "clues": ["آرامگاه سعدی و حافظ در آنجاست.", "بوی بهارنارنج معروف دارد.", "مرکز استان فارس."],
-    "reward": 20
+    "clues": [
+      "آرامگاه سعدی و حافظ در آنجاست.",
+      "بوی بهارنارنج معروف دارد.",
+      "مرکز استان فارس."
+    ],
+    "reward": 20,
+    "explanation": "شیراز مرکز استان فارس و زادگاه شاعران بزرگی همچون حافظ و سعدی و شهر باغ‌های تاریخی است.",
+    "source": "جغرافیا و تاریخ ایران"
   },
   {
-    "id": 1007, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 2,
+    "id": 1007,
+    "mode": "THREE_CLUES",
+    "category": "GENERAL",
+    "difficulty": 2,
     "question": "چالش روزانه: این خوراکی محبوب صبحانه چیست؟",
     "answer": "نان سنگک",
-    "alternatives": ["سنگک"],
-    "clues": ["داغ و برشته از نانوایی می‌گیریم.", "روی سنگ‌های ریز داغ پخته می‌شود.", "با پنیر و گردو و سبزی فوق‌العاده است!"],
-    "reward": 20
+    "alternatives": [
+      "سنگک"
+    ],
+    "clues": [
+      "داغ و برشته از نانوایی می‌گیریم.",
+      "روی سنگ‌های ریز داغ پخته می‌شود.",
+      "با پنیر و گردو و سبزی فوق‌العاده است!"
+    ],
+    "reward": 20,
+    "explanation": "نان سنگک از نان‌های سنتی و پرطرفدار ایرانی است که روی ریگ‌های داغ تنور پخته می‌شود.",
+    "source": "فرهنگ خوراک ایرانی"
   },
   {
-    "id": 1008, "mode": "PICTURE_PHRASE", "category": "IDIOM", "difficulty": 2,
+    "id": 1008,
+    "mode": "PICTURE_PHRASE",
+    "category": "IDIOM",
+    "difficulty": 2,
     "question": "چالش روزانه: معنای این ترکیب؟",
     "answer": "تاج افتخار",
-    "alternatives": ["تاج طلا"],
-    "clues": ["نشانه موفقیت بزرگ و سربلندی.", "تاج + جام پیروزی.", "روی سر قهرمان می‌گذارند."],
-    "visuals": [
-      {"icon": "CROWN", "label": "تاج", "color": "#F59E0B", "connector": "+"},
-      {"icon": "TROPHY", "label": "افتخار", "color": "#EAB308", "connector": ""}
+    "alternatives": [
+      "تاج طلا"
     ],
-    "bonusVisual": {"icon": "STAR", "label": "قهرمانی", "color": "#7C3AED"},
-    "reward": 20
+    "clues": [
+      "نشانه موفقیت بزرگ و سربلندی.",
+      "تاج + جام پیروزی.",
+      "روی سر قهرمان می‌گذارند."
+    ],
+    "visuals": [
+      {
+        "icon": "CROWN",
+        "label": "تاج",
+        "color": "#F59E0B",
+        "connector": "+"
+      },
+      {
+        "icon": "TROPHY",
+        "label": "افتخار",
+        "color": "#EAB308",
+        "connector": ""
+      }
+    ],
+    "bonusVisual": {
+      "icon": "STAR",
+      "label": "قهرمانی",
+      "color": "#7C3AED"
+    },
+    "reward": 20,
+    "explanation": "«تاج افتخار» کنایه‌ای ادبی برای بالاترین نشانه موفقیت، سربلندی و اعتبار است.",
+    "source": "ادبیات و اصطلاحات فارسی"
   },
   {
-    "id": 1009, "mode": "HIDDEN_LETTERS", "category": "LOGIC", "difficulty": 2,
+    "id": 1009,
+    "mode": "HIDDEN_LETTERS",
+    "category": "LOGIC",
+    "difficulty": 2,
     "question": "چالش روزانه: همیشه جلوی توست اما هیچ‌وقت به آن نمی‌رسی.",
     "answer": "فردا",
-    "alternatives": ["آینده"],
-    "clues": ["بعد از امروز می‌آید.", "وقتی به آن می‌رسی اسمش امروز می‌شود!", "کلمه‌ای چهار حرفی."],
-    "reward": 20
+    "alternatives": [
+      "آینده"
+    ],
+    "clues": [
+      "بعد از امروز می‌آید.",
+      "وقتی به آن می‌رسی اسمش امروز می‌شود!",
+      "کلمه‌ای چهار حرفی."
+    ],
+    "reward": 20,
+    "explanation": "«فردا» همیشه در پیش روست و هرگاه به آن برسیم به «امروز» تبدیل می‌شود.",
+    "source": "چیستان‌های کلاسیک منطقی"
   },
   {
-    "id": 1010, "mode": "HYBRID", "category": "GENERAL", "difficulty": 2,
+    "id": 1010,
+    "mode": "HYBRID",
+    "category": "GENERAL",
+    "difficulty": 2,
     "question": "چالش روزانه: فصل طلایی برگ‌ریزان!",
     "answer": "پاییز هزار رنگ",
-    "alternatives": ["پاییز", "فصل پاییز"],
-    "clues": ["فصل سوم سال با برگ‌های زرد و نارنجی.", "برگ + پالت رنگارنگ.", "هوای خنک و بارانی دارد."],
-    "visuals": [
-      {"icon": "LEAF", "label": "برگ", "color": "#EA580C", "connector": "+"},
-      {"icon": "PALETTE", "label": "رنگارنگ", "color": "#D97706", "connector": ""}
+    "alternatives": [
+      "پاییز",
+      "فصل پاییز"
     ],
-    "bonusVisual": {"icon": "RAIN", "label": "باران خنک", "color": "#3B82F6"},
-    "reward": 20
+    "clues": [
+      "فصل سوم سال با برگ‌های زرد و نارنجی.",
+      "برگ + پالت رنگارنگ.",
+      "هوای خنک و بارانی دارد."
+    ],
+    "visuals": [
+      {
+        "icon": "LEAF",
+        "label": "برگ",
+        "color": "#EA580C",
+        "connector": "+"
+      },
+      {
+        "icon": "PALETTE",
+        "label": "رنگارنگ",
+        "color": "#D97706",
+        "connector": ""
+      }
+    ],
+    "bonusVisual": {
+      "icon": "RAIN",
+      "label": "باران خنک",
+      "color": "#3B82F6"
+    },
+    "reward": 20,
+    "explanation": "پاییز به دلیل تغییر رنگ برگ درختان از سبز به زرد، نارنجی و قرمز به فصل هزاررنگ معروف است.",
+    "source": "فرهنگ عامه و ادبیات فارسی"
   },
   {
-    "id": 1011, "mode": "THREE_CLUES", "category": "HUMOR", "difficulty": 1,
+    "id": 1011,
+    "mode": "THREE_CLUES",
+    "category": "HUMOR",
+    "difficulty": 1,
     "question": "چالش روزانه طنز: چه چیزی همیشه گم می‌شود؟",
     "answer": "لنگه جوراب",
-    "alternatives": ["جوراب"],
-    "clues": ["بعد از شستشو فقط یکی از آن باقی می‌ماند!", "داخل ماشین لباسشویی ناپدید می‌شود!", "جفتش هیچ‌وقت پیدا نمی‌شود!"],
-    "reward": 20
+    "alternatives": [
+      "جوراب"
+    ],
+    "clues": [
+      "بعد از شستشو فقط یکی از آن باقی می‌ماند!",
+      "داخل ماشین لباسشویی ناپدید می‌شود!",
+      "جفتش هیچ‌وقت پیدا نمی‌شود!"
+    ],
+    "reward": 20,
+    "explanation": "گم‌شدن یک لنگه جوراب یکی از طنزآمیزترین اتفاق‌های آشنا در زندگی روزمره و هنگام شست‌وشو است.",
+    "source": "طنز روزمره"
   },
   {
-    "id": 1012, "mode": "HIDDEN_LETTERS", "category": "IDIOM", "difficulty": 2,
+    "id": 1012,
+    "mode": "HIDDEN_LETTERS",
+    "category": "IDIOM",
+    "difficulty": 2,
     "question": "چالش روزانه: کنایه از سکوت کامل و آرامش.",
     "answer": "سکوت شب",
-    "alternatives": ["آرامش شب"],
-    "clues": ["وقتی همه خوابند و صدایی نیست.", "کلمه دوم «شب» است.", "برای استراحت و فکر کردن عالی است."],
-    "reward": 20
+    "alternatives": [
+      "آرامش شب"
+    ],
+    "clues": [
+      "وقتی همه خوابند و صدایی نیست.",
+      "کلمه دوم «شب» است.",
+      "برای استراحت و فکر کردن عالی است."
+    ],
+    "reward": 20,
+    "explanation": "«سکوت شب» توصیفی ادبی برای آرامش و کم‌شدن سروصدای محیط در ساعات پایانی شب است.",
+    "source": "زبان و ادبیات فارسی"
   },
   {
-    "id": 1013, "mode": "PICTURE_PHRASE", "category": "GENERAL", "difficulty": 1,
+    "id": 1013,
+    "mode": "PICTURE_PHRASE",
+    "category": "GENERAL",
+    "difficulty": 1,
     "question": "چالش روزانه: چه صدایی را نشان می‌دهد؟",
     "answer": "زنگ مدرسه",
-    "alternatives": ["زنگ تفریح"],
-    "clues": ["محبوب‌ترین صدا برای دانش‌آموزان!", "زنگوله + کتاب و کلاس.", "یعنی وقت استراحت یا پایان کلاس."],
-    "visuals": [
-      {"icon": "BELL", "label": "زنگ", "color": "#F59E0B", "connector": "+"},
-      {"icon": "BOOK", "label": "کلاس", "color": "#2563EB", "connector": ""}
+    "alternatives": [
+      "زنگ تفریح"
     ],
-    "bonusVisual": {"icon": "SMILE", "label": "شادی بچه‌ها", "color": "#16A34A"},
-    "reward": 20
+    "clues": [
+      "محبوب‌ترین صدا برای دانش‌آموزان!",
+      "زنگوله + کتاب و کلاس.",
+      "یعنی وقت استراحت یا پایان کلاس."
+    ],
+    "visuals": [
+      {
+        "icon": "BELL",
+        "label": "زنگ",
+        "color": "#F59E0B",
+        "connector": "+"
+      },
+      {
+        "icon": "BOOK",
+        "label": "کلاس",
+        "color": "#2563EB",
+        "connector": ""
+      }
+    ],
+    "bonusVisual": {
+      "icon": "SMILE",
+      "label": "شادی بچه‌ها",
+      "color": "#16A34A"
+    },
+    "reward": 20,
+    "explanation": "زنگ مدرسه نشانه‌ی رسمی آغاز کلاس‌ها، زنگ تفریح یا پایان ساعت درسی در مدارس است.",
+    "source": "فرهنگ عمومی"
   },
   {
-    "id": 1014, "mode": "THREE_CLUES", "category": "GENERAL", "difficulty": 2,
+    "id": 1014,
+    "mode": "THREE_CLUES",
+    "category": "GENERAL",
+    "difficulty": 2,
     "question": "چالش روزانه: کدام دریا در شمال ایران است؟",
     "answer": "خزر",
-    "alternatives": ["دریای خزر"],
-    "clues": ["بزرگ‌ترین دریاچه جهان است.", "استان‌های گیلان، مازندران و گلستان کنار آن هستند.", "پاسخ فقط سه حرف دارد."],
-    "reward": 20
+    "alternatives": [
+      "دریای خزر"
+    ],
+    "clues": [
+      "بزرگ‌ترین دریاچه جهان است.",
+      "استان‌های گیلان، مازندران و گلستان کنار آن هستند.",
+      "پاسخ فقط سه حرف دارد."
+    ],
+    "reward": 20,
+    "explanation": "دریای خزر بزرگ‌ترین پهنه آبی محصور در خشکی (دریاچه) جهان است و در شمال ایران قرار دارد.",
+    "source": "اطلس جغرافیای ایران و جهان"
   },
   {
-    "id": 1015, "mode": "HYBRID", "category": "PROVERB", "difficulty": 3,
+    "id": 1015,
+    "mode": "HYBRID",
+    "category": "PROVERB",
+    "difficulty": 3,
     "question": "چالش روزانه: این ترکیب زیبا یعنی چه؟",
     "answer": "چراغ خانه",
     "alternatives": [],
-    "clues": ["کنایه از شادی و گرمی خانواده.", "خانه + نور روشن.", "می‌گویند مهمان یا لبخند ... است."],
-    "visuals": [
-      {"icon": "BULB", "label": "چراغ", "color": "#EAB308", "connector": "+"},
-      {"icon": "HOME", "label": "خانه", "color": "#0D9488", "connector": ""}
+    "clues": [
+      "کنایه از شادی و گرمی خانواده.",
+      "خانه + نور روشن.",
+      "می‌گویند مهمان یا لبخند ... است."
     ],
-    "bonusVisual": {"icon": "HEART", "label": "محبت خانواده", "color": "#EF4444"},
-    "reward": 20
+    "visuals": [
+      {
+        "icon": "BULB",
+        "label": "چراغ",
+        "color": "#EAB308",
+        "connector": "+"
+      },
+      {
+        "icon": "HOME",
+        "label": "خانه",
+        "color": "#0D9488",
+        "connector": ""
+      }
+    ],
+    "bonusVisual": {
+      "icon": "HEART",
+      "label": "محبت خانواده",
+      "color": "#EF4444"
+    },
+    "reward": 20,
+    "explanation": "«چراغ خانه» اصطلاحی محبت‌آمیز در فرهنگ فارسی برای توصیف کسی است که حضورش شادی و گرما می‌آورد.",
+    "source": "امثال و حکم و فرهنگ عامه"
   }
 ]

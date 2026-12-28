@@ -133,6 +133,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             AppScreen.DecoderHub, is AppScreen.DecoderPlay -> MusicTheme.DECODER
             AppScreen.TriviaHub, is AppScreen.TriviaPlay -> MusicTheme.TRIVIA
             AppScreen.Settings, AppScreen.About -> MusicTheme.HOME
+            AppScreen.LuckyWheel -> MusicTheme.SHOP
         }
         audioManager.setTheme(theme)
     }
@@ -689,6 +690,151 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         persistWithLevelUpCheck(updated, prevLevel, coinGain, "راه خروج از هزارتو پیدا شد!")
     }
 
+    fun recordMysteryChamberCompleted(
+        chamber: MysteryChamber,
+        stars: Int,
+        score: Int,
+        coinsEarned: Int
+    ) {
+        val state = _uiState.value
+        val already = chamber.id in state.saveData.completedMysteryChambers
+        val coinGain = if (already) 0 else coinsEarned
+        val xpGain = if (already) 0 else chamber.rewardXp
+        val prevLevel = state.saveData.playerLevel
+        val updated = state.saveData.copy(
+            coins = state.saveData.coins + coinGain,
+            xp = state.saveData.xp + xpGain,
+            completedMysteryChambers = state.saveData.completedMysteryChambers + chamber.id,
+            completedMazes = state.saveData.completedMazes + chamber.id, // keeps legacy progress badges synced
+            stats = state.saveData.stats.copy(
+                totalCoinsEarned = state.saveData.stats.totalCoinsEarned + coinGain,
+                totalScore = state.saveData.stats.totalScore + if (already) 0 else score,
+                totalCorrect = state.saveData.stats.totalCorrect + if (already) 0 else 1,
+                totalNoHintWins = state.saveData.stats.totalNoHintWins + if (!already && stars == 3) 1 else 0
+            )
+        )
+        persistWithLevelUpCheck(updated, prevLevel, coinGain, "اتاق «${chamber.titleFa}» فتح شد!")
+    }
+
+    fun spendMysteryHint(cost: Int = CoinManager.COST_SHOW_CLUE): Boolean {
+        val state = _uiState.value
+        val remaining = CoinManager.spend(state.saveData.coins, cost)
+        if (remaining == null) {
+            audioManager.playWrong()
+            showToast("سکه کافی نیست! نیاز به ${PersianText.toPersianDigits(cost)} سکه دارید.", isError = true)
+            return false
+        }
+        val updated = state.saveData.copy(
+            coins = remaining,
+            stats = state.saveData.stats.copy(
+                totalCoinsSpent = state.saveData.stats.totalCoinsSpent + cost,
+                totalHintsUsed = state.saveData.stats.totalHintsUsed + 1
+            )
+        )
+        saveManager.save(updated)
+        audioManager.playHintUsed()
+        _uiState.update { it.copy(saveData = updated) }
+        return true
+    }
+
+    fun canSpinDailyWheel(): Boolean =
+        LuckyWheelManager.canSpinToday(_uiState.value.saveData, levelManager.todayDateKey())
+
+    fun spinDailyLuckyWheel(): WheelSpinResult? {
+        val save = _uiState.value.saveData
+        val today = levelManager.todayDateKey()
+        if (!LuckyWheelManager.canSpinToday(save, today)) {
+            audioManager.playWrong()
+            val msg = if (LuckyWheelManager.isClockRollbackDetected(save, today)) {
+                "تاریخ دستگاه نسبت به آخرین چرخش عقب‌تر است!"
+            } else {
+                "گردونه شانس امروز قبلاً چرخانده شده است."
+            }
+            showToast(msg, isError = true)
+            return null
+        }
+        val prevLevel = save.playerLevel
+        val idx = LuckyWheelManager.pickWeightedSegmentIndex()
+        val result = LuckyWheelManager.applySpinResult(save, idx, today)
+        saveManager.save(result.updatedSave)
+        _uiState.update { it.copy(saveData = result.updatedSave) }
+        if (result.updatedSave.playerLevel > prevLevel) {
+            audioManager.playLevelUp()
+        }
+        return result
+    }
+
+    fun buyOrEquipCosmetic(item: ShopCosmeticItem) {
+        val save = _uiState.value.saveData
+        val owned = ShopCatalog.isOwned(save, item)
+        if (owned) {
+            val updated = when (item.category) {
+                CosmeticCategory.FRAME -> save.copy(equippedFrameId = item.id)
+                CosmeticCategory.EFFECT -> save.copy(equippedEffectId = item.id)
+                CosmeticCategory.BACKDROP -> save.copy(equippedBackdropId = item.id)
+                CosmeticCategory.THEME -> save.copy(
+                    settings = save.settings.copy(themeMode = item.targetThemeMode ?: save.settings.themeMode)
+                )
+            }
+            saveManager.save(updated)
+            audioManager.playButtonClick()
+            _uiState.update { it.copy(saveData = updated) }
+            showToast("«${item.titleFa}» فعال شد!", isError = false)
+            return
+        }
+        val remaining = CoinManager.spend(save.coins, item.coinCost)
+        if (remaining == null) {
+            audioManager.playWrong()
+            showToast("سکه کافی نیست! نیاز به ${PersianText.toPersianDigits(item.coinCost)} سکه دارید.", isError = true)
+            return
+        }
+        val withOwned = save.copy(
+            coins = remaining,
+            ownedCosmetics = save.ownedCosmetics + item.id,
+            stats = save.stats.copy(totalCoinsSpent = save.stats.totalCoinsSpent + item.coinCost)
+        )
+        val equipped = when (item.category) {
+            CosmeticCategory.FRAME -> withOwned.copy(equippedFrameId = item.id)
+            CosmeticCategory.EFFECT -> withOwned.copy(equippedEffectId = item.id)
+            CosmeticCategory.BACKDROP -> withOwned.copy(equippedBackdropId = item.id)
+            CosmeticCategory.THEME -> withOwned.copy(
+                settings = withOwned.settings.copy(themeMode = item.targetThemeMode ?: withOwned.settings.themeMode)
+            )
+        }
+        saveManager.save(equipped)
+        audioManager.playPurchaseSuccess()
+        _uiState.update { it.copy(saveData = equipped) }
+        showToast("«${item.titleFa}» خریداری و فعال شد!", isError = false)
+    }
+
+    fun buyXpBoostPack(pack: XpBoostPack) {
+        val save = _uiState.value.saveData
+        val remaining = CoinManager.spend(save.coins, pack.coinCost)
+        if (remaining == null) {
+            audioManager.playWrong()
+            showToast("سکه کافی نیست! نیاز به ${PersianText.toPersianDigits(pack.coinCost)} سکه دارید.", isError = true)
+            return
+        }
+        val prevLevel = save.playerLevel
+        val updated = save.copy(
+            coins = remaining,
+            xp = save.xp + pack.xpGrant,
+            stats = save.stats.copy(totalCoinsSpent = save.stats.totalCoinsSpent + pack.coinCost)
+        )
+        val finalSave = if (updated.playerLevel > prevLevel) {
+            val bonus = (updated.playerLevel - prevLevel) * CoinManager.config.levelUpCoinBonus
+            updated.copy(
+                coins = updated.coins + bonus,
+                stats = updated.stats.copy(totalCoinsEarned = updated.stats.totalCoinsEarned + bonus)
+            )
+        } else updated
+        saveManager.save(finalSave)
+        audioManager.playPurchaseSuccess()
+        if (finalSave.playerLevel > prevLevel) audioManager.playLevelUp()
+        _uiState.update { it.copy(saveData = finalSave) }
+        showToast("+${PersianText.toPersianDigits(pack.xpGrant)} امتیاز تجربه اضافه شد!", isError = false)
+    }
+
     fun recordDecoderCompleted(level: DecoderLevel) {
         val state = _uiState.value
         val already = level.id in state.saveData.completedDecoders
@@ -826,7 +972,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         )
         saveManager.save(updated)
         _uiState.update { it.copy(saveData = updated) }
-        audioManager.playCoin()
+        audioManager.playAchievementUnlocked()
         if (updated.playerLevel > prevLevel) audioManager.playLevelUp()
         showToast("نشان «${ach.titleFa}» دریافت شد! +${PersianText.toPersianDigits(ach.coinReward)} سکه", isError = false)
     }

@@ -37,12 +37,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.R
 import com.example.game.HubGameId
 import com.example.game.PersianText
@@ -76,12 +78,15 @@ fun HomeScreen(
     onOpenGame: (HubGameId) -> Unit,
     onOpenAllGames: () -> Unit,
     onOpenDaily: () -> Unit,
+    onOpenLuckyWheel: () -> Unit,
     onOpenShop: () -> Unit,
     onOpenRewards: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    totalMysteryChambers: Int = 20
 ) {
     val canClaimLogin = saveData.lastDailyRewardDate != dailyDateKey
     val canOpenChest = saveData.lastChestOpenDate != dailyDateKey
+    val canSpinWheel = com.example.game.LuckyWheelManager.canSpinToday(saveData, dailyDateKey)
     val totalNewSolved = saveData.completedCrosswords.size +
         saveData.completedPuzzles.size +
         saveData.completedMazes.size +
@@ -208,9 +213,14 @@ fun HomeScreen(
                     )
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_home_hero_1798406919768),
+                    val heroPreview = if (LocalInspectionMode.current) {
+                        painterResource(id = R.drawable.img_home_hero_photo_1798436673461)
+                    } else null
+                    AsyncImage(
+                        model = R.drawable.img_home_hero_photo_1798436673461,
                         contentDescription = "بنر اصلی چی می‌گه؟",
+                        placeholder = heroPreview,
+                        error = heroPreview,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -220,9 +230,9 @@ fun HomeScreen(
                             .background(
                                 Brush.horizontalGradient(
                                     listOf(
-                                        Color(0xE8070C1E),
-                                        Color(0xB81E1B4B),
-                                        Color(0x40070C1E)
+                                        Color(0xD8070C1E),
+                                        Color(0x991E1B4B),
+                                        Color(0x28070C1E)
                                     )
                                 )
                             )
@@ -269,6 +279,95 @@ fun HomeScreen(
                             modifier = Modifier.width(172.dp),
                             height = 46.dp,
                             testTag = "home_continue_button"
+                        )
+                    }
+                }
+            }
+
+            // Quick Access Row: Mystery Labyrinth & Daily Lucky Wheel
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                GlassCard(
+                    borderColor = LuminousTurquoise.copy(alpha = 0.72f),
+                    onClick = { onOpenGame(HubGameId.MAZE) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("home_mystery_labyrinth_card")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(13.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        GlassGameIcon(gameId = HubGameId.MAZE, iconSize = 40.dp)
+                        Text(
+                            text = "هزارتو و معماها",
+                            fontFamily = EstedadFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = "${PersianText.toPersianDigits(saveData.completedMysteryChambers.size)}/${PersianText.toPersianDigits(totalMysteryChambers)} اتاق فتح‌شده",
+                            style = NumericSemiBoldStyle.copy(fontSize = 11.5.sp),
+                            color = LuminousTurquoise
+                        )
+                    }
+                }
+
+                GlassCard(
+                    borderColor = if (canSpinWheel) PremiumGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+                    backgroundColor = if (canSpinWheel) PremiumGold.copy(alpha = 0.12f) else null,
+                    onClick = onOpenLuckyWheel,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("home_lucky_wheel_card")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(13.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.AutoAwesome,
+                                contentDescription = "گردونه شانس",
+                                tint = PremiumGold,
+                                modifier = Modifier.size(36.dp)
+                            )
+                            if (canSpinWheel) {
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = PremiumGold.copy(alpha = 0.25f)
+                                ) {
+                                    Text(
+                                        text = "رایگان!",
+                                        color = PremiumGold,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                    )
+                                }
+                            }
+                        }
+                        Text(
+                            text = "گردونه شانس روزانه",
+                            fontFamily = EstedadFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = if (canSpinWheel) "چرخش امروز آماده است" else "فردا دوباره امتحان کنید",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (canSpinWheel) PremiumGold else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -330,16 +429,21 @@ fun HomeScreen(
                     .testTag("home_daily_button")
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_daily_banner_1798406920418),
+                    val dailyPreview = if (LocalInspectionMode.current) {
+                        painterResource(id = R.drawable.img_daily_banner_photo_1798436674231)
+                    } else null
+                    AsyncImage(
+                        model = R.drawable.img_daily_banner_photo_1798436674231,
                         contentDescription = "چالش روزانه",
+                        placeholder = dailyPreview,
+                        error = dailyPreview,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(Brush.horizontalGradient(listOf(Color(0xE0070C1E), Color(0x88134E4A))))
+                            .background(Brush.horizontalGradient(listOf(Color(0xD6070C1E), Color(0x70134E4A))))
                     )
                     Row(
                         modifier = Modifier

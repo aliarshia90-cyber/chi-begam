@@ -69,6 +69,7 @@ fun RewardsScreen(
     onOpenChest: () -> Unit,
     onClaimMission: (MissionDef) -> Unit,
     onClaimAchievement: (AchievementDef) -> Unit,
+    onOpenLuckyWheel: () -> Unit,
     onOpenShop: () -> Unit
 ) {
     val visual = LocalVisualConfig.current
@@ -122,6 +123,39 @@ fun RewardsScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                item {
+                    val canSpin = com.example.game.LuckyWheelManager.canSpinToday(saveData, todayDateKey)
+                    GlassCard(
+                        borderColor = if (canSpin) PremiumGold else LuminousTurquoise.copy(alpha = 0.45f),
+                        backgroundColor = if (canSpin) PremiumGold.copy(alpha = 0.14f) else null,
+                        onClick = onOpenLuckyWheel,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            GlassRewardsIcon(iconSize = 40.dp, accent = if (canSpin) PremiumGold else LuminousTurquoise)
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = "گردونه شانس روزانه (رایگان)",
+                                    fontFamily = EstedadFontFamily,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = if (canSpin) "امروز می‌توانید رایگان بچرخانید و سکه، راهنما یا پوسته ببرید!" else "جایزه امروز دریافت شده • فردا برگردید",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (canSpin) PremiumGold else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
                 item {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
                         GlassCard(

@@ -116,7 +116,7 @@ enum class HubGameId(
     HYBRID("معمای ترکیبی", "تصویر + سرنخ + حروف", ModeHybridBlue, "ترکیبی"),
     CROSSWORD("جدول هوش", "جدول واقعی افقی و عمودی", ModeCrosswordRose, "جدید"),
     PICTURE_PUZZLE("پازل تصویری", "اسلایدی، جابه‌جایی و جورچین", ModePuzzleIndigo, "جدید"),
-    MAZE("هزار تو", "مسیر، کلید مخفی و درِ قفل", ModeMazeCyan, "جدید"),
+    MAZE("هزارتو و معماها", "اتاق‌های رازآلود و معماهای چندلایه", ModeMazeCyan, "بازسازی"),
     DECODER("رمزگشا", "دنباله‌ها، الگو و رمزها", ModeDecoderEmerald, "جدید"),
     TRIVIA("دانستنی‌ها", "۲۴ دسته علمی، فلسفی و عمومی", ModeTriviaGold, "جدید")
 }
@@ -318,6 +318,14 @@ data class SaveData(
     val inventory: HintInventory = HintInventory(),
     val settings: GameSettings = GameSettings(),
     val completedDailyDates: Set<String> = emptySet(),
+    val completedMysteryChambers: Set<Int> = emptySet(),
+    val lastWheelSpinDate: String = "",
+    val lastWheelSpinEpochMillis: Long = 0L,
+    val wheelSpinCount: Int = 0,
+    val ownedCosmetics: Set<String> = emptySet(),
+    val equippedFrameId: String = "frame_default",
+    val equippedEffectId: String = "fx_default",
+    val equippedBackdropId: String = "bg_default",
     val stats: GameStats = GameStats()
 ) {
     val playerLevel: Int
@@ -327,7 +335,7 @@ data class SaveData(
         get() = xp % CoinManager.config.xpPerPlayerLevel
 
     companion object {
-        const val CURRENT_SCHEMA_VERSION = 3
+        const val CURRENT_SCHEMA_VERSION = 4
     }
 }
 
@@ -347,6 +355,7 @@ sealed interface AppScreen {
     data class TriviaPlay(val category: PuzzleCategory?) : AppScreen
     data object Settings : AppScreen
     data object About : AppScreen
+    data object LuckyWheel : AppScreen
 }
 
 data class LetterTile(

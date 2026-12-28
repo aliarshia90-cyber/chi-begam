@@ -9,24 +9,10 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 /**
- * Bundled Persian Typography System (local .ttf resources, zero network dependency):
- * - Headings / Display / Titles: Estedad Bold & ExtraBold
- * - Body Copy / Descriptions: Vazirmatn Regular
- * - Buttons / Navigation / Action Labels: Vazirmatn Medium
- * - Numbers / Scores / Timers: Vazirmatn SemiBold (tabular numerals `tnum`)
+ * Unified Bundled Persian Typography System (local vazirmatn.ttf, zero network dependency):
+ * All headings, body copy, menus, dialogs, buttons, badges, and numbers render strictly
+ * with Vazirmatn for cohesive RTL shaping, half-space (ZWNJ) support, and crisp readability.
  */
-val LalezarFontFamily = FontFamily(
-    Font(R.font.lalezar, FontWeight.Normal)
-)
-
-val EstedadFontFamily = FontFamily(
-    Font(R.font.estedad, FontWeight.Normal),
-    Font(R.font.estedad, FontWeight.Medium),
-    Font(R.font.estedad, FontWeight.SemiBold),
-    Font(R.font.estedad, FontWeight.Bold),
-    Font(R.font.estedad, FontWeight.ExtraBold)
-)
-
 val VazirmatnFontFamily = FontFamily(
     Font(R.font.vazirmatn, FontWeight.Normal),
     Font(R.font.vazirmatn, FontWeight.Medium),
@@ -34,6 +20,10 @@ val VazirmatnFontFamily = FontFamily(
     Font(R.font.vazirmatn, FontWeight.Bold),
     Font(R.font.vazirmatn, FontWeight.ExtraBold)
 )
+
+// Unified aliases pointing to Vazirmatn so every screen and dialog uses one standard Persian font
+val LalezarFontFamily = VazirmatnFontFamily
+val EstedadFontFamily = VazirmatnFontFamily
 
 // Dedicated shared TextStyle tokens matching the visual brief
 val NumericSemiBoldStyle = TextStyle(
@@ -50,7 +40,7 @@ val ButtonMediumStyle = TextStyle(
 )
 
 val HeadingBoldStyle = TextStyle(
-    fontFamily = EstedadFontFamily,
+    fontFamily = VazirmatnFontFamily,
     fontWeight = FontWeight.Bold
 )
 
@@ -58,37 +48,37 @@ fun buildAppTypography(scale: Float = 1f): Typography {
     val s = scale.coerceIn(0.85f, 1.25f)
     return Typography(
         displayLarge = TextStyle(
-            fontFamily = EstedadFontFamily,
+            fontFamily = VazirmatnFontFamily,
             fontWeight = FontWeight.ExtraBold,
             fontSize = (32 * s).sp,
             lineHeight = (42 * s).sp
         ),
         displayMedium = TextStyle(
-            fontFamily = EstedadFontFamily,
+            fontFamily = VazirmatnFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = (26 * s).sp,
             lineHeight = (34 * s).sp
         ),
         headlineLarge = TextStyle(
-            fontFamily = EstedadFontFamily,
+            fontFamily = VazirmatnFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = (22 * s).sp,
             lineHeight = (30 * s).sp
         ),
         headlineMedium = TextStyle(
-            fontFamily = EstedadFontFamily,
+            fontFamily = VazirmatnFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = (19 * s).sp,
             lineHeight = (27 * s).sp
         ),
         titleLarge = TextStyle(
-            fontFamily = EstedadFontFamily,
+            fontFamily = VazirmatnFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = (17 * s).sp,
             lineHeight = (25 * s).sp
         ),
         titleMedium = TextStyle(
-            fontFamily = EstedadFontFamily,
+            fontFamily = VazirmatnFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = (15 * s).sp,
             lineHeight = (22 * s).sp

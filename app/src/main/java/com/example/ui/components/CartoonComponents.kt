@@ -125,12 +125,37 @@ fun WarmCartoonBackground(
     val blurRadiusDp = if (visual.highGraphics && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         (visual.blurIntensity * 38f).dp
     } else 0.dp
+    val equippedBackdropRes = when (visual.equippedBackdropId) {
+        "bg_compass_photo" -> com.example.R.drawable.img_home_hero_photo_1798436673461
+        "bg_isfahan_mosaic" -> com.example.R.drawable.img_puzzle_persian_mosaic_1798436675355
+        "bg_journal_twilight" -> com.example.R.drawable.img_daily_banner_photo_1798436674231
+        else -> null
+    }
+    val effectiveBlob3 = visual.effectAccentTint ?: blob3
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(Brush.verticalGradient(bgStops))
     ) {
+        if (equippedBackdropRes != null) {
+            coil.compose.AsyncImage(
+                model = equippedBackdropRes,
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                alpha = if (visual.isDark) 0.14f else 0.08f,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            bgStops.map { it.copy(alpha = if (visual.isDark) 0.72f else 0.80f) }
+                        )
+                    )
+            )
+        }
         if (visual.highGraphics) {
             val orbModifier = if (blurRadiusDp > 2.dp) {
                 Modifier.fillMaxSize().blur(blurRadiusDp)
@@ -156,7 +181,7 @@ fun WarmCartoonBackground(
                 )
                 drawCircle(
                     brush = Brush.radialGradient(
-                        listOf(blob3.copy(alpha = if (visual.isDark) 0.17f else 0.38f), Color.Transparent),
+                        listOf(effectiveBlob3.copy(alpha = if (visual.isDark) 0.21f else 0.38f), Color.Transparent),
                         center = Offset(size.width * 0.85f, size.height * 0.88f),
                         radius = size.width * 0.54f
                     ),

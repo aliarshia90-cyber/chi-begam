@@ -105,7 +105,10 @@ data class ChiMigeVisualConfig(
     val reduceAnimations: Boolean = false,
     val highGraphics: Boolean = true,
     val blurIntensity: Float = 0.70f,
-    val animationIntensity: Float = 0.85f
+    val animationIntensity: Float = 0.85f,
+    val equippedFrameId: String = "frame_default",
+    val equippedEffectId: String = "fx_default",
+    val equippedBackdropId: String = "bg_default"
 ) {
     val bgGradient: List<Color>
         get() = when (themeMode) {
@@ -127,11 +130,28 @@ data class ChiMigeVisualConfig(
             ThemeMode.LIGHT_GLASS -> Color(0xFFF6F8FF).copy(alpha = 0.72f + blurIntensity * 0.15f)
         }
 
+    val frameAccentTint: Color?
+        get() = when (equippedFrameId) {
+            "frame_royal_gold" -> PremiumGold
+            "frame_turquoise_glow" -> LuminousTurquoise
+            "frame_ruby_velvet" -> Color(0xFFF43F5E)
+            else -> null
+        }
+
+    val effectAccentTint: Color?
+        get() = when (equippedEffectId) {
+            "fx_gold_sparks" -> Color(0xFFFBBF24)
+            "fx_teal_aurora" -> Color(0xFF14B8A6)
+            else -> null
+        }
+
     val glassRimLight: Color
-        get() = if (isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.95f)
+        get() = frameAccentTint?.copy(alpha = if (isDark) 0.56f else 0.72f)
+            ?: if (isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.95f)
 
     val glassRimDark: Color
-        get() = if (isDark) Color.White.copy(alpha = 0.06f) else Color(0xFF94A3B8).copy(alpha = 0.26f)
+        get() = frameAccentTint?.copy(alpha = if (isDark) 0.18f else 0.24f)
+            ?: if (isDark) Color.White.copy(alpha = 0.06f) else Color(0xFF94A3B8).copy(alpha = 0.26f)
 }
 
 val LocalVisualConfig = staticCompositionLocalOf { ChiMigeVisualConfig() }
@@ -144,6 +164,9 @@ fun ChiMigeTheme(
     highGraphics: Boolean = true,
     blurIntensity: Float = 0.70f,
     animationIntensity: Float = 0.85f,
+    equippedFrameId: String = "frame_default",
+    equippedEffectId: String = "fx_default",
+    equippedBackdropId: String = "bg_default",
     content: @Composable () -> Unit
 ) {
     val isDark = themeMode != ThemeMode.LIGHT_GLASS
@@ -159,7 +182,10 @@ fun ChiMigeTheme(
         reduceAnimations = reduceAnimations,
         highGraphics = highGraphics,
         blurIntensity = blurIntensity.coerceIn(0f, 1f),
-        animationIntensity = if (reduceAnimations) 0f else animationIntensity.coerceIn(0f, 1f)
+        animationIntensity = if (reduceAnimations) 0f else animationIntensity.coerceIn(0f, 1f),
+        equippedFrameId = equippedFrameId,
+        equippedEffectId = equippedEffectId,
+        equippedBackdropId = equippedBackdropId
     )
 
     CompositionLocalProvider(

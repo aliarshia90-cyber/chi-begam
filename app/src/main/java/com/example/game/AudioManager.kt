@@ -352,6 +352,71 @@ class AudioManager(context: Context) {
         }
     }
 
+    fun playWheelTick() {
+        vibrate(8L)
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch { playPcm(synthesizeChime(1080.0, 28, sfxAmp(0.16f), 0.22)) }
+    }
+
+    fun playWheelWin() {
+        vibratePattern(longArrayOf(0L, 35L, 35L, 55L, 35L, 80L))
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(523.25, 75, sfxAmp(0.22f), 0.36),
+                    synthesizeChime(659.25, 75, sfxAmp(0.23f), 0.38),
+                    synthesizeChime(783.99, 80, sfxAmp(0.24f), 0.40),
+                    synthesizeChime(1046.50, 95, sfxAmp(0.25f), 0.42),
+                    synthesizeChord(doubleArrayOf(1046.50, 1318.51, 1567.98, 2093.0), 340, sfxAmp(0.25f))
+                )
+            )
+        }
+    }
+
+    fun playClueDiscovered() {
+        vibrate(20L)
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(587.33, 65, sfxAmp(0.18f), 0.40),
+                    synthesizeChime(880.0, 90, sfxAmp(0.20f), 0.44),
+                    synthesizeChord(doubleArrayOf(1174.66, 1760.0), 170, sfxAmp(0.18f))
+                )
+            )
+        }
+    }
+
+    fun playDoorUnlock() {
+        vibratePattern(longArrayOf(0L, 28L, 30L, 55L))
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeBuzz(190.0, 65, sfxAmp(0.15f)),
+                    synthesizeChime(523.25, 75, sfxAmp(0.20f), 0.34),
+                    synthesizeChord(doubleArrayOf(783.99, 1046.50, 1318.51), 240, sfxAmp(0.22f))
+                )
+            )
+        }
+    }
+
+    fun playAchievementUnlocked() {
+        vibratePattern(longArrayOf(0L, 40L, 45L, 70L))
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(659.25, 75, sfxAmp(0.22f), 0.36),
+                    synthesizeChime(783.99, 75, sfxAmp(0.23f), 0.38),
+                    synthesizeChime(1046.50, 90, sfxAmp(0.24f), 0.42),
+                    synthesizeChord(doubleArrayOf(1318.51, 1567.98, 2093.0), 310, sfxAmp(0.24f))
+                )
+            )
+        }
+    }
+
     fun release() {
         stopBackgroundMusic()
         scope.cancel()

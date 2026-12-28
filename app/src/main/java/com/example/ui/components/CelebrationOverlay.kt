@@ -249,11 +249,11 @@ fun CelebrationOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 val previewPainter = if (LocalInspectionMode.current) {
-                    painterResource(R.drawable.img_victory_art_1798406921552)
+                    painterResource(R.drawable.img_victory_trophy_photo_1798436675096)
                 } else null
                 Box(contentAlignment = Alignment.Center) {
                     AsyncImage(
-                        model = R.drawable.img_victory_art_1798406921552,
+                        model = R.drawable.img_victory_trophy_photo_1798436675096,
                         contentDescription = "جام پیروزی",
                         placeholder = previewPainter,
                         error = previewPainter,

@@ -20,6 +20,7 @@ class ProContentRepository(context: Context? = null) {
     val crosswordLevels: List<CrosswordLevel>
     val puzzleLevels: List<PicturePuzzleLevel>
     val mazeLevels: List<MazeLevel>
+    val mysteryChambers: List<MysteryChamber>
 
     init {
         val loadedTrivia = if (context != null) {
@@ -35,6 +36,7 @@ class ProContentRepository(context: Context? = null) {
         crosswordLevels = buildVerifiedCrosswords()
         puzzleLevels = buildPicturePuzzles()
         mazeLevels = buildVerifiedMazes()
+        mysteryChambers = if (context != null) MysteryLabyrinthRepository.loadChambers(context) else emptyList()
     }
 
     fun triviaForCategory(category: PuzzleCategory?): List<TriviaQuestion> =
@@ -43,6 +45,7 @@ class ProContentRepository(context: Context? = null) {
     fun getCrosswordById(id: Int): CrosswordLevel? = crosswordLevels.firstOrNull { it.id == id }
     fun getPuzzleById(id: Int): PicturePuzzleLevel? = puzzleLevels.firstOrNull { it.id == id }
     fun getMazeById(id: Int): MazeLevel? = mazeLevels.firstOrNull { it.id == id }
+    fun getMysteryChamberById(id: Int): MysteryChamber? = mysteryChambers.firstOrNull { it.id == id }
     fun getDecoderById(id: Int): DecoderLevel? = decoderLevels.firstOrNull { it.id == id }
 
     companion object {
@@ -87,7 +90,8 @@ class ProContentRepository(context: Context? = null) {
                     correctOptionIndex = obj.getInt("correctOptionIndex"),
                     explanation = obj.optString("explanation", ""),
                     hint = obj.optString("hint", ""),
-                    reward = 15
+                    reward = 15,
+                    source = obj.optString("source", "")
                 )
             }
         } catch (_: Exception) {

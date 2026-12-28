@@ -1,24 +1,36 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import com.example.R
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
- * Renders any cropped sub-tile of our 12 bespoke vector scenes for Picture Puzzles
- * so every stage displays razor-sharp, unique, zero-download artwork at 3x3, 4x4, or 5x5!
+ * Renders any cropped sub-tile for Picture Puzzles.
+ * PERSIAN_MOSAIC uses a real bundled Isfahan architectural mosaic photograph sliced precisely
+ * across 3x3, 4x4, or 5x5 grids; the remaining 11 themes use procedural vector scenes.
  */
 @Composable
 fun PuzzleTileArtwork(
@@ -28,6 +40,30 @@ fun PuzzleTileArtwork(
     tileCol: Int,
     modifier: Modifier = Modifier
 ) {
+    if (themeKey == "PERSIAN_MOSAIC") {
+        val resources = LocalContext.current.resources
+        val mosaicBitmap = remember(resources) {
+            ImageBitmap.imageResource(resources, R.drawable.img_puzzle_persian_mosaic_1798436675355)
+        }
+        Canvas(modifier = modifier.fillMaxSize()) {
+            val safeGrid = gridSize.coerceAtLeast(1)
+            val srcTileW = mosaicBitmap.width / safeGrid
+            val srcTileH = mosaicBitmap.height / safeGrid
+            val srcX = (tileCol.coerceIn(0, safeGrid - 1) * srcTileW)
+            val srcY = (tileRow.coerceIn(0, safeGrid - 1) * srcTileH)
+            val actualW = if (tileCol == safeGrid - 1) mosaicBitmap.width - srcX else srcTileW
+            val actualH = if (tileRow == safeGrid - 1) mosaicBitmap.height - srcY else srcTileH
+            drawImage(
+                image = mosaicBitmap,
+                srcOffset = IntOffset(srcX, srcY),
+                srcSize = IntSize(actualW.coerceAtLeast(1), actualH.coerceAtLeast(1)),
+                dstOffset = IntOffset.Zero,
+                dstSize = IntSize(size.width.roundToInt().coerceAtLeast(1), size.height.roundToInt().coerceAtLeast(1))
+            )
+        }
+        return
+    }
+
     Canvas(modifier = modifier.fillMaxSize()) {
         val fullW = size.width * gridSize
         val fullH = size.height * gridSize
@@ -47,6 +83,16 @@ fun FullPuzzleArtwork(
     themeKey: String,
     modifier: Modifier = Modifier
 ) {
+    if (themeKey == "PERSIAN_MOSAIC") {
+        Image(
+            painter = painterResource(id = R.drawable.img_puzzle_persian_mosaic_1798436675355),
+            contentDescription = "تصویر واقعی کاشی‌کاری ایرانی اصفهان",
+            contentScale = ContentScale.Crop,
+            modifier = modifier.fillMaxSize()
+        )
+        return
+    }
+
     Canvas(modifier = modifier.fillMaxSize()) {
         drawFullThemeScene(themeKey, size.width, size.height)
     }

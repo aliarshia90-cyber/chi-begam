@@ -128,6 +128,14 @@ class SaveManager(
             root.put("claimedMissions", JSONArray(data.claimedMissions.sorted()))
             root.put("claimedCategoryRewards", JSONArray(data.claimedCategoryRewards.sorted()))
             root.put("completedDailyDates", JSONArray(data.completedDailyDates.sorted()))
+            root.put("completedMysteryChambers", JSONArray(data.completedMysteryChambers.sorted()))
+            root.put("lastWheelSpinDate", data.lastWheelSpinDate)
+            root.put("lastWheelSpinEpochMillis", data.lastWheelSpinEpochMillis)
+            root.put("wheelSpinCount", data.wheelSpinCount.coerceAtLeast(0))
+            root.put("ownedCosmetics", JSONArray(data.ownedCosmetics.sorted()))
+            root.put("equippedFrameId", data.equippedFrameId)
+            root.put("equippedEffectId", data.equippedEffectId)
+            root.put("equippedBackdropId", data.equippedBackdropId)
 
             val txArr = JSONArray()
             data.transactions.forEach { tx ->
@@ -326,6 +334,14 @@ class SaveManager(
                 inventory = inventory,
                 settings = settings,
                 completedDailyDates = parseStringSet(root.optJSONArray("completedDailyDates")).filter { it.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) }.toSet(),
+                completedMysteryChambers = parseIntSet(root.optJSONArray("completedMysteryChambers")),
+                lastWheelSpinDate = root.optString("lastWheelSpinDate", ""),
+                lastWheelSpinEpochMillis = root.optLong("lastWheelSpinEpochMillis", 0L).coerceAtLeast(0L),
+                wheelSpinCount = root.optInt("wheelSpinCount", 0).coerceAtLeast(0),
+                ownedCosmetics = parseStringSet(root.optJSONArray("ownedCosmetics")),
+                equippedFrameId = root.optString("equippedFrameId", "frame_default").ifBlank { "frame_default" },
+                equippedEffectId = root.optString("equippedEffectId", "fx_default").ifBlank { "fx_default" },
+                equippedBackdropId = root.optString("equippedBackdropId", "bg_default").ifBlank { "bg_default" },
                 stats = stats
             )
         }

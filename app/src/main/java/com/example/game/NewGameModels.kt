@@ -76,7 +76,8 @@ data class DecoderLevel(
     val correctOptionIndex: Int,
     val explanation: String,
     val hint: String,
-    val reward: Int = 15
+    val reward: Int = 15,
+    val source: String = ""
 )
 
 // ─── 5. Trivia (دانستنی‌ها) ──────────────────────────────────────────────────

@@ -1,0 +1,201 @@
+package com.example.game
+
+import androidx.compose.ui.graphics.Color
+
+enum class CosmeticCategory(val titleFa: String) {
+    FRAME("پوسته و قاب"),
+    THEME("تم ویژه"),
+    EFFECT("افکت بصری"),
+    BACKDROP("پس‌زمینه اختصاصی")
+}
+
+data class ShopCosmeticItem(
+    val id: String,
+    val titleFa: String,
+    val descriptionFa: String,
+    val category: CosmeticCategory,
+    val coinCost: Int,
+    val accent: Color,
+    val badgeFa: String? = null,
+    val targetThemeMode: ThemeMode? = null,
+    val defaultOwned: Boolean = false
+)
+
+data class XpBoostPack(
+    val id: String,
+    val titleFa: String,
+    val descriptionFa: String,
+    val coinCost: Int,
+    val xpGrant: Int,
+    val badgeFa: String? = null
+)
+
+object ShopCatalog {
+
+    val COSMETIC_ITEMS: List<ShopCosmeticItem> = listOf(
+        // Frames / Skins
+        ShopCosmeticItem(
+            id = "frame_default",
+            titleFa = "قاب کلاسیک شیشه‌ای",
+            descriptionFa = "قاب پیش‌فرض شفاف و هماهنگ با تمام تم‌ها.",
+            category = CosmeticCategory.FRAME,
+            coinCost = 0,
+            accent = Color(0xFF94A3B8),
+            defaultOwned = true
+        ),
+        ShopCosmeticItem(
+            id = "frame_royal_gold",
+            titleFa = "قاب طلایی سلطنتی",
+            descriptionFa = "حاشیه طلایی لوکس برای کارت‌های پروفایل و صفحه خانه.",
+            category = CosmeticCategory.FRAME,
+            coinCost = 90,
+            accent = Color(0xFFF59E0B),
+            badgeFa = "محبوب"
+        ),
+        ShopCosmeticItem(
+            id = "frame_turquoise_glow",
+            titleFa = "قاب فیروزه‌ای کهکشانی",
+            descriptionFa = "درخشش ملایم فیروزه‌ای الهام‌گرفته از معماری ایرانی.",
+            category = CosmeticCategory.FRAME,
+            coinCost = 110,
+            accent = Color(0xFF2DD4BF)
+        ),
+        ShopCosmeticItem(
+            id = "frame_ruby_velvet",
+            titleFa = "قاب یاقوتی شب",
+            descriptionFa = "رنگ گرم زرشکی-طلایی برای ظاهر خاص و متفاوت.",
+            category = CosmeticCategory.FRAME,
+            coinCost = 130,
+            accent = Color(0xFFF43F5E),
+            badgeFa = "ویژه"
+        ),
+
+        // Themes
+        ShopCosmeticItem(
+            id = "theme_dark_glass",
+            titleFa = "تم شیشه سرمه‌ای لوکس",
+            descriptionFa = "تم استاندارد شبانه با کنتراست عالی و عمق بصری.",
+            category = CosmeticCategory.THEME,
+            coinCost = 0,
+            accent = Color(0xFF38BDF8),
+            targetThemeMode = ThemeMode.DARK_GLASS,
+            defaultOwned = true
+        ),
+        ShopCosmeticItem(
+            id = "theme_midnight_purple",
+            titleFa = "تم بنفش شبانه",
+            descriptionFa = "فضای رازآلود بنفش عمیق همراه با جزئیات طلایی.",
+            category = CosmeticCategory.THEME,
+            coinCost = 75,
+            accent = Color(0xFFA855F7),
+            targetThemeMode = ThemeMode.MIDNIGHT_PURPLE,
+            badgeFa = "جدید"
+        ),
+        ShopCosmeticItem(
+            id = "theme_light_glass",
+            titleFa = "تم شیشه روشن یخی",
+            descriptionFa = "حالت روشن، خوانا و تمیز برای استفاده در روز.",
+            category = CosmeticCategory.THEME,
+            coinCost = 60,
+            accent = Color(0xFF0EA5E9),
+            targetThemeMode = ThemeMode.LIGHT_GLASS
+        ),
+
+        // Visual Effects
+        ShopCosmeticItem(
+            id = "fx_default",
+            titleFa = "نورپردازی استاندارد",
+            descriptionFa = "ذرات آرام و متعادل با مصرف باتری بهینه.",
+            category = CosmeticCategory.EFFECT,
+            coinCost = 0,
+            accent = Color(0xFF94A3B8),
+            defaultOwned = true
+        ),
+        ShopCosmeticItem(
+            id = "fx_gold_sparks",
+            titleFa = "باران ذرات طلایی",
+            descriptionFa = "جلوه درخشان طلایی هنگام حل معماها و گردونه.",
+            category = CosmeticCategory.EFFECT,
+            coinCost = 100,
+            accent = Color(0xFFFBBF24),
+            badgeFa = "پرفروش"
+        ),
+        ShopCosmeticItem(
+            id = "fx_teal_aurora",
+            titleFa = "هاله فیروزه‌ای",
+            descriptionFa = "درخشش آرام فیروزه‌ای روی پیروزی‌ها و کشف سرنخ.",
+            category = CosmeticCategory.EFFECT,
+            coinCost = 120,
+            accent = Color(0xFF14B8A6)
+        ),
+
+        // Backdrops (using our genuine bundled offline photos!)
+        ShopCosmeticItem(
+            id = "bg_default",
+            titleFa = "گرادیان شبانه پایه",
+            descriptionFa = "پس‌زمینه صاف و سبک با مصرف حافظه حداقل.",
+            category = CosmeticCategory.BACKDROP,
+            coinCost = 0,
+            accent = Color(0xFF64748B),
+            defaultOwned = true
+        ),
+        ShopCosmeticItem(
+            id = "bg_compass_photo",
+            titleFa = "قطب‌نمای رازآلود",
+            descriptionFa = "پس‌زمینه تاریک واقعی قطب‌نما، منشور و سکه طلا.",
+            category = CosmeticCategory.BACKDROP,
+            coinCost = 120,
+            accent = Color(0xFFF59E0B),
+            badgeFa = "عکس واقعی"
+        ),
+        ShopCosmeticItem(
+            id = "bg_isfahan_mosaic",
+            titleFa = "کاشی‌کاری اصیل اصفهان",
+            descriptionFa = "طرح واقعی و لطیف کاشی‌های فیروزه‌ای-لاجوردی پشت کارت‌ها.",
+            category = CosmeticCategory.BACKDROP,
+            coinCost = 140,
+            accent = Color(0xFF0D9488),
+            badgeFa = "عکس واقعی"
+        ),
+        ShopCosmeticItem(
+            id = "bg_journal_twilight",
+            titleFa = "دفتر کهن و ساعت شنی",
+            descriptionFa = "فضای آرام و معمایی گرگ‌ومیش برای عاشقان رمزگشایی.",
+            category = CosmeticCategory.BACKDROP,
+            coinCost = 120,
+            accent = Color(0xFF8B5CF6),
+            badgeFa = "عکس واقعی"
+        )
+    )
+
+    val XP_PACKS: List<XpBoostPack> = listOf(
+        XpBoostPack(
+            id = "xp_pack_small",
+            titleFa = "بسته تجربه آغازین",
+            descriptionFa = "+۱۲۰ امتیاز تجربه فوری برای جهش سریع‌تر سطح بازیکن.",
+            coinCost = 35,
+            xpGrant = 120
+        ),
+        XpBoostPack(
+            id = "xp_pack_pro",
+            titleFa = "بسته تجربه حرفه‌ای",
+            descriptionFa = "+۳۰۰ امتیاز تجربه (بیش از یک سطح کامل!).",
+            coinCost = 75,
+            xpGrant = 300,
+            badgeFa = "ارزش عالی"
+        )
+    )
+
+    fun isOwned(save: SaveData, item: ShopCosmeticItem): Boolean =
+        item.defaultOwned || item.id in save.ownedCosmetics
+
+    fun isEquipped(save: SaveData, item: ShopCosmeticItem): Boolean = when (item.category) {
+        CosmeticCategory.FRAME -> save.equippedFrameId == item.id
+        CosmeticCategory.EFFECT -> save.equippedEffectId == item.id
+        CosmeticCategory.BACKDROP -> save.equippedBackdropId == item.id
+        CosmeticCategory.THEME -> item.targetThemeMode != null && save.settings.themeMode == item.targetThemeMode
+    }
+
+    fun getItemById(id: String): ShopCosmeticItem? =
+        COSMETIC_ITEMS.firstOrNull { it.id == id }
+}

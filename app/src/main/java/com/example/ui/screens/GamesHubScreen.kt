@@ -97,7 +97,7 @@ fun GamesHubScreen(
                         }
                         HubGameId.CROSSWORD -> saveData.completedCrosswords.size to proRepo.crosswordLevels.size
                         HubGameId.PICTURE_PUZZLE -> saveData.completedPuzzles.size to proRepo.puzzleLevels.size
-                        HubGameId.MAZE -> saveData.completedMazes.size to proRepo.mazeLevels.size
+                        HubGameId.MAZE -> saveData.completedMysteryChambers.size to proRepo.mysteryChambers.size
                         HubGameId.DECODER -> saveData.completedDecoders.size to proRepo.decoderLevels.size
                         HubGameId.TRIVIA -> saveData.stats.triviaCorrect to proRepo.triviaQuestions.size
                     }

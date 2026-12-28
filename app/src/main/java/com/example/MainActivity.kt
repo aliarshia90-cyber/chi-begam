@@ -63,8 +63,9 @@ import com.example.ui.screens.GameplayScreen
 import com.example.ui.screens.GamesHubScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LevelSelectScreen
-import com.example.ui.screens.MazeHubScreen
-import com.example.ui.screens.MazePlayScreen
+import com.example.ui.screens.LuckyWheelScreen
+import com.example.ui.screens.MysteryChamberPlayScreen
+import com.example.ui.screens.MysteryLabyrinthHubScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.PuzzleHubScreen
 import com.example.ui.screens.PuzzlePlayScreen
@@ -98,7 +99,10 @@ class MainActivity : ComponentActivity() {
                 reduceAnimations = settings.reduceAnimations,
                 highGraphics = settings.graphicsQuality != GraphicsQuality.LOW,
                 blurIntensity = settings.blurIntensity,
-                animationIntensity = settings.animationIntensity
+                animationIntensity = settings.animationIntensity,
+                equippedFrameId = uiState.saveData.equippedFrameId,
+                equippedEffectId = uiState.saveData.equippedEffectId,
+                equippedBackdropId = uiState.saveData.equippedBackdropId
             ) {
                 val activeTab = (uiState.currentScreen as? AppScreen.TabHost)?.tab
                 val totalClassicCompleted = viewModel.levelManager.allLevels.count {
@@ -148,9 +152,11 @@ class MainActivity : ComponentActivity() {
                                             onOpenGame = viewModel::openHubGame,
                                             onOpenAllGames = { viewModel.selectTab(MainTab.GAMES) },
                                             onOpenDaily = viewModel::openDailyChallenge,
+                                            onOpenLuckyWheel = { viewModel.navigateTo(AppScreen.LuckyWheel) },
                                             onOpenShop = { viewModel.selectTab(MainTab.SHOP) },
                                             onOpenRewards = { viewModel.selectTab(MainTab.REWARDS) },
-                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) }
+                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) },
+                                            totalMysteryChambers = viewModel.proRepo.mysteryChambers.size
                                         )
 
                                         MainTab.GAMES -> GamesHubScreen(
@@ -167,6 +173,8 @@ class MainActivity : ComponentActivity() {
                                             storeProducts = uiState.storeProducts,
                                             onBuySingleHint = viewModel::buySingleHint,
                                             onBuyBundle = viewModel::buyBundle,
+                                            onBuyCosmeticOrEquip = viewModel::buyOrEquipCosmetic,
+                                            onBuyXpPack = viewModel::buyXpBoostPack,
                                             onRequestBazaarPurchase = viewModel::requestBazaarPurchase,
                                             onRefreshBilling = viewModel::refreshBillingConnection,
                                             onRestorePurchases = viewModel::restoreBazaarPurchases,
@@ -182,6 +190,7 @@ class MainActivity : ComponentActivity() {
                                             onOpenChest = viewModel::openMysteryChest,
                                             onClaimMission = viewModel::claimMission,
                                             onClaimAchievement = viewModel::claimAchievement,
+                                            onOpenLuckyWheel = { viewModel.navigateTo(AppScreen.LuckyWheel) },
                                             onOpenShop = { viewModel.selectTab(MainTab.SHOP) }
                                         )
 
@@ -282,28 +291,29 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
 
-                                    AppScreen.MazeHub -> MazeHubScreen(
-                                        levels = viewModel.proRepo.mazeLevels,
+                                    AppScreen.MazeHub -> MysteryLabyrinthHubScreen(
+                                        chambers = viewModel.proRepo.mysteryChambers,
                                         saveData = uiState.saveData,
                                         onBack = viewModel::navigateBack,
                                         onShopClick = { viewModel.selectTab(MainTab.SHOP) },
-                                        onOpenLevel = { id -> viewModel.navigateTo(AppScreen.MazePlay(id)) }
+                                        onOpenChamber = { id -> viewModel.navigateTo(AppScreen.MazePlay(id)) }
                                     )
 
                                     is AppScreen.MazePlay -> {
-                                        val level = viewModel.proRepo.getMazeById(screen.levelId)
-                                            ?: viewModel.proRepo.mazeLevels.first()
-                                        val nextId = viewModel.proRepo.mazeLevels
-                                            .indexOfFirst { it.id == level.id }
-                                            .takeIf { it >= 0 && it < viewModel.proRepo.mazeLevels.lastIndex }
-                                            ?.let { viewModel.proRepo.mazeLevels[it + 1].id }
-                                        MazePlayScreen(
-                                            level = level,
+                                        val chambers = viewModel.proRepo.mysteryChambers
+                                        val chamber = viewModel.proRepo.getMysteryChamberById(screen.levelId)
+                                            ?: chambers.first()
+                                        val nextId = chambers
+                                            .indexOfFirst { it.id == chamber.id }
+                                            .takeIf { it >= 0 && it < chambers.lastIndex }
+                                            ?.let { chambers[it + 1].id }
+                                        MysteryChamberPlayScreen(
+                                            chamber = chamber,
                                             saveData = uiState.saveData,
                                             viewModel = viewModel,
                                             onBack = viewModel::navigateBack,
                                             onShopClick = { viewModel.selectTab(MainTab.SHOP) },
-                                            onNextLevel = nextId?.let { nid ->
+                                            onNextChamber = nextId?.let { nid ->
                                                 { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.MazePlay(nid)) }
                                             }
                                         )
@@ -379,6 +389,16 @@ class MainActivity : ComponentActivity() {
 
                                     AppScreen.About -> AboutScreen(
                                         coins = uiState.saveData.coins,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) }
+                                    )
+
+                                    AppScreen.LuckyWheel -> LuckyWheelScreen(
+                                        saveData = uiState.saveData,
+                                        todayDateKey = uiState.dailyDateKey,
+                                        onSpinRequest = viewModel::spinDailyLuckyWheel,
+                                        onTickSound = viewModel.audioManager::playWheelTick,
+                                        onWinSound = viewModel.audioManager::playWheelWin,
                                         onBack = viewModel::navigateBack,
                                         onShopClick = { viewModel.selectTab(MainTab.SHOP) }
                                     )

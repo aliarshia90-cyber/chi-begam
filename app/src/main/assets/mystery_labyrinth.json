@@ -1,0 +1,911 @@
+[
+  {
+    "id": 1,
+    "titleFa": "ساعت ایستاده تالار اول",
+    "subtitleFa": "معمای محیطی و آغاز مسیر",
+    "type": "ENVIRONMENTAL",
+    "difficulty": 1,
+    "backdropKey": "DAILY_JOURNAL",
+    "storyFa": "در ورودی هزارتو، ساعتی شنی و دفتری چرمی روی میز خاک‌گرفته است. برای باز کردن در اول، باید اشیای اتاق را بررسی کنی.",
+    "inspectables": [
+      {
+        "id": "i1_journal",
+        "labelFa": "دفتر چرمی",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "روی صفحه اول نوشته شده: «قفل نخست با عددی باز می‌شود که جمع ساعت شنی و ستاره‌های جلد است.»"
+      },
+      {
+        "id": "i1_hourglass",
+        "labelFa": "ساعت شنی",
+        "iconKey": "HOURGLASS",
+        "discoveryTextFa": "روی بدنه برنجی ساعت شنی عدد ۴ حکاکی شده است."
+      },
+      {
+        "id": "i1_cover",
+        "labelFa": "پشت جلد",
+        "iconKey": "STAR",
+        "discoveryTextFa": "روی گوشه جلد ۳ ستاره طلایی کوچک قرار دارد."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "بر اساس دو سرنخ دفتر و ساعت شنی، عدد قفل در اول چیست؟",
+        "options": ["۶", "۷", "۸", "۱۲"],
+        "correctAnswer": "۷",
+        "acceptedAlternatives": ["7", "هفت"],
+        "hintFa": "عدد حکاکی‌شده روی ساعت شنی را با تعداد ستاره‌های جلد جمع بزن."
+      }
+    ],
+    "finalExplanationFa": "روی ساعت شنی عدد ۴ و روی جلد ۳ ستاره بود؛ ۴ + ۳ = ۷ و قفل نخست باز شد.",
+    "rewardCoins": 22,
+    "rewardXp": 80,
+    "suggestedExternalFile": "img_chamber_01_journal_room.jpg"
+  },
+  {
+    "id": 2,
+    "titleFa": "راز کاشی‌های فیروزه‌ای",
+    "subtitleFa": "معمای تصویری و هندسه کاشی‌کاری",
+    "type": "VISUAL",
+    "difficulty": 1,
+    "backdropKey": "PERSIAN_MOSAIC",
+    "storyFa": "دیوار شرقی تالار با کاشی‌کاری اصیل ایرانی تزئین شده است. میان نقش‌های فیروزه‌ای و لاجوردی، تقارنی پنهان وجود دارد.",
+    "inspectables": [
+      {
+        "id": "i2_center",
+        "labelFa": "شمسه مرکزی",
+        "iconKey": "PATTERN",
+        "discoveryTextFa": "در قلب طرح یک ستاره طلایی مرکزی دیده می‌شود که نقطه شروع همه خطوط است."
+      },
+      {
+        "id": "i2_frame",
+        "labelFa": "قاب چوبی",
+        "iconKey": "FRAME",
+        "discoveryTextFa": "یادداشت پشت قاب می‌گوید: «رنگ غالب کاشی‌های بیرون از مرکز، کلید مسیر است.»"
+      },
+      {
+        "id": "i2_corner",
+        "labelFa": "کاشی شکسته گوشه",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "پشت یک کاشی لق نوشته شده: به دنبال رنگ اصلی دریا و آسمان ایران بگرد."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "رنگ غالب کاشی‌کاری این اتاق و نماد معماری اصفهان چیست؟",
+        "options": ["فیروزه‌ای", "سرخ", "سبز زمردی", "بنفش"],
+        "correctAnswer": "فیروزه‌ای",
+        "acceptedAlternatives": ["فیروزه ای", "فیروزه"],
+        "hintFa": "به رنگ روشن و اصلی اطراف حلقه لاجوردی نگاه کن."
+      }
+    ],
+    "finalExplanationFa": "رنگ فیروزه‌ای در کنار لاجوردی و طلایی، امضای ماندگار کاشی‌کاری ایرانی اصفهان است.",
+    "rewardCoins": 22,
+    "rewardXp": 80,
+    "suggestedExternalFile": "img_puzzle_persian_mosaic (bundled)"
+  },
+  {
+    "id": 3,
+    "titleFa": "قطب‌نمای چهار جهت",
+    "subtitleFa": "معمای رمزگشایی و جهت‌یابی",
+    "type": "CIPHER",
+    "difficulty": 2,
+    "backdropKey": "HOME_HERO",
+    "storyFa": "قطب‌نمایی برنجی در کنار منشور شیشه‌ای پیدا کرده‌ای. عقربه قطب‌نما روی یک زاویه خاص متوقف شده است.",
+    "inspectables": [
+      {
+        "id": "i3_dial",
+        "labelFa": "صفحه قطب‌نما",
+        "iconKey": "COMPASS",
+        "discoveryTextFa": "جهت شمال ۰/۳۶۰، شرق ۹۰، جنوب ۱۸۰ و غرب ۲۷۰ درجه است."
+      },
+      {
+        "id": "i3_note",
+        "labelFa": "نامه مهر و موم‌شده",
+        "iconKey": "MAIL",
+        "discoveryTextFa": "متن نامه: «از شرق شروع کن، یک‌چهارم دایره ساعتگرد بچرخ و سپس نام جهت را بنویس.»"
+      },
+      {
+        "id": "i3_prism",
+        "labelFa": "منشور بلوری",
+        "iconKey": "DIAMOND",
+        "discoveryTextFa": "نور فیروزه‌ای منشور روی عدد ۱۸۰ درجه می‌افتد."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "اگر از شرق (۹۰ درجه) به اندازه ۹۰ درجه ساعتگرد بچرخی، به کدام جهت می‌رسی؟",
+        "options": ["شمال", "جنوب", "غرب", "شمال‌شرق"],
+        "correctAnswer": "جنوب",
+        "acceptedAlternatives": ["S", "جنوبی"],
+        "hintFa": "۹۰ + ۹۰ = ۱۸۰ درجه در قطب‌نما."
+      }
+    ],
+    "finalExplanationFa": "از شرق (۹۰ درجه)، یک چرخش ۹۰ درجه ساعتگرد دقیقاً به زاویه ۱۸۰ درجه یعنی «جنوب» می‌رسد.",
+    "rewardCoins": 25,
+    "rewardXp": 95,
+    "suggestedExternalFile": "img_home_hero_photo (bundled)"
+  },
+  {
+    "id": 4,
+    "titleFa": "حافظه کتابدار پیر",
+    "subtitleFa": "معمای حافظه و تمرکز",
+    "type": "MEMORY",
+    "difficulty": 2,
+    "backdropKey": "DAILY_JOURNAL",
+    "storyFa": "کتابدار قدیمی تنها برای چند ثانیه کد قفسه ممنوعه را نشانت می‌دهد. با تمرکز کامل آن را به خاطر بسپار!",
+    "inspectables": [
+      {
+        "id": "i4_lamp",
+        "labelFa": "چراغ مطالعه",
+        "iconKey": "LIGHT",
+        "discoveryTextFa": "نور چراغ هشدار می‌دهد: فقط ترتیب درست رنگ و عدد، قفل را باز می‌کند."
+      },
+      {
+        "id": "i4_desk",
+        "labelFa": "میز چوبی",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "یادداشت کنار میز: «در آزمون حافظه، به آخرین عدد دقت بیشتری کن!»"
+      },
+      {
+        "id": "i4_shelf",
+        "labelFa": "برچسب قفسه",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "کد دارای ۳ رقم است و میان دو نماد طلایی و آبی قرار گرفته."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "کد ۳رقمی قفسه که نمایش داده شد کدام بود؟",
+        "options": ["۴۹۲", "۴۲۹", "۹۴۲", "۲۹۴"],
+        "correctAnswer": "۴۲۹",
+        "acceptedAlternatives": ["429"],
+        "hintFa": "با عدد ۴ شروع و با عدد ۹ تمام می‌شد.",
+        "memoryPreviewFa": "طلایی  ←  ۴  -  ۲  -  ۹  ←  فیروزه‌ای",
+        "memoryDurationSec": 5
+      }
+    ],
+    "finalExplanationFa": "کد نمایش‌داده‌شده ۴-۲-۹ بود که حافظه کوتاه‌مدت و تمرکز تو را می‌سنجید.",
+    "rewardCoins": 25,
+    "rewardXp": 100,
+    "suggestedExternalFile": "img_chamber_04_old_library.jpg"
+  },
+  {
+    "id": 5,
+    "titleFa": "سه کلید، سه صندوق",
+    "subtitleFa": "معمای استنتاجی کلاسیک",
+    "type": "DEDUCTION",
+    "difficulty": 2,
+    "backdropKey": "SHOP_VAULT",
+    "storyFa": "سه صندوق سرمه‌ای، برنزی و طلایی روی میز است. تنها یکی از آن‌ها برچسب درست دارد!",
+    "inspectables": [
+      {
+        "id": "i5_gold",
+        "labelFa": "صندوق طلایی",
+        "iconKey": "CHEST",
+        "discoveryTextFa": "برچسب صندوق طلایی: «نقشه درون این صندوق نیست.»"
+      },
+      {
+        "id": "i5_bronze",
+        "labelFa": "صندوق برنزی",
+        "iconKey": "CHEST",
+        "discoveryTextFa": "برچسب صندوق برنزی: «نقشه درون صندوق طلایی است.»"
+      },
+      {
+        "id": "i5_navy",
+        "labelFa": "صندوق سرمه‌ای",
+        "iconKey": "CHEST",
+        "discoveryTextFa": "برچسب صندوق سرمه‌ای: «نقشه درون این صندوق نیست.»"
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "اگر فقط یکی از سه برچسب راست بگوید، نقشه در کدام صندوق است؟",
+        "options": ["صندوق طلایی", "صندوق برنزی", "صندوق سرمه‌ای", "هیچ‌کدام"],
+        "correctAnswer": "صندوق سرمه‌ای",
+        "acceptedAlternatives": ["سرمه ای", "سرمه‌ای"],
+        "hintFa": "برای هر صندوق فرض کن نقشه آنجاست و بشمار چند برچسب راست می‌گویند!"
+      }
+    ],
+    "finalExplanationFa": "اگر نقشه در سرمه‌ای باشد، فقط برچسب طلایی راست است (۱ راست). در دو حالت دیگر دو برچسب راست می‌شوند.",
+    "rewardCoins": 28,
+    "rewardXp": 110,
+    "suggestedExternalFile": "img_shop_banner_photo (bundled)"
+  },
+  {
+    "id": 6,
+    "titleFa": "وصیت‌نامه عمارت قدیمی",
+    "subtitleFa": "معمای داستانی رازآلود",
+    "type": "STORY",
+    "difficulty": 3,
+    "backdropKey": "DAILY_JOURNAL",
+    "storyFa": "معمار عمارت پیش از سفر، سرنخی در وصیت‌نامه گذاشت: «پسر من باید تنها در ساعتی که عقربه کوتاه و بلند دقیقاً یکدیگر را در اوج شب می‌پوشانند وارد اتاق شود.»",
+    "inspectables": [
+      {
+        "id": "i6_will",
+        "labelFa": "متن وصیت‌نامه",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "در حاشیه نوشته شده: «اوج شب همان نیمه‌شب است، نه ظهر.»"
+      },
+      {
+        "id": "i6_clock",
+        "labelFa": "ساعت دیواری",
+        "iconKey": "CLOCK",
+        "discoveryTextFa": "صفحه ساعت ۱۲ عدد دارد و هر دو عقربه تنها در یک لحظه دقیقاً روی عدد ۱۲ می‌افتند."
+      },
+      {
+        "id": "i6_seal",
+        "labelFa": "مهر مومی",
+        "iconKey": "KEY",
+        "discoveryTextFa": "تاریخ مهر ۲۴ ساعته است و عدد ساعت نیمه‌شب را می‌خواهد."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "پسر معمار در چه ساعتی باید قفل اتاق را باز کند؟",
+        "options": ["۰۰:۰۰ (نیمه‌شب)", "۰۶:۰۰", "۱۲:۰۰ (ظهر)", "۱۸:۰۰"],
+        "correctAnswer": "۰۰:۰۰ (نیمه‌شب)",
+        "acceptedAlternatives": ["00:00", "۱۲ شب", "نیمه شب"],
+        "hintFa": "به کلمه «اوج شب» در متن وصیت‌نامه و یادداشت حاشیه توجه کن."
+      }
+    ],
+    "finalExplanationFa": "در نیمه‌شب (۰۰:۰۰ یا ۱۲ شب)، هر دو عقربه ساعت روی هم در بالاترین نقطه قرار می‌گیرند.",
+    "rewardCoins": 30,
+    "rewardXp": 120,
+    "suggestedExternalFile": "img_chamber_06_old_mansion_clock.jpg"
+  },
+  {
+    "id": 7,
+    "titleFa": "قفل دوگانه دروازه برنجی",
+    "subtitleFa": "معمای چندلایه — ۲ مرحله متوالی",
+    "type": "MULTI_LAYER",
+    "difficulty": 3,
+    "backdropKey": "SHOP_VAULT",
+    "storyFa": "دروازه برنجی به دو قفل پشت‌سرهم مجهز است. حل قفل نخست، کلید قفل دوم را آشکار می‌کند.",
+    "inspectables": [
+      {
+        "id": "i7_plate",
+        "labelFa": "پلاک دروازه",
+        "iconKey": "PATTERN",
+        "discoveryTextFa": "روی پلاک: ۳، ۶، ۱۲، ۲۴، ؟ (عدد قفل اول)."
+      },
+      {
+        "id": "i7_keyhole",
+        "labelFa": "سوراخ کلید",
+        "iconKey": "KEY",
+        "discoveryTextFa": "دور قفل نوشته: «عدد اول را نصف کن و سپس ۴ تا به آن اضافه کن تا قفل دوم بشکند.»"
+      },
+      {
+        "id": "i7_scratch",
+        "labelFa": "خراش روی دیوار",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "کسی قبلاً نوشته: هر عدد در دنباله اول دو برابر می‌شود."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "قفل اول: عدد بعدی دنباله ۳، ۶، ۱۲، ۲۴، ؟ چند است؟",
+        "options": ["۳۶", "۴۸", "۴۲", "۶۰"],
+        "correctAnswer": "۴۸",
+        "acceptedAlternatives": ["48"],
+        "hintFa": "۲۴ را ضرب در ۲ کن.",
+        "unlockMessageFa": "قفل اول باز شد! اکنون عدد ۴۸ برای شکستن قفل دوم در دسترس است."
+      },
+      {
+        "stepIndex": 2,
+        "promptFa": "قفل دوم: نصف عدد قفل اول بعلاوه ۴ چند می‌شود؟",
+        "options": ["۲۴", "۲۸", "۲۶", "۳۲"],
+        "correctAnswer": "۲۸",
+        "acceptedAlternatives": ["28"],
+        "hintFa": "(۴۸ ÷ ۲) + ۴ = ؟"
+      }
+    ],
+    "finalExplanationFa": "قفل اول ۴۸ (۲۴×۲) و قفل دوم ۲۸ ((۴۸÷۲)+۴) بود.",
+    "rewardCoins": 38,
+    "rewardXp": 145,
+    "suggestedExternalFile": "img_chamber_07_brass_gate.jpg"
+  },
+  {
+    "id": 8,
+    "titleFa": "آزمایشگاه ترازوی طلا",
+    "subtitleFa": "معمای ریاضی و منطق وزن",
+    "type": "MATH_PATTERN",
+    "difficulty": 3,
+    "backdropKey": "SHOP_VAULT",
+    "storyFa": "سه سکه طلا روی ترازو قرار دارد و یکی از ۹ سکه کمی سبک‌تر از بقیه است. فقط با کمترین استفاده از ترازوی دوکفه‌ای می‌توانی سکه تقلبی را بیابی.",
+    "inspectables": [
+      {
+        "id": "i8_scale",
+        "labelFa": "ترازوی برنجی",
+        "iconKey": "SCALE",
+        "discoveryTextFa": "ترازو تنها دو کفه دارد و با هر وزن‌کشی سه نتیجه می‌دهد: چپ سنگین‌تر، راست سنگین‌تر، یا مساوی."
+      },
+      {
+        "id": "i8_hint",
+        "labelFa": "دفترچه حسابدار",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "«گروه‌بندی سه‌تایی (۳ و ۳ و ۳) همیشه سریع‌تر از دو نیم‌کردن است!»"
+      },
+      {
+        "id": "i8_coins",
+        "labelFa": "کاسه سکه‌ها",
+        "iconKey": "COIN",
+        "discoveryTextFa": "۹ سکه دقیقاً هم‌شکل وجود دارد و تنها یکی سبک‌تر است."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "حداقل چند بار وزن‌کشی لازم است تا در بدترین حالت سکه سبک‌تر پیدا شود؟",
+        "options": ["۱ بار", "۲ بار", "۳ بار", "۴ بار"],
+        "correctAnswer": "۲ بار",
+        "acceptedAlternatives": ["2", "دو", "دو بار"],
+        "hintFa": "ابتدا ۳ سکه را با ۳ سکه مقایسه کن؛ فقط ۳ سکه باقی می‌ماند!"
+      }
+    ],
+    "finalExplanationFa": "بار اول ۳ در برابر ۳ می‌گذارد تا گروه ۳تایی سبک‌تر مشخص شود؛ بار دوم ۱ در برابر ۱ سکه سبک‌تر را قطعی می‌کند.",
+    "rewardCoins": 32,
+    "rewardXp": 125,
+    "suggestedExternalFile": "img_chamber_08_brass_scale.jpg"
+  },
+  {
+    "id": 9,
+    "titleFa": "شبکه رنگ و صدا",
+    "subtitleFa": "معمای ترکیبی دو سرنخ",
+    "type": "COMBINED",
+    "difficulty": 3,
+    "backdropKey": "PERSIAN_MOSAIC",
+    "storyFa": "سه سنگ گران‌بها روی محراب قرار گرفته و صدای زنگ اتاق پس از هر ترکیب تغییر می‌کند.",
+    "inspectables": [
+      {
+        "id": "i9_stone",
+        "labelFa": "سنگ اول",
+        "iconKey": "DIAMOND",
+        "discoveryTextFa": "فیروزه + لاجورد = ۲ زنگ؛ یعنی هر کدام ارزش ۱ دارند اگر برابر باشند."
+      },
+      {
+        "id": "i9_bell",
+        "labelFa": "زنگ برنزی",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "یاقوت تنها به تنهایی ۳ زنگ دارد، و لاجورد + یاقوت = ۵ زنگ."
+      },
+      {
+        "id": "i9_tablet",
+        "labelFa": "لوح سنگی",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "روی لوح نوشته: فیروزه = ۴ زنگ نیست؛ معادله دوم را دقیق‌تر حل کن!"
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "اگر یاقوت=۳، لاجورد+یاقوت=۵ و فیروزه+لاجورد=۷ باشد، ارزش فیروزه چند است؟",
+        "options": ["۴", "۵", "۶", "۳"],
+        "correctAnswer": "۵",
+        "acceptedAlternatives": ["5", "پنج"],
+        "hintFa": "ابتدا لاجورد را از ۵ − ۳ حساب کن و سپس از ۷ کم کن."
+      }
+    ],
+    "finalExplanationFa": "لاجورد = ۵ − ۳ = ۲، و بنابراین فیروزه = ۷ − ۲ = ۵.",
+    "rewardCoins": 34,
+    "rewardXp": 130,
+    "suggestedExternalFile": "img_chamber_09_gemstones.jpg"
+  },
+  {
+    "id": 10,
+    "titleFa": "رمز آینه‌ای کاتب",
+    "subtitleFa": "معمای رمزگشایی حروفی",
+    "type": "CIPHER",
+    "difficulty": 3,
+    "backdropKey": "DAILY_JOURNAL",
+    "storyFa": "کاتب اسرارآمیز یادداشت خود را طوری نوشته که تنها در برابر آینه خوانده می‌شود.",
+    "inspectables": [
+      {
+        "id": "i10_mirror",
+        "labelFa": "آینه ترک‌خورده",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "مثال روی قاب آینه: «راز» به صورت «زار» نوشته شده است."
+      },
+      {
+        "id": "i10_scroll",
+        "labelFa": "طومار مخفی",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "کلمه رمزی نوشته‌شده روی طومار: «مالس»."
+      },
+      {
+        "id": "i10_ink",
+        "labelFa": "دوات جوهر",
+        "iconKey": "KEY",
+        "discoveryTextFa": "برای رمزگشایی، حروف کلمه را از چپ به راست (برعکس) بخوان."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "رمز «مالس» پس از برعکس کردن حروف چه کلمه‌ای می‌شود؟",
+        "options": [],
+        "correctAnswer": "سلام",
+        "acceptedAlternatives": ["س ل ا م"],
+        "hintFa": "از آخرین حرف (س) شروع کن و به عقب برگرد."
+      }
+    ],
+    "finalExplanationFa": "وارون‌سازی حروف «م-ا-ل-س» کلمه «سلام» را می‌سازد.",
+    "rewardCoins": 30,
+    "rewardXp": 125,
+    "suggestedExternalFile": "img_chamber_10_antique_mirror.jpg"
+  },
+  {
+    "id": 11,
+    "titleFa": "تالار سایه‌ها و چهار مظنون",
+    "subtitleFa": "معمای استنتاجی پیچیده",
+    "type": "DEDUCTION",
+    "difficulty": 4,
+    "backdropKey": "HOME_HERO",
+    "storyFa": "جام طلایی رصدخانه ناپدید شده است. یکی از سه نگهبان (آرش، مریم، سامان) دقیقاً همان کسی است که جام را برده، و فقط سارق دروغ می‌گوید.",
+    "inspectables": [
+      {
+        "id": "i11_a",
+        "labelFa": "گفته آرش",
+        "iconKey": "PERSON",
+        "discoveryTextFa": "آرش می‌گوید: «من جام را برنداشتم.»"
+      },
+      {
+        "id": "i11_m",
+        "labelFa": "گفته مریم",
+        "iconKey": "PERSON",
+        "discoveryTextFa": "مریم می‌گوید: «آرش راست می‌گوید.»"
+      },
+      {
+        "id": "i11_s",
+        "labelFa": "گفته سامان",
+        "iconKey": "PERSON",
+        "discoveryTextFa": "سامان می‌گوید: «من جام را برنداشتم.»"
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "اگر تنها سارق دروغ بگوید، چه کسی جام را برداشته است؟",
+        "options": ["آرش", "مریم", "سامان", "قابل تشخیص نیست"],
+        "correctAnswer": "سامان",
+        "acceptedAlternatives": [],
+        "hintFa": "اگر آرش دروغ بگوید، حرف مریم هم دروغ می‌شود (۲ دروغگو — غیرممکن!)."
+      }
+    ],
+    "finalExplanationFa": "اگر آرش دروغگو بود، مریم هم باید دروغگو باشد که خلاف شرط «تنها یک دروغگو» است؛ اگر مریم سارق بود آرش راست می‌گفت پس مریم هم راست می‌گفت (تناقض). بنابراین تنها سامان می‌تواند دروغگو باشد.",
+    "rewardCoins": 42,
+    "rewardXp": 165,
+    "suggestedExternalFile": "img_chamber_11_observatory.jpg"
+  },
+  {
+    "id": 12,
+    "titleFa": "حافظه شبانه ستاره‌شناس",
+    "subtitleFa": "معمای حافظه و توالی نماد",
+    "type": "MEMORY",
+    "difficulty": 4,
+    "backdropKey": "VICTORY_TROPHY",
+    "storyFa": "ستاره‌شناس دنباله چهار سیاره را تنها ۵ ثانیه روی عدسی نشان می‌دهد تا قفل رصدخانه باز شود.",
+    "inspectables": [
+      {
+        "id": "i12_lens",
+        "labelFa": "عدسی تلسکوپ",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "همه اعداد نشان‌داده‌شده در قفل، اعداد اول تک‌رقمی یا مضرب‌های خاص هستند."
+      },
+      {
+        "id": "i12_note",
+        "labelFa": "دفترچه رصد",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "ترتیب اعداد از راست به چپ را با صدای آرام تکرار کن."
+      },
+      {
+        "id": "i12_lamp",
+        "labelFa": "فانوس برنزی",
+        "iconKey": "LIGHT",
+        "discoveryTextFa": "کد قفل شامل ۴ عدد متمایز است."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "کد ۴رقمی نمایش‌داده‌شده روی عدسی کدام بود؟",
+        "options": ["۷۳۹۵", "۷۹۳۵", "۳۷۵۹", "۷۵۳۹"],
+        "correctAnswer": "۷۳۹۵",
+        "acceptedAlternatives": ["7395"],
+        "hintFa": "دو رقم آخر به ترتیب ۹ و ۵ بودند.",
+        "memoryPreviewFa": "ماه ◄ ۷  |  ستاره ◄ ۳  |  خورشید ◄ ۹  |  مشتری ◄ ۵",
+        "memoryDurationSec": 5
+      }
+    ],
+    "finalExplanationFa": "ترتیب دقیق عدسی ۷-۳-۹-۵ بود.",
+    "rewardCoins": 40,
+    "rewardXp": 160,
+    "suggestedExternalFile": "img_chamber_12_telescope_night.jpg"
+  },
+  {
+    "id": 13,
+    "titleFa": "راز دو درِ نگهبانان",
+    "subtitleFa": "معمای منطقی مشهور",
+    "type": "LOGIC",
+    "difficulty": 4,
+    "backdropKey": "PERSIAN_MOSAIC",
+    "storyFa": "دو در وجود دارد: یکی آزادی و دیگری تله. یکی از نگهبانان همیشه راست می‌گوید و دیگری همیشه دروغ؛ اما نمی‌دانی کدام کدام است.",
+    "inspectables": [
+      {
+        "id": "i13_r",
+        "labelFa": "پلاک در راست",
+        "iconKey": "KEY",
+        "discoveryTextFa": "تنها اجازه داری یک سؤال بله/خیر از یکی از دو نگهبان بپرسی."
+      },
+      {
+        "id": "i13_l",
+        "labelFa": "پلاک در چپ",
+        "iconKey": "KEY",
+        "discoveryTextFa": "کلید حل معما این است که نگهبان اول را وادار کنی نظر نگهبان دیگر را نقل کند!"
+      },
+      {
+        "id": "i13_floor",
+        "labelFa": "کتیبه کف اتاق",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "هر دو نگهبان در حالت نقل قول از دیگری، همیشه خلاف واقع را می‌گویند."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "اگر بپرسی «آیا نگهبان دیگر می‌گوید این در آزادی است؟» و پاسخ «بله» بشنوی، چه کار باید بکنی؟",
+        "options": ["از همان در وارد شوی", "از در مقابل وارد شوی", "دوباره سؤال بپرسی", "هر دو در تله‌اند"],
+        "correctAnswer": "از در مقابل وارد شوی",
+        "acceptedAlternatives": ["در مقابل", "در دیگر"],
+        "hintFa": "دروغ‌در‌راست و راست‌در‌دروغ هر دو نتیجه را معکوس می‌کنند!"
+      }
+    ],
+    "finalExplanationFa": "هر نگهبان که از دیگری نقل‌قول کند، دقیقاً خلاف حقیقت پاسخ می‌دهد؛ پس اگر گفت «بله»، باید در مقابل را انتخاب کرد.",
+    "rewardCoins": 44,
+    "rewardXp": 175,
+    "suggestedExternalFile": "img_chamber_13_two_doors.jpg"
+  },
+  {
+    "id": 14,
+    "titleFa": "خزانه سه‌قفله اصفهان",
+    "subtitleFa": "معمای چندلایه — ۳ مرحله متوالی",
+    "type": "MULTI_LAYER",
+    "difficulty": 4,
+    "backdropKey": "PERSIAN_MOSAIC",
+    "storyFa": "خزانه زیرزمینی سه‌لایه دارد. باید الگو، معادله و جهت را به ترتیب کشف کنی.",
+    "inspectables": [
+      {
+        "id": "i14_1",
+        "labelFa": "قفل نخست",
+        "iconKey": "PATTERN",
+        "discoveryTextFa": "۱، ۴، ۹، ۱۶، ؟ (مربع اعداد طبیعی)."
+      },
+      {
+        "id": "i14_2",
+        "labelFa": "قفل دوم",
+        "iconKey": "KEY",
+        "discoveryTextFa": "عدد قفل اول را بر ۵ تقسیم کن و با ۱۰ جمع بزن."
+      },
+      {
+        "id": "i14_3",
+        "labelFa": "قفل سوم",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "کد نهایی: رقم‌های قفل دوم را با هم جمع کن."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "قفل ۱: عدد بعدی دنباله ۱، ۴، ۹، ۱۶، ؟ چند است؟",
+        "options": ["۲۰", "۲۴", "۲۵", "۳۶"],
+        "correctAnswer": "۲۵",
+        "acceptedAlternatives": ["25"],
+        "hintFa": "۵ × ۵ = ؟",
+        "unlockMessageFa": "قفل اول باز شد! عدد ۲۵ به قفل دوم منتقل شد."
+      },
+      {
+        "stepIndex": 2,
+        "promptFa": "قفل ۲: (۲۵ ÷ ۵) + ۱۰ چند است؟",
+        "options": ["۱۵", "۱۴", "۲۰", "۱۷"],
+        "correctAnswer": "۱۵",
+        "acceptedAlternatives": ["15"],
+        "hintFa": "۲۵ تقسیم بر ۵ برابر ۵ است.",
+        "unlockMessageFa": "قفل دوم هم شکست! تنها قفل نهایی باقی مانده."
+      },
+      {
+        "stepIndex": 3,
+        "promptFa": "قفل ۳: جمع ارقام عدد قفل دوم چند می‌شود؟",
+        "options": ["۵", "۶", "۷", "۸"],
+        "correctAnswer": "۶",
+        "acceptedAlternatives": ["6", "شش"],
+        "hintFa": "۱ + ۵ = ؟"
+      }
+    ],
+    "finalExplanationFa": "لایه ۱: ۲۵، لایه ۲: ۱۵، لایه ۳: ۱ + ۵ = ۶. خزانه گشوده شد!",
+    "rewardCoins": 55,
+    "rewardXp": 210,
+    "suggestedExternalFile": "img_chamber_14_underground_vault.jpg"
+  },
+  {
+    "id": 15,
+    "titleFa": "آرشیتکت پنجره و نور",
+    "subtitleFa": "معمای تصویری و منطق هندسی",
+    "type": "VISUAL",
+    "difficulty": 4,
+    "backdropKey": "HOME_HERO",
+    "storyFa": "معماری قدیمی مربعی روی زمین کشیده و می‌پرسد درون یک شبکه ۳×۳ چند مربع مختلف (کوچک و بزرگ) پنهان شده است؟",
+    "inspectables": [
+      {
+        "id": "i15_grid",
+        "labelFa": "نقشه ۳×۳",
+        "iconKey": "PATTERN",
+        "discoveryTextFa": "۹ مربع کوچک ۱×۱ به وضوح دیده می‌شوند."
+      },
+      {
+        "id": "i15_mid",
+        "labelFa": "خط‌کش چوبی",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "۴ مربع متوسط ۲×۲ روی گوشه‌ها و کناره‌ها هم وجود دارند."
+      },
+      {
+        "id": "i15_big",
+        "labelFa": "قاب بیرونی",
+        "iconKey": "FRAME",
+        "discoveryTextFa": "مربع بزرگ ۳×۳ کل شبکه را فراموش نکن!"
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "مجموع تمام مربع‌های موجود در یک شبکه ۳×۳ چند است؟",
+        "options": ["۱۰", "۱۲", "۱۳", "۱۴"],
+        "correctAnswer": "۱۴",
+        "acceptedAlternatives": ["14"],
+        "hintFa": "۹ + ۴ + ۱ = ؟"
+      }
+    ],
+    "finalExplanationFa": "تعداد کل مربع‌ها برابر ۱² + ۲² + ۳² = ۱ + ۴ + ۹ = ۱۴ است.",
+    "rewardCoins": 45,
+    "rewardXp": 175,
+    "suggestedExternalFile": "img_chamber_15_geometry_light.jpg"
+  },
+  {
+    "id": 16,
+    "titleFa": "کد باینری اتاق کنترل",
+    "subtitleFa": "معمای رمزگشایی دیجیتال",
+    "type": "CIPHER",
+    "difficulty": 5,
+    "backdropKey": "SHOP_VAULT",
+    "storyFa": "روی درگاه فولادی چهار چراغ روشن و خاموش قرار دارد: روشن=۱ و خاموش=۰. الگوی چراغ‌ها به شکل «۱ ۰ ۱ ۱» است.",
+    "inspectables": [
+      {
+        "id": "i16_led",
+        "labelFa": "پنل چراغ‌ها",
+        "iconKey": "LIGHT",
+        "discoveryTextFa": "ارزش جایگاه‌ها از چپ به راست: ۸، ۴، ۲، ۱ است."
+      },
+      {
+        "id": "i16_manual",
+        "labelFa": "دفترچه فنی",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "هر چراغ روشن، ارزش جایگاه خودش را به مجموع اضافه می‌کند."
+      },
+      {
+        "id": "i16_switch",
+        "labelFa": "کلید کمکی",
+        "iconKey": "KEY",
+        "discoveryTextFa": "چراغ اول (۸)، سوم (۲) و چهارم (۱) روشن هستند؛ چراغ دوم (۴) خاموش است."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "کد دودویی (1011)₂ معادل کدام عدد ده‌دهی است؟",
+        "options": ["۹", "۱۰", "۱۱", "۱۳"],
+        "correctAnswer": "۱۱",
+        "acceptedAlternatives": ["11"],
+        "hintFa": "۸ + ۰ + ۲ + ۱ = ؟"
+      }
+    ],
+    "finalExplanationFa": "(1011)₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11.",
+    "rewardCoins": 55,
+    "rewardXp": 210,
+    "suggestedExternalFile": "img_chamber_16_control_room.jpg"
+  },
+  {
+    "id": 17,
+    "titleFa": "راز ساعت بیست‌وپنج",
+    "subtitleFa": "معمای ترکیبی زمان و ریاضی",
+    "type": "COMBINED",
+    "difficulty": 5,
+    "backdropKey": "DAILY_JOURNAL",
+    "storyFa": "در معبد زمان، سه یادداشت درباره زاویه عقربه‌ها پیدا کرده‌ای. برای باز کردن محفظه، باید دقیق‌ترین زاویه را محاسبه کنی.",
+    "inspectables": [
+      {
+        "id": "i17_rule",
+        "labelFa": "قانون عقربه بزرگ",
+        "iconKey": "CLOCK",
+        "discoveryTextFa": "هر ساعت روی صفحه دایره ۳۶۰÷۱۲ = ۳۰ درجه است."
+      },
+      {
+        "id": "i17_small",
+        "labelFa": "قانون عقربه کوچک",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "عقربه ساعت‌شمار در هر دقیقه ۰٫۵ درجه حرکت می‌کند (در ۳۰ دقیقه = ۱۵ درجه!)."
+      },
+      {
+        "id": "i17_target",
+        "labelFa": "ساعت هدف",
+        "iconKey": "LIGHT",
+        "discoveryTextFa": "ساعت دقیقاً ۰۳:۳۰ است: عقربه دقیقه‌شمار روی ۶ (۱۸۰ درجه) قرار دارد."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "در ساعت ۰۳:۳۰، زاویه دقیق بین دو عقربه ساعت و دقیقه چند درجه است؟",
+        "options": ["۹۰ درجه", "۷۵ درجه", "۸۵ درجه", "۶۰ درجه"],
+        "correctAnswer": "۷۵ درجه",
+        "acceptedAlternatives": ["۷۵", "75"],
+        "hintFa": "عقربه ساعت روی ۳٫۵ است: ۳٫۵ × ۳۰ = ۱۰۵ درجه؛ اختلاف با ۱۸۰ درجه چقدر است؟"
+      }
+    ],
+    "finalExplanationFa": "عقربه ساعت در ۱۰۵ درجه و عقربه دقیقه در ۱۸۰ درجه است؛ ۱۸۰ − ۱۰۵ = ۷۵ درجه.",
+    "rewardCoins": 60,
+    "rewardXp": 230,
+    "suggestedExternalFile": "img_chamber_17_pocket_watch.jpg"
+  },
+  {
+    "id": 18,
+    "titleFa": "آزمایش پنج بطری",
+    "subtitleFa": "معمای داستانی و استدلال نابغه‌ها",
+    "type": "STORY",
+    "difficulty": 5,
+    "backdropKey": "VICTORY_TROPHY",
+    "storyFa": "کیمیاگر پنج ظرف دارد: ۴ ظرف معمولی و ۱ ظرف اکسیر که به‌جای ۱۰ گرم، ۱۱ گرم وزن دارد. ترازو دیجیتال است و تنها یک بار اجازه توزین داری!",
+    "inspectables": [
+      {
+        "id": "i18_num",
+        "labelFa": "برچسب ظرف‌ها",
+        "iconKey": "PATTERN",
+        "discoveryTextFa": "ظرف‌ها از ۱ تا ۵ شماره‌گذاری شده‌اند."
+      },
+      {
+        "id": "i18_tip",
+        "labelFa": "حاشیه کتاب کیمیاگر",
+        "iconKey": "BOOK",
+        "discoveryTextFa": "از ظرف شماره ۱ یک دانه، از ظرف ۲ دو دانه، ... و از ظرف ۵ پنج دانه بردار (مجموع ۱۵ دانه)."
+      },
+      {
+        "id": "i18_base",
+        "labelFa": "محاسبه پایه",
+        "iconKey": "SCALE",
+        "discoveryTextFa": "اگر همه معمولی بودند، وزن کل دقیقاً ۱۵۰ گرم می‌شد."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "با برداشتن ۱، ۲، ۳، ۴ و ۵ دانه از ظرف‌ها، اگر ترازو عدد ۱۵۴ گرم نشان دهد، اکسیر در کدام ظرف است؟",
+        "options": ["ظرف ۲", "ظرف ۳", "ظرف ۴", "ظرف ۵"],
+        "correctAnswer": "ظرف ۴",
+        "acceptedAlternatives": ["۴", "4"],
+        "hintFa": "اضافه‌وزن کل را محاسبه کن: ۱۵۴ − ۱۵۰ = ؟"
+      }
+    ],
+    "finalExplanationFa": "هر دانه اکسیر ۱ گرم سنگین‌تر است؛ اضافه‌وزن ۴ گرمی یعنی دقیقاً ۴ دانه از ظرف شماره ۴ برداشته شده است.",
+    "rewardCoins": 65,
+    "rewardXp": 250,
+    "suggestedExternalFile": "img_chamber_18_alchemy_bottles.jpg"
+  },
+  {
+    "id": 19,
+    "titleFa": "شبکه معماهای کیهانی",
+    "subtitleFa": "معمای ریاضی و الگو — نابغه",
+    "type": "MATH_PATTERN",
+    "difficulty": 5,
+    "backdropKey": "HOME_HERO",
+    "storyFa": "در ورودی تالار نهایی، سنگ‌نبشته‌ای از توالی اعداد غیرخطی حک شده است که تنها ذهن‌های تحلیل‌گر آن را می‌شکنند.",
+    "inspectables": [
+      {
+        "id": "i19_seq",
+        "labelFa": "سنگ‌نبشته اصلی",
+        "iconKey": "PATTERN",
+        "discoveryTextFa": "دنباله: ۲، ۵، ۱۱، ۲۳، ۴۷، ؟"
+      },
+      {
+        "id": "i19_diff",
+        "labelFa": "خط‌کش تفاضل",
+        "iconKey": "SEARCH",
+        "discoveryTextFa": "تفاضل‌ها: ۳، ۶، ۱۲، ۲۴ — هر بار دو برابر می‌شوند!"
+      },
+      {
+        "id": "i19_form",
+        "labelFa": "فرمول مخفی",
+        "iconKey": "KEY",
+        "discoveryTextFa": "فرمول معادل: هر عدد برابر است با (عدد قبلی × ۲) + ۱."
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "عدد بعدی دنباله ۲، ۵، ۱۱، ۲۳، ۴۷، ؟ چند است؟",
+        "options": ["۸۵", "۹۴", "۹۵", "۹۷"],
+        "correctAnswer": "۹۵",
+        "acceptedAlternatives": ["95"],
+        "hintFa": "(۴۷ × ۲) + ۱ = ؟"
+      }
+    ],
+    "finalExplanationFa": "۴۷ × ۲ + ۱ = ۹۵ (یا ۴۷ + ۴۸ = ۹۵).",
+    "rewardCoins": 65,
+    "rewardXp": 250,
+    "suggestedExternalFile": "img_chamber_19_ancient_stone.jpg"
+  },
+  {
+    "id": 20,
+    "titleFa": "قلب هزارتو: جام نهایی",
+    "subtitleFa": "آزمون سه‌لایه نابغه‌ها",
+    "type": "MULTI_LAYER",
+    "difficulty": 5,
+    "backdropKey": "VICTORY_TROPHY",
+    "storyFa": "به قلب هزارتو رسیدی! جام طلایی درون سه حصار منطق، رمزگشایی و ریاضی محافظت می‌شود.",
+    "inspectables": [
+      {
+        "id": "i20_1",
+        "labelFa": "حصار نخست",
+        "iconKey": "KEY",
+        "discoveryTextFa": "یک نیلوفر آبی هر روز مساحتش دو برابر می‌شود و روز ۳۰ام کل حوض را می‌پوشاند."
+      },
+      {
+        "id": "i20_2",
+        "labelFa": "حصار دوم",
+        "iconKey": "PATTERN",
+        "discoveryTextFa": "رمز عددی: مقدار ۵! (فاکتوریل پنج) را محاسبه کن."
+      },
+      {
+        "id": "i20_3",
+        "labelFa": "حصار نهایی",
+        "iconKey": "DIAMOND",
+        "discoveryTextFa": "کد جام طلایی = عدد حصار دوم منهای عدد حصار اول!"
+      }
+    ],
+    "steps": [
+      {
+        "stepIndex": 1,
+        "promptFa": "حصار ۱: نیلوفر آبی در چه روزی دقیقاً نصف حوض را پر می‌کند؟",
+        "options": ["روز ۱۵", "روز ۲۸", "روز ۲۹", "روز ۳۰"],
+        "correctAnswer": "روز ۲۹",
+        "acceptedAlternatives": ["۲۹", "29"],
+        "hintFa": "چون هر روز دو برابر می‌شود، یک روز قبل از پر شدن کامل، نصف حوض پر است!",
+        "unlockMessageFa": "حصار نخست فرو ریخت! عدد ۲۹ ثبت شد."
+      },
+      {
+        "stepIndex": 2,
+        "promptFa": "حصار ۲: حاصل ۵! (۱×۲×۳×۴×۵) چیست؟",
+        "options": ["۶۰", "۱۰۰", "۱۲۰", "۱۵۰"],
+        "correctAnswer": "۱۲۰",
+        "acceptedAlternatives": ["120"],
+        "hintFa": "۲۴ × ۵ = ؟",
+        "unlockMessageFa": "حصار دوم گشوده شد! تنها محاسبه نهایی برای فتح جام مانده."
+      },
+      {
+        "stepIndex": 3,
+        "promptFa": "حصار نهایی: کد جام طلایی = ۱۲۰ − ۲۹ = ؟",
+        "options": ["۸۹", "۹۱", "۹۳", "۹۹"],
+        "correctAnswer": "۹۱",
+        "acceptedAlternatives": ["91"],
+        "hintFa": "۱۲۰ منهای ۳۰ می‌شود ۹۰؛ یکی اضافه کن."
+      }
+    ],
+    "finalExplanationFa": "روز ۲۹ + فاکتوریل ۵ (۱۲۰) ← کد نهایی جام طلایی: ۱۲۰ − ۲۹ = ۹۱! هزارتو به دست تو فتح شد.",
+    "rewardCoins": 100,
+    "rewardXp": 360,
+    "suggestedExternalFile": "img_victory_trophy_photo (bundled)"
+  }
+]
