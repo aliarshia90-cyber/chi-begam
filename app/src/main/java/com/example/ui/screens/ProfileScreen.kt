@@ -40,11 +40,10 @@ import com.example.ui.components.GlassGameIcon
 import com.example.ui.components.GlassProfileIcon
 import com.example.ui.components.GlassSettingsIcon
 import com.example.ui.components.WarmCartoonBackground
-import com.example.ui.theme.EstedadFontFamily
+import com.example.ui.theme.LocalAppFontFamily
 import com.example.ui.theme.LuminousTurquoise
 import com.example.ui.theme.ModeCrosswordRose
 import com.example.ui.theme.ModeDecoderEmerald
-import com.example.ui.theme.ModeMazeCyan
 import com.example.ui.theme.ModePuzzleIndigo
 import com.example.ui.theme.ModeTriviaGold
 import com.example.ui.theme.NumericSemiBoldStyle
@@ -81,8 +80,8 @@ fun ProfileScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "پروفایل و آمار",
-                    fontFamily = EstedadFontFamily,
+                    text = "پروفایل هوشمند",
+                    fontFamily = LocalAppFontFamily.current,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 24.sp,
                     color = PremiumGold
@@ -110,10 +109,10 @@ fun ProfileScreen(
                         GlassProfileIcon(iconSize = 62.dp, accent = RoyalPurple)
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                text = "معماچی سطح ${PersianText.toPersianDigits(saveData.playerLevel)}",
-                                fontFamily = EstedadFontFamily,
+                                text = "قهرمان هوش برنده • سطح ${PersianText.toPersianDigits(saveData.playerLevel)}",
+                                fontFamily = LocalAppFontFamily.current,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 19.sp,
+                                fontSize = 18.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
@@ -146,18 +145,19 @@ fun ProfileScreen(
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = "عملکرد در ۹ بازی",
-                        fontFamily = EstedadFontFamily,
+                        text = "عملکرد در بازی‌های هوش برنده",
+                        fontFamily = LocalAppFontFamily.current,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    GameRecordRow(HubGameId.HIDDEN_LETTERS, "معماهای کلاسیک (۴ حالت)", "${PersianText.toPersianDigits(totalClassicCompleted)} از ${PersianText.toPersianDigits(totalClassicCount)}", PremiumGold)
-                    GameRecordRow(HubGameId.CROSSWORD, "جدول هوش", "${PersianText.toPersianDigits(saveData.completedCrosswords.size)} جدول", ModeCrosswordRose)
+                    GameRecordRow(HubGameId.WORD_CONNECT, "اتصال حروف", "${PersianText.toPersianDigits(saveData.completedWordConnect.size)} مرحله", Color(0xFFF59E0B))
+                    GameRecordRow(HubGameId.SUDOKU, "سودوکو ۹×۹", "${PersianText.toPersianDigits(saveData.completedSudokus.size)} جدول", Color(0xFF0EA5E9))
+                    GameRecordRow(HubGameId.CROSSWORD, "جدول کلمات", "${PersianText.toPersianDigits(saveData.completedCrosswords.size)} جدول", ModeCrosswordRose)
                     GameRecordRow(HubGameId.PICTURE_PUZZLE, "پازل تصویری", "${PersianText.toPersianDigits(saveData.completedPuzzles.size)} پازل", ModePuzzleIndigo)
-                    GameRecordRow(HubGameId.MAZE, "هزار تو", "${PersianText.toPersianDigits(saveData.completedMazes.size)} هزارتو", ModeMazeCyan)
                     GameRecordRow(HubGameId.DECODER, "رمزگشا", "${PersianText.toPersianDigits(saveData.completedDecoders.size)} رمز", ModeDecoderEmerald)
-                    GameRecordRow(HubGameId.TRIVIA, "دانستنی‌ها (دقت ${PersianText.toPersianDigits(triviaAccuracy)}٪)", "رگبار: ${PersianText.toPersianDigits(saveData.stats.triviaBestStreak)}", ModeTriviaGold)
+                    GameRecordRow(HubGameId.TRIVIA, "اطلاعات عمومی (دقت ${PersianText.toPersianDigits(triviaAccuracy)}٪)", "رگبار: ${PersianText.toPersianDigits(saveData.stats.triviaBestStreak)}", ModeTriviaGold)
+                    GameRecordRow(HubGameId.HIDDEN_LETTERS, "معماهای کلاسیک (۴ حالت)", "${PersianText.toPersianDigits(totalClassicCompleted)} از ${PersianText.toPersianDigits(totalClassicCount)}", PremiumGold)
                 }
             }
 
@@ -167,7 +167,7 @@ fun ProfileScreen(
                         Icon(Icons.Rounded.EmojiEvents, contentDescription = null, tint = PremiumGold)
                         Text(
                             text = "خلاصه فعالیت",
-                            fontFamily = EstedadFontFamily,
+                            fontFamily = LocalAppFontFamily.current,
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             color = MaterialTheme.colorScheme.onSurface

@@ -126,14 +126,19 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 MainTab.SHOP -> MusicTheme.SHOP
                 else -> MusicTheme.HOME
             }
+            AppScreen.WordConnectHub -> MusicTheme.WORD_CONNECT_CALM
+            is AppScreen.WordConnectPlay -> {
+                val stage = WordConnectEngine.STAGES.firstOrNull { it.id == screen.stageId }
+                WordConnectEngine.musicThemeForDifficulty(stage?.difficulty ?: 1)
+            }
+            AppScreen.SudokuHub, is AppScreen.SudokuPlay -> MusicTheme.SUDOKU
             is AppScreen.Gameplay, is AppScreen.LevelSelect -> MusicTheme.CLASSIC_GAME
             AppScreen.CrosswordHub, is AppScreen.CrosswordPlay -> MusicTheme.CROSSWORD
             AppScreen.PuzzleHub, is AppScreen.PuzzlePlay -> MusicTheme.PUZZLE
-            AppScreen.MazeHub, is AppScreen.MazePlay -> MusicTheme.MAZE
             AppScreen.DecoderHub, is AppScreen.DecoderPlay -> MusicTheme.DECODER
             AppScreen.TriviaHub, is AppScreen.TriviaPlay -> MusicTheme.TRIVIA
             AppScreen.Settings, AppScreen.About -> MusicTheme.HOME
-            AppScreen.LuckyWheel -> MusicTheme.SHOP
+            AppScreen.LuckyWheel -> MusicTheme.LUCKY_WHEEL
         }
         audioManager.setTheme(theme)
     }
@@ -181,15 +186,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(saveData = updated) }
 
         when (gameId) {
+            HubGameId.WORD_CONNECT -> navigateTo(AppScreen.WordConnectHub)
+            HubGameId.SUDOKU -> navigateTo(AppScreen.SudokuHub)
+            HubGameId.CROSSWORD -> navigateTo(AppScreen.CrosswordHub)
+            HubGameId.PICTURE_PUZZLE -> navigateTo(AppScreen.PuzzleHub)
+            HubGameId.TRIVIA -> navigateTo(AppScreen.TriviaHub)
+            HubGameId.DECODER -> navigateTo(AppScreen.DecoderHub)
             HubGameId.HIDDEN_LETTERS -> navigateTo(AppScreen.LevelSelect(GameMode.HIDDEN_LETTERS))
             HubGameId.PICTURE_PHRASE -> navigateTo(AppScreen.LevelSelect(GameMode.PICTURE_PHRASE))
             HubGameId.THREE_CLUES -> navigateTo(AppScreen.LevelSelect(GameMode.THREE_CLUES))
             HubGameId.HYBRID -> navigateTo(AppScreen.LevelSelect(GameMode.HYBRID))
-            HubGameId.CROSSWORD -> navigateTo(AppScreen.CrosswordHub)
-            HubGameId.PICTURE_PUZZLE -> navigateTo(AppScreen.PuzzleHub)
-            HubGameId.MAZE -> navigateTo(AppScreen.MazeHub)
-            HubGameId.DECODER -> navigateTo(AppScreen.DecoderHub)
-            HubGameId.TRIVIA -> navigateTo(AppScreen.TriviaHub)
         }
     }
 
@@ -633,7 +639,141 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // ─── 5 New Games Completion & Reward Recording (No Duplicate Payouts) ──
+    // ─── Word Connect & Sudoku 9x9 Core Game Actions ─────────────────────────
+
+    fun recordWordConnectCompleted(stage: WordConnectStage, bonusFound: Int, hintsUsed: Int) {
+        val state = _uiState.value
+        val already = stage.id in state.saveData.completedWordConnect
+        val bonusExtra = if (already) 0 else bonusFound * 2
+        val coinGain = if (already) 0 else (stage.rewardCoins + bonusExtra)
+        val xpGain = if (already) 0 else (stage.rewardXp + bonusFound * 5)
+        val prevLevel = state.saveData.playerLevel
+        val baseCoins = state.saveData.coins + coinGain
+        val temp = state.saveData.copy(
+            coins = baseCoins,
+            xp = state.saveData.xp + xpGain,
+            completedWordConnect = state.saveData.completedWordConnect + stage.id,
+            stats = state.saveData.stats.copy(
+                totalCorrect = state.saveData.stats.totalCorrect + if (already) 0 else 1,
+                totalCoinsEarned = state.saveData.stats.totalCoinsEarned + coinGain,
+                totalScore = state.saveData.stats.totalScore + if (already) 0 else (120 + stage.difficulty * 35),
+                totalNoHintWins = state.saveData.stats.totalNoHintWins + if (!already && hintsUsed == 0) 1 else 0,
+                currentWinStreak = state.saveData.stats.currentWinStreak + if (already) 0 else 1,
+                bestWinStreak = maxOf(state.saveData.stats.bestWinStreak, state.saveData.stats.currentWinStreak + if (already) 0 else 1)
+            )
+        )
+        val updated = if (coinGain > 0) {
+            temp.copy(coinLedger = temp.appendLedger(coinGain, "اتصال حروف: ${stage.titleFa}"))
+        } else temp
+        persistWithLevelUpCheck(updated, prevLevel, coinGain, "مرحله «${stage.titleFa}» تکمیل شد!")
+    }
+
+    fun grantWordConnectBonusCoin(amount: Int, reasonFa: String) {
+        if (amount <= 0) return
+        val save = _uiState.value.saveData
+        val next = save.copy(
+            coins = save.coins + amount,
+            xp = save.xp + 8,
+            stats = save.stats.copy(totalCoinsEarned = save.stats.totalCoinsEarned + amount)
+        )
+        val withLedger = next.copy(coinLedger = next.appendLedger(amount, reasonFa))
+        saveManager.save(withLedger)
+        _uiState.update { it.copy(saveData = withLedger) }
+    }
+
+    fun spendWordConnectHint(): Boolean {
+        val cost = CoinManager.COST_REVEAL_LETTER
+        val save = _uiState.value.saveData
+        val res = HintManager.acquireHint(save, HintType.REVEAL_LETTER)
+        return when (res) {
+            is HintManager.PurchaseResult.Success -> {
+                val delta = res.updatedSave.coins - save.coins
+                val finalSave = if (delta < 0) {
+                    res.updatedSave.copy(coinLedger = res.updatedSave.appendLedger(delta, "راهنما در اتصال حروف"))
+                } else res.updatedSave
+                saveManager.save(finalSave)
+                audioManager.playHintUsed()
+                _uiState.update { it.copy(saveData = finalSave) }
+                true
+            }
+            is HintManager.PurchaseResult.InsufficientCoins -> {
+                audioManager.playWrong()
+                showToast("سکه کافی نیست! نیاز به ${PersianText.toPersianDigits(cost)} سکه دارید.", isError = true)
+                false
+            }
+        }
+    }
+
+    fun saveSudokuSession(encodedJson: String) {
+        val current = _uiState.value.saveData
+        if (current.savedSudokuJson == encodedJson) return
+        val updated = current.copy(savedSudokuJson = encodedJson)
+        saveManager.save(updated)
+        _uiState.update { it.copy(saveData = updated) }
+    }
+
+    fun recordSudokuCompleted(puzzle: SudokuPuzzle, hintsUsed: Int, mistakes: Int, elapsedSec: Int) {
+        val state = _uiState.value
+        val already = puzzle.id in state.saveData.completedSudokus
+        val coinGain = if (already) 0 else puzzle.rewardCoins
+        val xpGain = if (already) 0 else puzzle.rewardXp
+        val prevLevel = state.saveData.playerLevel
+        val speedBonus = (600 - elapsedSec).coerceAtLeast(0) / 6
+        val scoreGain = if (already) 0 else (260 + puzzle.difficulty.minScore + speedBonus - mistakes * 15).coerceAtLeast(100)
+        val temp = state.saveData.copy(
+            coins = state.saveData.coins + coinGain,
+            xp = state.saveData.xp + xpGain,
+            completedSudokus = state.saveData.completedSudokus + puzzle.id,
+            savedSudokuJson = "",
+            stats = state.saveData.stats.copy(
+                totalCorrect = state.saveData.stats.totalCorrect + if (already) 0 else 1,
+                totalCoinsEarned = state.saveData.stats.totalCoinsEarned + coinGain,
+                totalScore = state.saveData.stats.totalScore + scoreGain,
+                totalNoHintWins = state.saveData.stats.totalNoHintWins + if (!already && hintsUsed == 0) 1 else 0
+            )
+        )
+        val updated = if (coinGain > 0) {
+            temp.copy(coinLedger = temp.appendLedger(coinGain, "سودوکو: ${puzzle.titleFa}"))
+        } else temp
+        persistWithLevelUpCheck(updated, prevLevel, coinGain, "سودوکو «${puzzle.titleFa}» حل شد!")
+    }
+
+    fun spendSudokuHint(): Boolean {
+        val cost = CoinManager.COST_REVEAL_LETTER
+        val save = _uiState.value.saveData
+        val res = HintManager.acquireHint(save, HintType.REVEAL_LETTER)
+        return when (res) {
+            is HintManager.PurchaseResult.Success -> {
+                val delta = res.updatedSave.coins - save.coins
+                val finalSave = if (delta < 0) {
+                    res.updatedSave.copy(coinLedger = res.updatedSave.appendLedger(delta, "راهنما در سودوکو"))
+                } else res.updatedSave
+                saveManager.save(finalSave)
+                audioManager.playHintUsed()
+                _uiState.update { it.copy(saveData = finalSave) }
+                true
+            }
+            is HintManager.PurchaseResult.InsufficientCoins -> {
+                audioManager.playWrong()
+                showToast("سکه کافی نیست! نیاز به ${PersianText.toPersianDigits(cost)} سکه دارید.", isError = true)
+                false
+            }
+        }
+    }
+
+    fun saveCrosswordSession(levelId: Int, serializedEntries: String) {
+        val current = _uiState.value.saveData
+        val updatedMap = if (serializedEntries.isBlank()) {
+            current.savedCrosswords - levelId
+        } else {
+            current.savedCrosswords + (levelId to serializedEntries)
+        }
+        val updated = current.copy(savedCrosswords = updatedMap)
+        saveManager.save(updated)
+        _uiState.update { it.copy(saveData = updated) }
+    }
+
+    // ─── Classic & Hub Games Completion & Reward Recording ─────────────────
 
     fun recordCrosswordCompleted(level: CrosswordLevel, hintsUsed: Int) {
         val state = _uiState.value
@@ -641,16 +781,20 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val coinGain = if (already) 0 else level.reward
         val xpGain = if (already) 0 else 75
         val prevLevel = state.saveData.playerLevel
-        val updated = state.saveData.copy(
+        val temp = state.saveData.copy(
             coins = state.saveData.coins + coinGain,
             xp = state.saveData.xp + xpGain,
             completedCrosswords = state.saveData.completedCrosswords + level.id,
+            savedCrosswords = state.saveData.savedCrosswords - level.id,
             stats = state.saveData.stats.copy(
                 totalCoinsEarned = state.saveData.stats.totalCoinsEarned + coinGain,
                 totalScore = state.saveData.stats.totalScore + if (already) 0 else 160,
                 totalNoHintWins = state.saveData.stats.totalNoHintWins + if (!already && hintsUsed == 0) 1 else 0
             )
         )
+        val updated = if (coinGain > 0) {
+            temp.copy(coinLedger = temp.appendLedger(coinGain, "جدول: ${level.titleFa}"))
+        } else temp
         persistWithLevelUpCheck(updated, prevLevel, coinGain, "جدول کامل شد!")
     }
 
@@ -923,13 +1067,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         val prevLevel = save.playerLevel
-        val updated = save.copy(
+        val temp = save.copy(
             coins = save.coins + RewardsManager.DAILY_LOGIN_REWARD,
             xp = save.xp + 40,
             lastDailyRewardDate = today,
             dailyLoginStreak = save.dailyLoginStreak + 1,
             stats = save.stats.copy(totalCoinsEarned = save.stats.totalCoinsEarned + RewardsManager.DAILY_LOGIN_REWARD)
         )
+        val updated = temp.copy(coinLedger = temp.appendLedger(RewardsManager.DAILY_LOGIN_REWARD, "پاداش حضور روزانه"))
         saveManager.save(updated)
         _uiState.update { it.copy(saveData = updated) }
         audioManager.playCoin()
@@ -946,13 +1091,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
         val prevLevel = save.playerLevel
         val bonusHint = if (save.dailyLoginStreak % 2 == 0) HintType.REVEAL_LETTER else HintType.SHOW_CLUE
-        val updated = save.copy(
+        val temp = save.copy(
             coins = save.coins + RewardsManager.CHEST_BASE_COINS,
             xp = save.xp + RewardsManager.CHEST_BONUS_XP,
             inventory = save.inventory.add(bonusHint, 1),
             lastChestOpenDate = today,
             stats = save.stats.copy(totalCoinsEarned = save.stats.totalCoinsEarned + RewardsManager.CHEST_BASE_COINS)
         )
+        val updated = temp.copy(coinLedger = temp.appendLedger(RewardsManager.CHEST_BASE_COINS, "صندوق جایزه روزانه"))
         saveManager.save(updated)
         _uiState.update { it.copy(saveData = updated) }
         audioManager.playChestOpen()
@@ -964,12 +1110,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val save = _uiState.value.saveData
         if (!ach.isUnlocked || ach.id in save.claimedAchievements) return
         val prevLevel = save.playerLevel
-        val updated = save.copy(
+        val temp = save.copy(
             coins = save.coins + ach.coinReward,
             xp = save.xp + ach.xpReward,
             claimedAchievements = save.claimedAchievements + ach.id,
             stats = save.stats.copy(totalCoinsEarned = save.stats.totalCoinsEarned + ach.coinReward)
         )
+        val updated = temp.copy(coinLedger = temp.appendLedger(ach.coinReward, "نشان: ${ach.titleFa}"))
         saveManager.save(updated)
         _uiState.update { it.copy(saveData = updated) }
         audioManager.playAchievementUnlocked()
@@ -981,12 +1128,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val save = _uiState.value.saveData
         if (!mission.isCompleted || mission.id in save.claimedMissions) return
         val prevLevel = save.playerLevel
-        val updated = save.copy(
+        val temp = save.copy(
             coins = save.coins + mission.coinReward,
             xp = save.xp + mission.xpReward,
             claimedMissions = save.claimedMissions + mission.id,
             stats = save.stats.copy(totalCoinsEarned = save.stats.totalCoinsEarned + mission.coinReward)
         )
+        val updated = temp.copy(coinLedger = temp.appendLedger(mission.coinReward, "مأموریت: ${mission.titleFa}"))
         saveManager.save(updated)
         _uiState.update { it.copy(saveData = updated) }
         audioManager.playCoin()
@@ -1086,7 +1234,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleVibration(enabled: Boolean) { updateSettings { it.copy(vibrationEnabled = enabled) }; audioManager.playButtonClick() }
     fun setMusicVolume(volume: Float) = updateSettings { it.copy(musicVolume = volume.coerceIn(0f, 1f)) }
     fun setSfxVolume(volume: Float) = updateSettings { it.copy(sfxVolume = volume.coerceIn(0f, 1f)) }
+    fun setUiVolume(volume: Float) = updateSettings { it.copy(uiVolume = volume.coerceIn(0f, 1f)) }
     fun setThemeMode(mode: ThemeMode) { updateSettings { it.copy(themeMode = mode) }; audioManager.playButtonClick() }
+    fun setFontChoice(font: com.example.ui.theme.AppFontChoice) { updateSettings { it.copy(fontChoice = font) }; audioManager.playButtonClick() }
     fun setGraphicsQuality(quality: GraphicsQuality) { updateSettings { it.copy(graphicsQuality = quality) }; audioManager.playButtonClick() }
     fun toggleReduceAnimations(enabled: Boolean) = updateSettings { it.copy(reduceAnimations = enabled) }
     fun setBlurIntensity(intensity: Float) = updateSettings { it.copy(blurIntensity = intensity.coerceIn(0f, 1f)) }

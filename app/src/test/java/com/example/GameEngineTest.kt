@@ -278,10 +278,10 @@ class GameEngineTest {
 
     @Test
     fun verifyGlassThemeAndSlidersPersistence() {
-        assertEquals(com.example.game.ThemeMode.DARK_GLASS, com.example.game.ThemeMode.fromLegacy("DARK"))
-        assertEquals(com.example.game.ThemeMode.LIGHT_GLASS, com.example.game.ThemeMode.fromLegacy("LIGHT"))
-        assertEquals(com.example.game.ThemeMode.DARK_GLASS, com.example.game.ThemeMode.fromLegacy("AUTO"))
-        assertEquals(com.example.game.ThemeMode.MIDNIGHT_PURPLE, com.example.game.ThemeMode.fromLegacy("MIDNIGHT_PURPLE"))
+        assertEquals(com.example.game.ThemeMode.GLASS, com.example.game.ThemeMode.fromLegacy("DARK"))
+        assertEquals(com.example.game.ThemeMode.MINIMAL, com.example.game.ThemeMode.fromLegacy("LIGHT"))
+        assertEquals(com.example.game.ThemeMode.CLASSIC, com.example.game.ThemeMode.fromLegacy("AUTO"))
+        assertEquals(com.example.game.ThemeMode.NIGHT, com.example.game.ThemeMode.fromLegacy("MIDNIGHT_PURPLE"))
 
         val tempDir = File(context.cacheDir, "glass_settings_test_${System.nanoTime()}").apply { mkdirs() }
         try {
@@ -289,14 +289,14 @@ class GameEngineTest {
             val manager = SaveManager(saveFile = v2File, legacyV1File = File(tempDir, "none.json"))
             val updated = SaveData(
                 settings = com.example.game.GameSettings(
-                    themeMode = com.example.game.ThemeMode.MIDNIGHT_PURPLE,
+                    themeMode = com.example.game.ThemeMode.NIGHT,
                     blurIntensity = 0.42f,
                     animationIntensity = 0.65f
                 )
             )
             manager.save(updated)
             val loaded = manager.load()
-            assertEquals(com.example.game.ThemeMode.MIDNIGHT_PURPLE, loaded.settings.themeMode)
+            assertEquals(com.example.game.ThemeMode.NIGHT, loaded.settings.themeMode)
             assertEquals(0.42f, loaded.settings.blurIntensity, 0.001f)
             assertEquals(0.65f, loaded.settings.animationIntensity, 0.001f)
         } finally {

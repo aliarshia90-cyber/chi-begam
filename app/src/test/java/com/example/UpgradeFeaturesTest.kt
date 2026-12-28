@@ -159,7 +159,7 @@ class UpgradeFeaturesTest {
         val equipped = fresh.copy(
             ownedCosmetics = setOf("frame_royal_gold"),
             equippedFrameId = "frame_royal_gold",
-            settings = fresh.settings.copy(themeMode = ThemeMode.MIDNIGHT_PURPLE)
+            settings = fresh.settings.copy(themeMode = ThemeMode.NIGHT)
         )
         assertTrue(ShopCatalog.isOwned(equipped, goldFrame))
         assertTrue(ShopCatalog.isEquipped(equipped, goldFrame))

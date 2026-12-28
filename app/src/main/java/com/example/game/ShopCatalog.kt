@@ -72,33 +72,53 @@ object ShopCatalog {
 
         // Themes
         ShopCosmeticItem(
-            id = "theme_dark_glass",
-            titleFa = "تم شیشه سرمه‌ای لوکس",
-            descriptionFa = "تم استاندارد شبانه با کنتراست عالی و عمق بصری.",
+            id = "theme_classic_default",
+            titleFa = "تم کلاسیک شاد",
+            descriptionFa = "چیدمان رنگارنگ و بازی‌محور پیش‌فرض هوش برنده.",
             category = CosmeticCategory.THEME,
             coinCost = 0,
-            accent = Color(0xFF38BDF8),
-            targetThemeMode = ThemeMode.DARK_GLASS,
+            accent = Color(0xFF4F46E5),
+            targetThemeMode = ThemeMode.CLASSIC,
             defaultOwned = true
         ),
         ShopCosmeticItem(
-            id = "theme_midnight_purple",
-            titleFa = "تم بنفش شبانه",
-            descriptionFa = "فضای رازآلود بنفش عمیق همراه با جزئیات طلایی.",
+            id = "theme_dark_glass",
+            titleFa = "تم شیشه‌ای سرمه‌ای",
+            descriptionFa = "کارت‌های شفاف با عمق بصری و نورپردازی طلایی.",
             category = CosmeticCategory.THEME,
-            coinCost = 75,
-            accent = Color(0xFFA855F7),
-            targetThemeMode = ThemeMode.MIDNIGHT_PURPLE,
-            badgeFa = "جدید"
+            coinCost = 0,
+            accent = Color(0xFF38BDF8),
+            targetThemeMode = ThemeMode.GLASS,
+            defaultOwned = true
         ),
         ShopCosmeticItem(
             id = "theme_light_glass",
-            titleFa = "تم شیشه روشن یخی",
-            descriptionFa = "حالت روشن، خوانا و تمیز برای استفاده در روز.",
+            titleFa = "تم مینیمال مدرن",
+            descriptionFa = "فضای خلوت، ساده و سریع برای تمرکز بالا.",
             category = CosmeticCategory.THEME,
             coinCost = 60,
             accent = Color(0xFF0EA5E9),
-            targetThemeMode = ThemeMode.LIGHT_GLASS
+            targetThemeMode = ThemeMode.MINIMAL
+        ),
+        ShopCosmeticItem(
+            id = "theme_midnight_purple",
+            titleFa = "تم شبانه نورانی",
+            descriptionFa = "طراحی تیره و نئونی با جلوه‌های سیان و بنفش.",
+            category = CosmeticCategory.THEME,
+            coinCost = 75,
+            accent = Color(0xFFA855F7),
+            targetThemeMode = ThemeMode.NIGHT,
+            badgeFa = "جدید"
+        ),
+        ShopCosmeticItem(
+            id = "theme_adventure_quest",
+            titleFa = "تم ماجراجویی",
+            descriptionFa = "حال‌وهوای گرم کاوش، نقشه مراحل و جوایز طلایی.",
+            category = CosmeticCategory.THEME,
+            coinCost = 85,
+            accent = Color(0xFF0F766E),
+            targetThemeMode = ThemeMode.ADVENTURE,
+            badgeFa = "محبوب"
         ),
 
         // Visual Effects

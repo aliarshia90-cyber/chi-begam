@@ -34,7 +34,9 @@ import com.example.ui.components.CoinPill
 import com.example.ui.components.GlassCard
 import com.example.ui.components.GlassGameIcon
 import com.example.ui.components.WarmCartoonBackground
-import com.example.ui.theme.EstedadFontFamily
+import com.example.game.SudokuEngine
+import com.example.game.WordConnectEngine
+import com.example.ui.theme.LocalAppFontFamily
 import com.example.ui.theme.NumericSemiBoldStyle
 import com.example.ui.theme.PremiumGold
 
@@ -58,13 +60,13 @@ fun GamesHubScreen(
                 Column {
                     Text(
                         text = "تالار بازی‌ها",
-                        fontFamily = EstedadFontFamily,
+                        fontFamily = LocalAppFontFamily.current,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 24.sp,
                         color = PremiumGold
                     )
                     Text(
-                        text = "۹ بازی متفاوت با هویت بصری اختصاصی • آفلاین",
+                        text = "اتصال حروف، سودوکو و ۸ بازی فکری دیگر • آفلاین",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -79,6 +81,12 @@ fun GamesHubScreen(
             ) {
                 items(HubGameId.entries) { gameId ->
                     val (done, total) = when (gameId) {
+                        HubGameId.WORD_CONNECT -> saveData.completedWordConnect.size to WordConnectEngine.STAGES.size
+                        HubGameId.SUDOKU -> saveData.completedSudokus.size to SudokuEngine.PUZZLES.size
+                        HubGameId.CROSSWORD -> saveData.completedCrosswords.size to proRepo.crosswordLevels.size
+                        HubGameId.PICTURE_PUZZLE -> saveData.completedPuzzles.size to proRepo.puzzleLevels.size
+                        HubGameId.TRIVIA -> saveData.stats.triviaCorrect to proRepo.triviaQuestions.size
+                        HubGameId.DECODER -> saveData.completedDecoders.size to proRepo.decoderLevels.size
                         HubGameId.HIDDEN_LETTERS -> {
                             val list = levelManager.levelsForMode(GameMode.HIDDEN_LETTERS)
                             list.count { saveData.levelProgress[it.id]?.completed == true } to list.size
@@ -95,11 +103,6 @@ fun GamesHubScreen(
                             val list = levelManager.levelsForMode(GameMode.HYBRID)
                             list.count { saveData.levelProgress[it.id]?.completed == true } to list.size
                         }
-                        HubGameId.CROSSWORD -> saveData.completedCrosswords.size to proRepo.crosswordLevels.size
-                        HubGameId.PICTURE_PUZZLE -> saveData.completedPuzzles.size to proRepo.puzzleLevels.size
-                        HubGameId.MAZE -> saveData.completedMysteryChambers.size to proRepo.mysteryChambers.size
-                        HubGameId.DECODER -> saveData.completedDecoders.size to proRepo.decoderLevels.size
-                        HubGameId.TRIVIA -> saveData.stats.triviaCorrect to proRepo.triviaQuestions.size
                     }
                     val progress = if (total > 0) (done.toFloat() / total.toFloat()).coerceIn(0f, 1f) else 0f
 
@@ -127,7 +130,7 @@ fun GamesHubScreen(
                                 ) {
                                     Text(
                                         text = gameId.titleFa,
-                                        fontFamily = EstedadFontFamily,
+                                        fontFamily = LocalAppFontFamily.current,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
                                         color = MaterialTheme.colorScheme.onSurface

@@ -676,6 +676,47 @@ fun ShopScreen(
                                 }
                             }
                         }
+                        item {
+                            GlassCard(borderColor = PremiumGold.copy(alpha = 0.45f), modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(
+                                        text = "تاریخچه تراکنش‌های سکه",
+                                        fontFamily = EstedadFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 15.5.sp,
+                                        color = PremiumGold
+                                    )
+                                    if (saveData.coinLedger.isEmpty()) {
+                                        Text(
+                                            text = "با تکمیل مراحل و استفاده از راهنما، تراکنش‌های سکه اینجا نمایش داده می‌شوند.",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    } else {
+                                        saveData.coinLedger.take(15).forEach { entry ->
+                                            val isGain = entry.delta >= 0
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = entry.reasonFa,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                Text(
+                                                    text = "${if (isGain) "+" else ""}${PersianText.toPersianDigits(entry.delta)} (موجودی: ${PersianText.toPersianDigits(entry.balanceAfter)})",
+                                                    style = NumericSemiBoldStyle.copy(fontSize = 11.5.sp),
+                                                    color = if (isGain) SuccessGreen else Color(0xFFEF4444)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 item { Spacer(Modifier.height(14.dp)) }

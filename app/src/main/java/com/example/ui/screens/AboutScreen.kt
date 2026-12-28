@@ -50,7 +50,7 @@ import com.example.game.PersianText
 import com.example.ui.components.GameTopBar
 import com.example.ui.components.GlassCard
 import com.example.ui.components.WarmCartoonBackground
-import com.example.ui.theme.EstedadFontFamily
+import com.example.ui.theme.LocalAppFontFamily
 import com.example.ui.theme.LuminousTurquoise
 import com.example.ui.theme.NumericSemiBoldStyle
 import com.example.ui.theme.PremiumGold
@@ -62,7 +62,8 @@ import com.example.ui.theme.RoyalPurpleLight
  * Any empty string is cleanly displayed as "قابل تنظیم" with no fake link.
  */
 object DeveloperInfo {
-    const val GAME_NAME_FA = "چی می‌گه؟"
+    const val GAME_NAME_FA = "هوش برنده"
+    const val GAME_NAME_EN = "Hoosh-e Barandeh"
     const val CREATOR_NAME_FA = ""      // e.g. "تیم نرم‌افزاری ..."
     const val TELEGRAM_URL = ""         // e.g. "https://t.me/your_channel"
     const val INSTAGRAM_URL = ""        // e.g. "https://instagram.com/your_page"
@@ -144,7 +145,7 @@ fun AboutScreen(
                         }
                         Text(
                             text = DeveloperInfo.GAME_NAME_FA,
-                            fontFamily = EstedadFontFamily,
+                            fontFamily = LocalAppFontFamily.current,
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 24.sp,
                             color = PremiumGold
@@ -154,14 +155,14 @@ fun AboutScreen(
                             color = LuminousTurquoise.copy(alpha = 0.18f)
                         ) {
                             Text(
-                                text = "نسخه ${PersianText.toPersianDigits(BuildConfig.VERSION_NAME)} • Premium Glass Edition",
+                                text = "${DeveloperInfo.GAME_NAME_EN} • نسخه ${PersianText.toPersianDigits(BuildConfig.VERSION_NAME)}",
                                 style = NumericSemiBoldStyle.copy(fontSize = 12.5.sp),
                                 color = LuminousTurquoise,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                             )
                         }
                         Text(
-                            text = "بازی فکری، معمایی و دانش عمومی فارسی کاملاً آفلاین با ۹ حالت بازی متنوع شامل حروف پنهان، تصویر گویا، سه سرنخ، معمای ترکیبی، جدول هوش، پازل تصویری، هزار تو، رمزگشا و دانستنی‌های ۲۴ دسته علمی و فرهنگی.",
+                            text = "بازی فکری، معمایی و دانش عمومی فارسی کاملاً آفلاین با اتصال حروف (Word Connect)، سودوکو ۹×۹ با پاسخ یکتا، جدول کلمات روزنامه‌ای، پازل تصویری، اطلاعات عمومی علمی و فرهنگی، رمزگشا و معماهای کلاسیک.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -195,7 +196,7 @@ fun AboutScreen(
                             )
                             Text(
                                 text = DeveloperInfo.CREATOR_NAME_FA.ifBlank { "هنوز تنظیم نشده (قابل ثبت توسط توسعه‌دهنده)" },
-                                fontFamily = EstedadFontFamily,
+                                fontFamily = LocalAppFontFamily.current,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -215,7 +216,7 @@ fun AboutScreen(
                     ) {
                         Text(
                             text = "راه‌های ارتباطی",
-                            fontFamily = EstedadFontFamily,
+                            fontFamily = LocalAppFontFamily.current,
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             color = MaterialTheme.colorScheme.onSurface

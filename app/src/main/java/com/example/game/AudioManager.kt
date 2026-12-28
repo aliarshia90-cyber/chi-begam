@@ -31,13 +31,45 @@ enum class MusicTheme(
     val tempoMs: Long,
     val brightness: Double
 ) {
-    // Electronic fantasy menu loop
+    // Cheerful modern menu loop
     HOME(
         melody = doubleArrayOf(392.0, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 440.0, 523.25, 659.25, 587.33, 493.88),
         bass = doubleArrayOf(196.0, 196.0, 146.83, 146.83, 164.81, 164.81, 130.81, 130.81),
         padRatio = 1.5,
         tempoMs = 460L,
+        brightness = 0.26
+    ),
+    // Word Connect — calm acoustic loop for easy stages (difficulty 1–2)
+    WORD_CONNECT_CALM(
+        melody = doubleArrayOf(392.0, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 392.0),
+        bass = doubleArrayOf(130.81, 130.81, 146.83, 146.83, 174.61, 174.61, 196.0, 196.0),
+        padRatio = 1.5,
+        tempoMs = 510L,
+        brightness = 0.18
+    ),
+    // Word Connect — energetic rhythmic groove for medium stages (difficulty 3–4)
+    WORD_CONNECT_MID(
+        melody = doubleArrayOf(440.0, 523.25, 659.25, 587.33, 659.25, 783.99, 659.25, 523.25, 587.33, 493.88),
+        bass = doubleArrayOf(146.83, 146.83, 164.81, 164.81, 196.0, 196.0, 174.61, 164.81),
+        padRatio = 1.25,
+        tempoMs = 410L,
         brightness = 0.28
+    ),
+    // Word Connect — intense focused pulse for hard stages (difficulty 5–7)
+    WORD_CONNECT_INTENSE(
+        melody = doubleArrayOf(523.25, 622.25, 783.99, 698.46, 783.99, 932.33, 783.99, 622.25, 587.33, 698.46),
+        bass = doubleArrayOf(130.81, 155.56, 174.61, 196.0, 155.56, 146.83, 130.81, 196.0),
+        padRatio = 1.189,
+        tempoMs = 340L,
+        brightness = 0.36
+    ),
+    // Deep minimalist zen ambience for 9x9 Sudoku focus
+    SUDOKU(
+        melody = doubleArrayOf(293.66, 349.23, 440.0, 523.25, 440.0, 392.0, 349.23, 329.63),
+        bass = doubleArrayOf(146.83, 146.83, 130.81, 130.81, 110.0, 110.0, 130.81, 146.83),
+        padRatio = 1.5,
+        tempoMs = 640L,
+        brightness = 0.12
     ),
     // Smart gentle melody for classic phrase guessing
     CLASSIC_GAME(
@@ -47,7 +79,7 @@ enum class MusicTheme(
         tempoMs = 430L,
         brightness = 0.20
     ),
-    // Calm focused chords for crossword solving
+    // Calm focused chords for newspaper crossword solving
     CROSSWORD(
         melody = doubleArrayOf(329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 349.23, 440.0, 523.25, 440.0),
         bass = doubleArrayOf(164.81, 164.81, 130.81, 130.81, 174.61, 174.61, 146.83, 146.83),
@@ -62,14 +94,6 @@ enum class MusicTheme(
         padRatio = 1.5,
         tempoMs = 520L,
         brightness = 0.24
-    ),
-    // Mysterious minor suspense for maze
-    MAZE(
-        melody = doubleArrayOf(220.0, 261.63, 329.63, 293.66, 261.63, 246.94, 196.0, 246.94),
-        bass = doubleArrayOf(110.0, 110.0, 98.0, 98.0, 82.41, 82.41, 98.0, 98.0),
-        padRatio = 1.189, // minor third tension
-        tempoMs = 600L,
-        brightness = 0.34
     ),
     // Futuristic tech synth arpeggio for decoder
     DECODER(
@@ -95,6 +119,14 @@ enum class MusicTheme(
         tempoMs = 410L,
         brightness = 0.26
     ),
+    // Playful sparkling carnival loop for lucky wheel
+    LUCKY_WHEEL(
+        melody = doubleArrayOf(523.25, 659.25, 783.99, 880.0, 987.77, 880.0, 783.99, 659.25),
+        bass = doubleArrayOf(130.81, 196.0, 146.83, 196.0, 164.81, 196.0, 174.61, 196.0),
+        padRatio = 1.5,
+        tempoMs = 330L,
+        brightness = 0.34
+    ),
     // Joyful celebratory fanfare for victory
     VICTORY(
         melody = doubleArrayOf(523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50),
@@ -102,26 +134,37 @@ enum class MusicTheme(
         padRatio = 1.5,
         tempoMs = 320L,
         brightness = 0.36
+    ),
+    // Gentle contemplative cadence for defeat / retry
+    DEFEAT(
+        melody = doubleArrayOf(392.0, 349.23, 329.63, 293.66, 261.63, 293.66),
+        bass = doubleArrayOf(130.81, 123.47, 110.0, 98.0),
+        padRatio = 1.189,
+        tempoMs = 560L,
+        brightness = 0.16
     )
 }
 
 /**
- * Fully offline polyphonic procedural AudioManager with layered chord pads,
- * bass pulses, crystalline lead synthesis, independent music/SFX volumes,
- * full mute controls, and tactile haptics.
+ * Fully offline polyphonic procedural AudioManager for Hoosh-e Barandeh (هوش برنده).
+ * Guarantees a single active background track via generation tokens, layered chord pads,
+ * independent Music / SFX / UI volumes, full mute control, and tactile haptics.
  */
 class AudioManager(context: Context) {
 
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val sampleRate = 22050
+    private val musicLock = Any()
 
-    private var sfxEnabled: Boolean = true
-    private var musicEnabled: Boolean = true
-    private var vibrationEnabled: Boolean = true
-    private var musicVolume: Float = 0.55f
-    private var sfxVolume: Float = 0.85f
-    private var currentTheme: MusicTheme = MusicTheme.HOME
+    @Volatile private var sfxEnabled: Boolean = true
+    @Volatile private var musicEnabled: Boolean = true
+    @Volatile private var vibrationEnabled: Boolean = true
+    @Volatile private var musicVolume: Float = 0.55f
+    @Volatile private var sfxVolume: Float = 0.85f
+    @Volatile private var uiVolume: Float = 0.70f
+    @Volatile private var currentTheme: MusicTheme = MusicTheme.HOME
+    @Volatile private var musicGeneration: Int = 0
     private var musicJob: Job? = null
 
     private val vibrator: Vibrator? by lazy {
@@ -139,6 +182,7 @@ class AudioManager(context: Context) {
         vibrationEnabled = settings.vibrationEnabled
         musicVolume = if (masterOff) 0f else settings.musicVolume.coerceIn(0f, 1f)
         sfxVolume = if (masterOff) 0f else settings.sfxVolume.coerceIn(0f, 1f)
+        uiVolume = if (masterOff) 0f else settings.uiVolume.coerceIn(0f, 1f)
         val wasMusicOn = musicEnabled
         musicEnabled = settings.musicEnabled && !masterOff
         if (musicEnabled && musicVolume > 0.01f && !wasMusicOn) {
@@ -149,20 +193,29 @@ class AudioManager(context: Context) {
     }
 
     fun setTheme(theme: MusicTheme) {
-        if (currentTheme == theme && musicJob?.isActive == true) return
-        currentTheme = theme
-        if (musicEnabled && musicVolume > 0.01f) {
-            stopBackgroundMusic()
-            startBackgroundMusic()
+        synchronized(musicLock) {
+            if (currentTheme == theme && musicJob?.isActive == true) return
+            currentTheme = theme
+            stopBackgroundMusicLocked()
+            if (musicEnabled && musicVolume > 0.01f) {
+                startBackgroundMusicLocked()
+            }
         }
     }
 
     fun startBackgroundMusic() {
-        if (!musicEnabled || musicVolume <= 0.01f || musicJob?.isActive == true) return
+        synchronized(musicLock) {
+            if (!musicEnabled || musicVolume <= 0.01f || musicJob?.isActive == true) return
+            startBackgroundMusicLocked()
+        }
+    }
+
+    private fun startBackgroundMusicLocked() {
+        val myGen = ++musicGeneration
         val themeSnapshot = currentTheme
         musicJob = scope.launch {
             var idx = 0
-            while (isActive && musicEnabled && musicVolume > 0.01f) {
+            while (isActive && musicGeneration == myGen && musicEnabled && musicVolume > 0.01f) {
                 val vol = (0.095f * musicVolume).coerceIn(0.005f, 0.16f)
                 val leadFreq = themeSnapshot.melody[idx % themeSnapshot.melody.size]
                 val bassFreq = themeSnapshot.bass[idx % themeSnapshot.bass.size]
@@ -185,16 +238,29 @@ class AudioManager(context: Context) {
     }
 
     fun stopBackgroundMusic() {
+        synchronized(musicLock) {
+            stopBackgroundMusicLocked()
+        }
+    }
+
+    private fun stopBackgroundMusicLocked() {
+        musicGeneration++
         musicJob?.cancel()
         musicJob = null
     }
 
     private fun sfxAmp(base: Float): Float = (base * sfxVolume).coerceIn(0f, 0.45f)
+    private fun uiAmp(base: Float): Float = (base * uiVolume).coerceIn(0f, 0.35f)
 
     fun playButtonClick() {
-        vibrate(14L)
-        if (!sfxEnabled || sfxVolume <= 0.01f) return
-        scope.launch { playPcm(synthesizeChime(660.0, 56, sfxAmp(0.18f), 0.28)) }
+        vibrate(12L)
+        if (!sfxEnabled || uiVolume <= 0.01f) return
+        scope.launch { playPcm(synthesizeChime(660.0, 52, uiAmp(0.18f), 0.26)) }
+    }
+
+    fun playUiTap() {
+        if (!sfxEnabled || uiVolume <= 0.01f) return
+        scope.launch { playPcm(synthesizeChime(740.0, 40, uiAmp(0.14f), 0.22)) }
     }
 
     fun playLetterTap() {
@@ -203,9 +269,45 @@ class AudioManager(context: Context) {
         scope.launch { playPcm(synthesizeChime(820.0, 65, sfxAmp(0.20f), 0.34)) }
     }
 
+    /** Ascending pentatonic chime as player drags across Word Connect wheel letters. */
+    fun playLetterConnect(chainLength: Int) {
+        vibrate(9L)
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        val scale = doubleArrayOf(523.25, 587.33, 659.25, 783.99, 880.0, 1046.50, 1174.66, 1318.51)
+        val freq = scale[(chainLength - 1).coerceIn(0, scale.lastIndex)]
+        scope.launch { playPcm(synthesizeChime(freq, 70, sfxAmp(0.22f), 0.36)) }
+    }
+
     fun playLetterErase() {
         if (!sfxEnabled || sfxVolume <= 0.01f) return
         scope.launch { playPcm(synthesizeChime(410.0, 60, sfxAmp(0.16f), 0.18)) }
+    }
+
+    fun playWordComplete() {
+        vibratePattern(longArrayOf(0L, 25L, 25L, 45L))
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(587.33, 65, sfxAmp(0.20f), 0.34),
+                    synthesizeChord(doubleArrayOf(880.0, 1174.66, 1318.51), 180, sfxAmp(0.22f))
+                )
+            )
+        }
+    }
+
+    fun playDefeat() {
+        vibratePattern(longArrayOf(0L, 60L, 60L, 90L))
+        if (!sfxEnabled || sfxVolume <= 0.01f) return
+        scope.launch {
+            playPcm(
+                concat(
+                    synthesizeChime(392.0, 120, sfxAmp(0.18f), 0.18),
+                    synthesizeChime(349.23, 120, sfxAmp(0.17f), 0.16),
+                    synthesizeChime(293.66, 220, sfxAmp(0.16f), 0.14)
+                )
+            )
+        }
     }
 
     fun playHintUsed() {

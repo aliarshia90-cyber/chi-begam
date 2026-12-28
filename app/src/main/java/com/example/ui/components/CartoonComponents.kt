@@ -41,9 +41,10 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.Spellcheck
 import androidx.compose.material.icons.rounded.ViewQuilt
+import androidx.compose.material.icons.rounded.DonutLarge
+import androidx.compose.material.icons.rounded.Grid4x4
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -80,7 +81,7 @@ import com.example.ui.theme.CoinGoldBright
 import com.example.ui.theme.CoinGoldDark
 import com.example.ui.theme.DeepNavy
 import com.example.ui.theme.ErrorRed
-import com.example.ui.theme.EstedadFontFamily
+import com.example.ui.theme.LocalAppFontFamily
 import com.example.ui.theme.LocalVisualConfig
 import com.example.ui.theme.LuminousTurquoise
 import com.example.ui.theme.NumericSemiBoldStyle
@@ -108,19 +109,25 @@ fun WarmCartoonBackground(
         visual.bgGradient
     }
     val blob1 = accentBlob ?: when (visual.themeMode) {
-        ThemeMode.MIDNIGHT_PURPLE -> Color(0xFFA855F7)
-        ThemeMode.DARK_GLASS -> RoyalPurple
-        ThemeMode.LIGHT_GLASS -> Color(0xFFC4B5FD)
+        ThemeMode.CLASSIC -> Color(0xFFF59E0B)
+        ThemeMode.MINIMAL -> Color(0xFFE2E8F0)
+        ThemeMode.GLASS -> RoyalPurple
+        ThemeMode.NIGHT -> Color(0xFFA855F7)
+        ThemeMode.ADVENTURE -> Color(0xFF10B981)
     }
     val blob2 = when (visual.themeMode) {
-        ThemeMode.MIDNIGHT_PURPLE -> Color(0xFF22D3EE)
-        ThemeMode.DARK_GLASS -> LuminousTurquoise
-        ThemeMode.LIGHT_GLASS -> Color(0xFF99F6E4)
+        ThemeMode.CLASSIC -> Color(0xFF38BDF8)
+        ThemeMode.MINIMAL -> Color(0xFFF1F5F9)
+        ThemeMode.GLASS -> LuminousTurquoise
+        ThemeMode.NIGHT -> Color(0xFF22D3EE)
+        ThemeMode.ADVENTURE -> Color(0xFFF59E0B)
     }
     val blob3 = when (visual.themeMode) {
-        ThemeMode.MIDNIGHT_PURPLE -> Color(0xFFEC4899)
-        ThemeMode.DARK_GLASS -> PremiumGold
-        ThemeMode.LIGHT_GLASS -> Color(0xFFFDE68A)
+        ThemeMode.CLASSIC -> Color(0xFFFB7185)
+        ThemeMode.MINIMAL -> Color(0xFFE0F2FE)
+        ThemeMode.GLASS -> PremiumGold
+        ThemeMode.NIGHT -> Color(0xFFEC4899)
+        ThemeMode.ADVENTURE -> Color(0xFF38BDF8)
     }
     val blurRadiusDp = if (visual.highGraphics && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         (visual.blurIntensity * 38f).dp
@@ -156,7 +163,7 @@ fun WarmCartoonBackground(
                     )
             )
         }
-        if (visual.highGraphics) {
+        if (visual.highGraphics && visual.showAmbientOrbs) {
             val orbModifier = if (blurRadiusDp > 2.dp) {
                 Modifier.fillMaxSize().blur(blurRadiusDp)
             } else Modifier.fillMaxSize()
@@ -205,14 +212,15 @@ fun WarmCartoonBackground(
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 22.dp,
+    cornerRadius: Dp = Dp.Unspecified,
     borderColor: Color? = null,
     backgroundColor: Color? = null,
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val visual = LocalVisualConfig.current
-    val shape = RoundedCornerShape(cornerRadius)
+    val effectiveRadius = if (cornerRadius != Dp.Unspecified) cornerRadius else visual.cardCornerRadius
+    val shape = RoundedCornerShape(effectiveRadius)
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scaleTarget = if (onClick != null && isPressed && visual.animationIntensity > 0.05f) {
@@ -252,9 +260,7 @@ fun GlassCard(
                 scaleY = scale
             }
             .shadow(
-                elevation = if (visual.highGraphics) {
-                    if (visual.isDark) 12.dp else 7.dp
-                } else 2.dp,
+                elevation = if (visual.highGraphics) visual.cardElevationDp else 1.dp,
                 shape = shape,
                 ambientColor = shadowColor,
                 spotColor = shadowColor
@@ -262,35 +268,34 @@ fun GlassCard(
             .clip(shape)
             .background(Brush.verticalGradient(listOf(topFill, bottomFill)))
             .drawBehind {
-                if (visual.highGraphics) {
-                    // Upper frosted specular sheen
+                if (visual.highGraphics && visual.showAmbientOrbs) {
+                    // Upper frosted specular sheen (Glass / Night / Classic / Adventure)
                     drawRoundRect(
                         brush = Brush.verticalGradient(
                             colors = listOf(
-                                Color.White.copy(alpha = if (visual.isDark) 0.14f else 0.55f),
+                                Color.White.copy(alpha = if (visual.isDark) 0.14f else 0.42f),
                                 Color.Transparent
                             ),
                             startY = 0f,
                             endY = size.height * 0.42f
                         ),
-                        cornerRadius = CornerRadius(cornerRadius.toPx(), cornerRadius.toPx())
+                        cornerRadius = CornerRadius(effectiveRadius.toPx(), effectiveRadius.toPx())
                     )
-                    // Hairline inner highlight across top edge
                     drawLine(
                         brush = Brush.horizontalGradient(
                             listOf(
                                 Color.Transparent,
-                                Color.White.copy(alpha = if (visual.isDark) 0.42f else 0.85f),
+                                Color.White.copy(alpha = if (visual.isDark) 0.42f else 0.78f),
                                 Color.Transparent
                             )
                         ),
                         start = Offset(size.width * 0.08f, 1.2f),
                         end = Offset(size.width * 0.92f, 1.2f),
-                        strokeWidth = 2.2f
+                        strokeWidth = 2.0f
                     )
                 }
             }
-            .border(1.2.dp, rimBrush, shape)
+            .border(visual.cardBorderWidthDp, rimBrush, shape)
             .let {
                 if (onClick != null) {
                     it.clickable(
@@ -326,24 +331,31 @@ fun ChunkyButton(
     testTag: String? = null
 ) {
     val visual = LocalVisualConfig.current
+    val effectiveDepth = if (visual.useChunky3DButtons) depth else 0.dp
+    val effectiveCorner = when (visual.themeMode) {
+        ThemeMode.MINIMAL -> 12.dp
+        ThemeMode.NIGHT -> 14.dp
+        ThemeMode.ADVENTURE -> 22.dp
+        else -> cornerRadius
+    }
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
-    val animatePress = visual.animationIntensity > 0.05f && isPressed && enabled
+    val animatePress = visual.animationIntensity > 0.05f && isPressed && enabled && visual.useChunky3DButtons
     val pressOffset by animateDpAsState(
-        targetValue = if (animatePress) depth else 0.dp,
+        targetValue = if (animatePress) effectiveDepth else 0.dp,
         animationSpec = spring(stiffness = 700f),
         label = "glass_btn_press"
     )
     val effectiveContainer = if (enabled) containerColor else Color(0xFF475569)
     val effectiveLedge = if (enabled) ledgeColor else Color(0xFF334155)
     val effectiveContent = if (enabled) contentColor else Color(0xFFCBD5E1)
-    val shape = RoundedCornerShape(cornerRadius)
+    val shape = RoundedCornerShape(effectiveCorner)
 
     Box(
         modifier = modifier
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .heightIn(min = 48.dp)
-            .height(height + depth)
+            .height(height + effectiveDepth)
             .clickable(
                 enabled = enabled,
                 interactionSource = interactionSource,
@@ -351,14 +363,16 @@ fun ChunkyButton(
                 onClick = onClick
             )
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(height)
-                .align(Alignment.BottomCenter)
-                .clip(shape)
-                .background(effectiveLedge.copy(alpha = 0.90f))
-        )
+        if (effectiveDepth > 0.dp) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(height)
+                    .align(Alignment.BottomCenter)
+                    .clip(shape)
+                    .background(effectiveLedge.copy(alpha = 0.90f))
+            )
+        }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -509,7 +523,7 @@ fun GameTopBar(
             if (subtitle == null) {
                 Text(
                     text = title,
-                    fontFamily = EstedadFontFamily,
+                    fontFamily = LocalAppFontFamily.current,
                     fontWeight = FontWeight.Bold,
                     fontSize = 19.sp,
                     color = MaterialTheme.colorScheme.onBackground,
@@ -520,7 +534,7 @@ fun GameTopBar(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = title,
-                        fontFamily = EstedadFontFamily,
+                        fontFamily = LocalAppFontFamily.current,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.5.sp,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -550,15 +564,16 @@ fun GameMode.iconVector(): ImageVector = when (this) {
 }
 
 fun HubGameId.iconVector(): ImageVector = when (this) {
+    HubGameId.WORD_CONNECT -> Icons.Rounded.DonutLarge
+    HubGameId.SUDOKU -> Icons.Rounded.Grid4x4
+    HubGameId.CROSSWORD -> Icons.Rounded.GridOn
+    HubGameId.PICTURE_PUZZLE -> Icons.Rounded.ViewQuilt
+    HubGameId.TRIVIA -> Icons.Rounded.Psychology
+    HubGameId.DECODER -> Icons.Rounded.LockOpen
     HubGameId.HIDDEN_LETTERS -> Icons.Rounded.Spellcheck
     HubGameId.PICTURE_PHRASE -> Icons.Rounded.Image
     HubGameId.THREE_CLUES -> Icons.Rounded.Lightbulb
     HubGameId.HYBRID -> Icons.Rounded.Extension
-    HubGameId.CROSSWORD -> Icons.Rounded.GridOn
-    HubGameId.PICTURE_PUZZLE -> Icons.Rounded.ViewQuilt
-    HubGameId.MAZE -> Icons.Rounded.Route
-    HubGameId.DECODER -> Icons.Rounded.LockOpen
-    HubGameId.TRIVIA -> Icons.Rounded.Psychology
 }
 
 @Composable

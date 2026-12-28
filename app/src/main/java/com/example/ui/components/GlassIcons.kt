@@ -616,19 +616,72 @@ fun GlassGameIcon(
                 drawRoundRect(color = PremiumGoldBright, topLeft = Offset(w * 0.21f, h * 0.52f), size = Size(s, s), cornerRadius = CornerRadius(w * 0.07f, w * 0.07f))
                 drawRoundRect(color = Color.White.copy(alpha = 0.22f), topLeft = Offset(w * 0.55f, h * 0.55f), size = Size(s * 0.85f, s * 0.85f), cornerRadius = CornerRadius(w * 0.07f, w * 0.07f), style = Stroke(w * 0.04f))
             }
-            HubGameId.MAZE -> {
-                drawGlassTileBase(Color(0xFF67E8F9), Color(0xFF0E7490), ModeMazeCyan)
-                val path = Path().apply {
-                    moveTo(w * 0.25f, h * 0.72f)
-                    lineTo(w * 0.25f, h * 0.30f)
-                    lineTo(w * 0.54f, h * 0.30f)
-                    lineTo(w * 0.54f, h * 0.56f)
-                    lineTo(w * 0.75f, h * 0.56f)
-                    lineTo(w * 0.75f, h * 0.28f)
+            HubGameId.WORD_CONNECT -> {
+                drawGlassTileBase(Color(0xFFFDE68A), Color(0xFFD97706), Color(0xFFF59E0B))
+                val c = Offset(w * 0.50f, h * 0.50f)
+                val ringR = w * 0.25f
+                drawCircle(
+                    color = Color.White.copy(alpha = 0.28f),
+                    radius = ringR,
+                    center = c,
+                    style = Stroke(width = w * 0.045f)
+                )
+                val nodeOffsets = listOf(
+                    Offset(c.x, c.y - ringR),
+                    Offset(c.x + ringR * 0.95f, c.y - ringR * 0.30f),
+                    Offset(c.x + ringR * 0.60f, c.y + ringR * 0.80f),
+                    Offset(c.x - ringR * 0.60f, c.y + ringR * 0.80f),
+                    Offset(c.x - ringR * 0.95f, c.y - ringR * 0.30f)
+                )
+                // Active connector line linking 3 nodes
+                val link = Path().apply {
+                    moveTo(nodeOffsets[0].x, nodeOffsets[0].y)
+                    lineTo(nodeOffsets[1].x, nodeOffsets[1].y)
+                    lineTo(nodeOffsets[3].x, nodeOffsets[3].y)
                 }
-                drawPath(path, color = Color.White.copy(alpha = 0.95f), style = Stroke(width = w * 0.085f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-                drawCircle(color = PremiumGoldBright, radius = w * 0.09f, center = Offset(w * 0.75f, h * 0.28f))
-                drawCircle(color = Color(0xFF155E75), radius = w * 0.055f, center = Offset(w * 0.25f, h * 0.72f))
+                drawPath(link, color = Color(0xFFFEF08A), style = Stroke(width = w * 0.065f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                nodeOffsets.forEachIndexed { i, pos ->
+                    drawCircle(
+                        color = if (i == 0 || i == 1 || i == 3) Color.White else Color.White.copy(alpha = 0.72f),
+                        radius = w * 0.095f,
+                        center = pos
+                    )
+                }
+            }
+            HubGameId.SUDOKU -> {
+                drawGlassTileBase(Color(0xFF7DD3FC), Color(0xFF0369A1), Color(0xFF0EA5E9))
+                val pad = w * 0.20f
+                val grid = w * 0.60f
+                val cell = grid / 3f
+                drawRoundRect(
+                    color = Color.White.copy(alpha = 0.94f),
+                    topLeft = Offset(pad, pad),
+                    size = Size(grid, grid),
+                    cornerRadius = CornerRadius(w * 0.08f, w * 0.08f)
+                )
+                // Highlighted cells
+                drawRect(color = PremiumGoldBright.copy(alpha = 0.85f), topLeft = Offset(pad + cell, pad), size = Size(cell, cell))
+                drawRect(color = Color(0xFF38BDF8).copy(alpha = 0.45f), topLeft = Offset(pad, pad + cell * 2), size = Size(cell, cell))
+                // 3x3 internal lines
+                for (i in 1..2) {
+                    drawLine(
+                        color = Color(0xFF0369A1),
+                        start = Offset(pad + cell * i, pad),
+                        end = Offset(pad + cell * i, pad + grid),
+                        strokeWidth = w * 0.036f
+                    )
+                    drawLine(
+                        color = Color(0xFF0369A1),
+                        start = Offset(pad, pad + cell * i),
+                        end = Offset(pad + grid, pad + cell * i),
+                        strokeWidth = w * 0.036f
+                    )
+                }
+                // Mini digit dots representing filled clues
+                drawCircle(color = Color(0xFF0C4A6E), radius = w * 0.048f, center = Offset(pad + cell * 0.5f, pad + cell * 0.5f))
+                drawCircle(color = Color(0xFF0C4A6E), radius = w * 0.048f, center = Offset(pad + cell * 1.5f, pad + cell * 1.5f))
+                drawCircle(color = Color(0xFF0C4A6E), radius = w * 0.048f, center = Offset(pad + cell * 2.5f, pad + cell * 0.5f))
+                drawCircle(color = Color(0xFF0C4A6E), radius = w * 0.048f, center = Offset(pad + cell * 2.5f, pad + cell * 2.5f))
             }
             HubGameId.DECODER -> {
                 drawGlassTileBase(Color(0xFF6EE7B7), Color(0xFF047857), ModeDecoderEmerald)

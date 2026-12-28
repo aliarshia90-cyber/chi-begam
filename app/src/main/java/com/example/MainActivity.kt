@@ -64,23 +64,28 @@ import com.example.ui.screens.GamesHubScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LevelSelectScreen
 import com.example.ui.screens.LuckyWheelScreen
-import com.example.ui.screens.MysteryChamberPlayScreen
-import com.example.ui.screens.MysteryLabyrinthHubScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.PuzzleHubScreen
 import com.example.ui.screens.PuzzlePlayScreen
 import com.example.ui.screens.RewardsScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.ShopScreen
+import com.example.ui.screens.SudokuHubScreen
+import com.example.ui.screens.SudokuPlayScreen
 import com.example.ui.screens.TriviaHubScreen
 import com.example.ui.screens.TriviaPlayScreen
+import com.example.ui.screens.WordConnectHubScreen
+import com.example.ui.screens.WordConnectPlayScreen
+import com.example.game.ThemeMode
+import com.example.game.WordConnectEngine
+import com.example.game.SudokuEngine
 import com.example.ui.theme.ChiMigeTheme
+import com.example.ui.theme.LocalAppFontFamily
 import com.example.ui.theme.LocalVisualConfig
 import com.example.ui.theme.LuminousTurquoise
 import com.example.ui.theme.LuminousTurquoiseBright
 import com.example.ui.theme.PremiumGold
 import com.example.ui.theme.RoyalPurpleLight
-import com.example.ui.theme.VazirmatnFontFamily
 
 class MainActivity : ComponentActivity() {
 
@@ -95,6 +100,7 @@ class MainActivity : ComponentActivity() {
 
             ChiMigeTheme(
                 themeMode = settings.themeMode,
+                fontChoice = settings.fontChoice,
                 fontScale = settings.fontScale,
                 reduceAnimations = settings.reduceAnimations,
                 highGraphics = settings.graphicsQuality != GraphicsQuality.LOW,
@@ -155,8 +161,7 @@ class MainActivity : ComponentActivity() {
                                             onOpenLuckyWheel = { viewModel.navigateTo(AppScreen.LuckyWheel) },
                                             onOpenShop = { viewModel.selectTab(MainTab.SHOP) },
                                             onOpenRewards = { viewModel.selectTab(MainTab.REWARDS) },
-                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) },
-                                            totalMysteryChambers = viewModel.proRepo.mysteryChambers.size
+                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) }
                                         )
 
                                         MainTab.GAMES -> GamesHubScreen(
@@ -291,30 +296,55 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
 
-                                    AppScreen.MazeHub -> MysteryLabyrinthHubScreen(
-                                        chambers = viewModel.proRepo.mysteryChambers,
+                                    AppScreen.WordConnectHub -> WordConnectHubScreen(
                                         saveData = uiState.saveData,
                                         onBack = viewModel::navigateBack,
                                         onShopClick = { viewModel.selectTab(MainTab.SHOP) },
-                                        onOpenChamber = { id -> viewModel.navigateTo(AppScreen.MazePlay(id)) }
+                                        onOpenStage = { id -> viewModel.navigateTo(AppScreen.WordConnectPlay(id)) }
                                     )
 
-                                    is AppScreen.MazePlay -> {
-                                        val chambers = viewModel.proRepo.mysteryChambers
-                                        val chamber = viewModel.proRepo.getMysteryChamberById(screen.levelId)
-                                            ?: chambers.first()
-                                        val nextId = chambers
-                                            .indexOfFirst { it.id == chamber.id }
-                                            .takeIf { it >= 0 && it < chambers.lastIndex }
-                                            ?.let { chambers[it + 1].id }
-                                        MysteryChamberPlayScreen(
-                                            chamber = chamber,
+                                    is AppScreen.WordConnectPlay -> {
+                                        val stage = WordConnectEngine.STAGES.firstOrNull { it.id == screen.stageId }
+                                            ?: WordConnectEngine.STAGES.first()
+                                        val nextId = WordConnectEngine.STAGES
+                                            .indexOfFirst { it.id == stage.id }
+                                            .takeIf { it >= 0 && it < WordConnectEngine.STAGES.lastIndex }
+                                            ?.let { WordConnectEngine.STAGES[it + 1].id }
+                                        WordConnectPlayScreen(
+                                            stage = stage,
                                             saveData = uiState.saveData,
                                             viewModel = viewModel,
                                             onBack = viewModel::navigateBack,
                                             onShopClick = { viewModel.selectTab(MainTab.SHOP) },
-                                            onNextChamber = nextId?.let { nid ->
-                                                { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.MazePlay(nid)) }
+                                            onNextStage = nextId?.let { nid ->
+                                                { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.WordConnectPlay(nid)) }
+                                            }
+                                        )
+                                    }
+
+                                    AppScreen.SudokuHub -> SudokuHubScreen(
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onOpenPuzzle = { id, resume -> viewModel.navigateTo(AppScreen.SudokuPlay(id, resumeSaved = resume)) }
+                                    )
+
+                                    is AppScreen.SudokuPlay -> {
+                                        val puzzle = SudokuEngine.getPuzzleById(screen.puzzleId)
+                                            ?: SudokuEngine.PUZZLES.first()
+                                        val nextId = SudokuEngine.PUZZLES
+                                            .indexOfFirst { it.id == puzzle.id }
+                                            .takeIf { it >= 0 && it < SudokuEngine.PUZZLES.lastIndex }
+                                            ?.let { SudokuEngine.PUZZLES[it + 1].id }
+                                        SudokuPlayScreen(
+                                            puzzle = puzzle,
+                                            resumeSaved = screen.resumeSaved,
+                                            saveData = uiState.saveData,
+                                            viewModel = viewModel,
+                                            onBack = viewModel::navigateBack,
+                                            onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                            onNextPuzzle = nextId?.let { nid ->
+                                                { viewModel.navigateBack(); viewModel.navigateTo(AppScreen.SudokuPlay(nid, resumeSaved = false)) }
                                             }
                                         )
                                     }
@@ -370,12 +400,14 @@ class MainActivity : ComponentActivity() {
                                         onBack = viewModel::navigateBack,
                                         onShopClick = { viewModel.selectTab(MainTab.SHOP) },
                                         onThemeModeChange = viewModel::setThemeMode,
+                                        onFontChoiceChange = viewModel::setFontChoice,
                                         onBlurIntensityChange = viewModel::setBlurIntensity,
                                         onAnimationIntensityChange = viewModel::setAnimationIntensity,
                                         onMusicToggle = viewModel::toggleMusic,
                                         onMusicVolumeChange = viewModel::setMusicVolume,
                                         onSfxToggle = viewModel::toggleSfx,
                                         onSfxVolumeChange = viewModel::setSfxVolume,
+                                        onUiVolumeChange = viewModel::setUiVolume,
                                         onMasterMuteToggle = viewModel::toggleMasterMute,
                                         onVibrationToggle = viewModel::toggleVibration,
                                         onGraphicsChange = viewModel::setGraphicsQuality,
@@ -442,19 +474,33 @@ private fun FloatingGlassBottomNavBar(
     onSelectTab: (MainTab) -> Unit
 ) {
     val visual = LocalVisualConfig.current
-    val navShape = RoundedCornerShape(28.dp)
+    val navCorner = when (visual.themeMode) {
+        ThemeMode.MINIMAL -> 0.dp
+        ThemeMode.ADVENTURE -> 32.dp
+        ThemeMode.NIGHT -> 20.dp
+        else -> 28.dp
+    }
+    val navShape = RoundedCornerShape(navCorner)
+    val navOuterPad = if (visual.themeMode == ThemeMode.MINIMAL) 0.dp else 12.dp
+    val navVertPad = if (visual.themeMode == ThemeMode.MINIMAL) 0.dp else 8.dp
+    val navAccent = when (visual.themeMode) {
+        ThemeMode.NIGHT -> Color(0xFF22D3EE)
+        ThemeMode.ADVENTURE -> Color(0xFF10B981)
+        ThemeMode.MINIMAL -> MaterialTheme.colorScheme.primary
+        else -> PremiumGold
+    }
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(horizontal = navOuterPad, vertical = navVertPad)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .shadow(
-                    elevation = if (visual.isDark) 18.dp else 10.dp,
+                    elevation = if (visual.themeMode == ThemeMode.MINIMAL) 0.dp else if (visual.isDark) 18.dp else 10.dp,
                     shape = navShape,
                     ambientColor = Color.Black.copy(alpha = 0.4f),
                     spotColor = Color.Black.copy(alpha = 0.4f)
@@ -463,13 +509,13 @@ private fun FloatingGlassBottomNavBar(
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            visual.glassTopTint.copy(alpha = if (visual.isDark) 0.34f else 0.94f),
-                            visual.glassBottomTint.copy(alpha = if (visual.isDark) 0.92f else 0.90f)
+                            visual.glassTopTint.copy(alpha = if (visual.isDark) 0.34f else 0.96f),
+                            visual.glassBottomTint.copy(alpha = if (visual.isDark) 0.92f else 0.94f)
                         )
                     )
                 )
                 .border(
-                    1.2.dp,
+                    visual.cardBorderWidthDp,
                     Brush.linearGradient(listOf(visual.glassRimLight, visual.glassRimDark)),
                     navShape
                 )
@@ -485,7 +531,7 @@ private fun FloatingGlassBottomNavBar(
                     label = "nav_lift"
                 )
                 val pillColor = if (selected) {
-                    if (visual.isDark) PremiumGold.copy(alpha = 0.22f) else PremiumGold.copy(alpha = 0.28f)
+                    navAccent.copy(alpha = if (visual.isDark) 0.22f else 0.16f)
                 } else Color.Transparent
                 val interactionSource = remember { MutableInteractionSource() }
 
@@ -497,7 +543,7 @@ private fun FloatingGlassBottomNavBar(
                         .clip(RoundedCornerShape(20.dp))
                         .background(pillColor)
                         .let {
-                            if (selected) it.border(1.dp, PremiumGold.copy(alpha = 0.55f), RoundedCornerShape(20.dp)) else it
+                            if (selected) it.border(1.dp, navAccent.copy(alpha = 0.55f), RoundedCornerShape(20.dp)) else it
                         }
                         .clickable(
                             interactionSource = interactionSource,
@@ -513,18 +559,18 @@ private fun FloatingGlassBottomNavBar(
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         when (tab) {
-                            MainTab.HOME -> GlassHomeIcon(iconSize = 23.dp, accent = if (selected) PremiumGold else LuminousTurquoiseBright)
-                            MainTab.GAMES -> GlassGamesHubIcon(iconSize = 22.dp, accent = if (selected) PremiumGold else RoyalPurpleLight)
-                            MainTab.SHOP -> GlassShopIcon(iconSize = 22.dp, tintAccent = if (selected) PremiumGold else LuminousTurquoise)
-                            MainTab.REWARDS -> GlassRewardsIcon(iconSize = 22.dp, accent = if (selected) PremiumGold else Color(0xFFFDE047))
-                            MainTab.PROFILE -> GlassProfileIcon(iconSize = 23.dp, accent = if (selected) PremiumGold else Color(0xFF8B5CF6))
+                            MainTab.HOME -> GlassHomeIcon(iconSize = 23.dp, accent = if (selected) navAccent else LuminousTurquoiseBright)
+                            MainTab.GAMES -> GlassGamesHubIcon(iconSize = 22.dp, accent = if (selected) navAccent else RoyalPurpleLight)
+                            MainTab.SHOP -> GlassShopIcon(iconSize = 22.dp, tintAccent = if (selected) navAccent else LuminousTurquoise)
+                            MainTab.REWARDS -> GlassRewardsIcon(iconSize = 22.dp, accent = if (selected) navAccent else Color(0xFFFDE047))
+                            MainTab.PROFILE -> GlassProfileIcon(iconSize = 23.dp, accent = if (selected) navAccent else Color(0xFF8B5CF6))
                         }
                         Text(
                             text = tab.titleFa,
-                            fontFamily = VazirmatnFontFamily,
+                            fontFamily = LocalAppFontFamily.current,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             fontSize = 10.5.sp,
-                            color = if (selected) PremiumGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (selected) navAccent else MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

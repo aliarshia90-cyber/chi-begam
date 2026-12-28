@@ -1,6 +1,7 @@
 package com.example.game
 
 import androidx.compose.ui.graphics.Color
+import com.example.ui.theme.AppFontChoice
 import com.example.ui.theme.ModeCluesAmber
 import com.example.ui.theme.ModeCluesAmberDark
 import com.example.ui.theme.ModeCluesAmberSoft
@@ -19,16 +20,25 @@ import com.example.ui.theme.ModePictureTealSoft
 import com.example.ui.theme.ModePuzzleIndigo
 import com.example.ui.theme.ModeTriviaGold
 
+/**
+ * 5 genuinely distinct structural & visual themes for Hoosh-e Barandeh (هوش برنده).
+ * Each theme changes layout, card geometry, button style, surface depth, and icons — not just colors.
+ */
 enum class ThemeMode(val titleFa: String, val subtitleFa: String) {
-    DARK_GLASS("Dark Glass", "شیشه سرمه‌ای لوکس"),
-    LIGHT_GLASS("Light Glass", "شیشه روشن یخی"),
-    MIDNIGHT_PURPLE("Midnight Purple", "بنفش شبانه درخشان");
+    CLASSIC("کلاسیک شاد", "رنگارنگ، بازی‌محور و پرانرژی"),
+    MINIMAL("مینیمال", "خلوت، مرتب و مدرن"),
+    GLASS("شیشه‌ای", "شفاف با عمق و نورپردازی"),
+    NIGHT("شبانه نورانی", "تاریک با افکت‌های نئونی"),
+    ADVENTURE("ماجراجویی", "حس کشف، نقشه و جایزه");
 
     companion object {
-        fun fromLegacy(name: String): ThemeMode = when (name) {
-            "LIGHT", "LIGHT_GLASS" -> LIGHT_GLASS
-            "MIDNIGHT_PURPLE" -> MIDNIGHT_PURPLE
-            else -> DARK_GLASS
+        fun fromLegacy(name: String): ThemeMode = when (name.uppercase()) {
+            "CLASSIC" -> CLASSIC
+            "MINIMAL", "LIGHT", "LIGHT_GLASS" -> MINIMAL
+            "NIGHT", "MIDNIGHT_PURPLE" -> NIGHT
+            "ADVENTURE" -> ADVENTURE
+            "GLASS", "DARK", "DARK_GLASS" -> GLASS
+            else -> CLASSIC
         }
     }
 }
@@ -104,21 +114,27 @@ enum class GameMode(
     )
 }
 
+/**
+ * Primary game hub entries for Hoosh-e Barandeh.
+ * Word Connect is the new flagship core game; Sudoku 9x9 is added;
+ * Maze/Labyrinth has been removed from primary navigation & menus.
+ */
 enum class HubGameId(
     val titleFa: String,
     val subtitleFa: String,
     val accentColor: Color,
     val badgeFa: String
 ) {
-    HIDDEN_LETTERS("حروف پنهان", "چیدن حروف به‌هم‌ریخته", ModeHiddenPurple, "کلاسیک"),
-    PICTURE_PHRASE("تصویر گویا", "حدس عبارت از روی نشانه‌ها", ModePictureTeal, "تصویری"),
-    THREE_CLUES("سه سرنخ", "سفر به جواب با ۳ راهنما", ModeCluesAmber, "معمایی"),
-    HYBRID("معمای ترکیبی", "تصویر + سرنخ + حروف", ModeHybridBlue, "ترکیبی"),
-    CROSSWORD("جدول هوش", "جدول واقعی افقی و عمودی", ModeCrosswordRose, "جدید"),
-    PICTURE_PUZZLE("پازل تصویری", "اسلایدی، جابه‌جایی و جورچین", ModePuzzleIndigo, "جدید"),
-    MAZE("هزارتو و معماها", "اتاق‌های رازآلود و معماهای چندلایه", ModeMazeCyan, "بازسازی"),
-    DECODER("رمزگشا", "دنباله‌ها، الگو و رمزها", ModeDecoderEmerald, "جدید"),
-    TRIVIA("دانستنی‌ها", "۲۴ دسته علمی، فلسفی و عمومی", ModeTriviaGold, "جدید")
+    WORD_CONNECT("اتصال حروف", "ساخت کلمات روی چرخ دایره‌ای", Color(0xFFF59E0B), "اصلی"),
+    SUDOKU("سودوکو ۹×۹", "جداول سخت و چالشی با پاسخ یکتا", Color(0xFF0EA5E9), "جدید"),
+    CROSSWORD("جدول کلمات", "جدول واقعی افقی و عمودی", ModeCrosswordRose, "روزنامه‌ای"),
+    PICTURE_PUZZLE("پازل تصویری", "اسلایدی، جابه‌جایی و جورچین", ModePuzzleIndigo, "تصویری"),
+    TRIVIA("اطلاعات عمومی", "۱۵+ موضوع علمی، تاریخی و فرهنگی", ModeTriviaGold, "مسابقه‌ای"),
+    DECODER("رمزگشا", "دنباله‌ها، الگو و رمزها", ModeDecoderEmerald, "هوشی"),
+    HIDDEN_LETTERS("حروف پنهان", "چیدن حروف عبارت‌ها", ModeHiddenPurple, "کلاسیک"),
+    PICTURE_PHRASE("تصویر گویا", "حدس عبارت از نشانه‌ها", ModePictureTeal, "کلاسیک"),
+    THREE_CLUES("سه سرنخ", "رسیدن به جواب با ۳ راهنما", ModeCluesAmber, "کلاسیک"),
+    HYBRID("معمای ترکیبی", "تصویر + سرنخ + حروف", ModeHybridBlue, "کلاسیک")
 }
 
 enum class PuzzleCategory(val titleFa: String) {
@@ -146,7 +162,6 @@ enum class PuzzleCategory(val titleFa: String) {
     MATH_RIDDLE("معماهای ریاضی"),
     IQ("سؤالات هوش"),
     HUMOR("معماهای طنز"),
-    // Alias kept for backwards compatibility with v1 JSON
     IDIOM("اصطلاحات رایج");
 
     companion object {
@@ -227,6 +242,13 @@ data class ShopBundle(
     val badgeFa: String? = null
 )
 
+data class CoinLedgerEntry(
+    val timestampMillis: Long,
+    val delta: Int,
+    val reasonFa: String,
+    val balanceAfter: Int
+)
+
 data class LevelProgress(
     val levelId: Int,
     val completed: Boolean = false,
@@ -267,9 +289,11 @@ data class GameSettings(
     val sfxEnabled: Boolean = true,
     val masterMuted: Boolean = false,
     val vibrationEnabled: Boolean = true,
-    val themeMode: ThemeMode = ThemeMode.DARK_GLASS,
+    val themeMode: ThemeMode = ThemeMode.CLASSIC,
+    val fontChoice: AppFontChoice = AppFontChoice.VAZIRMATN,
     val musicVolume: Float = 0.55f,
     val sfxVolume: Float = 0.85f,
+    val uiVolume: Float = 0.70f,
     val graphicsQuality: GraphicsQuality = GraphicsQuality.HIGH,
     val reduceAnimations: Boolean = false,
     val blurIntensity: Float = 0.70f,
@@ -300,10 +324,15 @@ data class SaveData(
     val coins: Int = CoinManager.INITIAL_COINS,
     val xp: Int = 0,
     val lastPlayedLevelId: Int = 1,
-    val lastPlayedHubGame: String = HubGameId.HIDDEN_LETTERS.name,
+    val lastPlayedHubGame: String = HubGameId.WORD_CONNECT.name,
     val levelProgress: Map<Int, LevelProgress> = emptyMap(),
+    val completedWordConnect: Set<Int> = emptySet(),
+    val completedSudokus: Set<Int> = emptySet(),
+    val savedSudokuJson: String = "",
     val completedCrosswords: Set<Int> = emptySet(),
+    val savedCrosswords: Map<Int, String> = emptyMap(),
     val completedPuzzles: Set<Int> = emptySet(),
+    // Preserved silently for backward compatibility with v1-v4 saves (no data loss)
     val completedMazes: Set<Int> = emptySet(),
     val completedDecoders: Set<Int> = emptySet(),
     val completedTriviaSets: Set<String> = emptySet(),
@@ -315,9 +344,11 @@ data class SaveData(
     val dailyLoginStreak: Int = 0,
     val adsRemoved: Boolean = false,
     val transactions: List<BillingTransactionRecord> = emptyList(),
+    val coinLedger: List<CoinLedgerEntry> = emptyList(),
     val inventory: HintInventory = HintInventory(),
     val settings: GameSettings = GameSettings(),
     val completedDailyDates: Set<String> = emptySet(),
+    // Legacy preserved field (not shown in primary menu)
     val completedMysteryChambers: Set<Int> = emptySet(),
     val lastWheelSpinDate: String = "",
     val lastWheelSpinEpochMillis: Long = 0L,
@@ -334,8 +365,19 @@ data class SaveData(
     val xpInCurrentLevel: Int
         get() = xp % CoinManager.config.xpPerPlayerLevel
 
+    fun appendLedger(delta: Int, reasonFa: String, nowMillis: Long = System.currentTimeMillis()): List<CoinLedgerEntry> {
+        if (delta == 0) return coinLedger
+        val entry = CoinLedgerEntry(
+            timestampMillis = nowMillis,
+            delta = delta,
+            reasonFa = reasonFa,
+            balanceAfter = coins
+        )
+        return (listOf(entry) + coinLedger).take(60)
+    }
+
     companion object {
-        const val CURRENT_SCHEMA_VERSION = 4
+        const val CURRENT_SCHEMA_VERSION = 5
     }
 }
 
@@ -343,12 +385,14 @@ sealed interface AppScreen {
     data class TabHost(val tab: MainTab) : AppScreen
     data class LevelSelect(val mode: GameMode) : AppScreen
     data class Gameplay(val levelId: Int, val isDaily: Boolean = false) : AppScreen
+    data object WordConnectHub : AppScreen
+    data class WordConnectPlay(val stageId: Int) : AppScreen
+    data object SudokuHub : AppScreen
+    data class SudokuPlay(val puzzleId: Int, val resumeSaved: Boolean = false) : AppScreen
     data object CrosswordHub : AppScreen
     data class CrosswordPlay(val levelId: Int) : AppScreen
     data object PuzzleHub : AppScreen
     data class PuzzlePlay(val levelId: Int) : AppScreen
-    data object MazeHub : AppScreen
-    data class MazePlay(val levelId: Int) : AppScreen
     data object DecoderHub : AppScreen
     data class DecoderPlay(val levelId: Int) : AppScreen
     data object TriviaHub : AppScreen

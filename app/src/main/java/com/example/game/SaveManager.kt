@@ -119,7 +119,15 @@ class SaveManager(
             }
             root.put("levelProgress", progressArr)
 
+            root.put("completedWordConnect", JSONArray(data.completedWordConnect.sorted()))
+            root.put("completedSudokus", JSONArray(data.completedSudokus.sorted()))
+            root.put("savedSudokuJson", data.savedSudokuJson)
             root.put("completedCrosswords", JSONArray(data.completedCrosswords.sorted()))
+            val savedCwObj = JSONObject()
+            data.savedCrosswords.forEach { (id, payload) ->
+                if (payload.isNotBlank()) savedCwObj.put(id.toString(), payload)
+            }
+            root.put("savedCrosswords", savedCwObj)
             root.put("completedPuzzles", JSONArray(data.completedPuzzles.sorted()))
             root.put("completedMazes", JSONArray(data.completedMazes.sorted()))
             root.put("completedDecoders", JSONArray(data.completedDecoders.sorted()))
@@ -153,6 +161,19 @@ class SaveManager(
             }
             root.put("transactions", txArr)
 
+            val ledgerArr = JSONArray()
+            data.coinLedger.take(60).forEach { entry ->
+                ledgerArr.put(
+                    JSONObject().apply {
+                        put("timestampMillis", entry.timestampMillis)
+                        put("delta", entry.delta)
+                        put("reasonFa", entry.reasonFa)
+                        put("balanceAfter", entry.balanceAfter)
+                    }
+                )
+            }
+            root.put("coinLedger", ledgerArr)
+
             root.put(
                 "inventory",
                 JSONObject().apply {
@@ -171,8 +192,10 @@ class SaveManager(
                     put("masterMuted", data.settings.masterMuted)
                     put("vibrationEnabled", data.settings.vibrationEnabled)
                     put("themeMode", data.settings.themeMode.name)
+                    put("fontChoice", data.settings.fontChoice.name)
                     put("musicVolume", data.settings.musicVolume.toDouble())
                     put("sfxVolume", data.settings.sfxVolume.toDouble())
+                    put("uiVolume", data.settings.uiVolume.toDouble())
                     put("graphicsQuality", data.settings.graphicsQuality.name)
                     put("reduceAnimations", data.settings.reduceAnimations)
                     put("blurIntensity", data.settings.blurIntensity.toDouble())
@@ -275,7 +298,9 @@ class SaveManager(
             )
 
             val setObj = root.optJSONObject("settings")
-            val themeName = setObj?.optString("themeMode", ThemeMode.DARK_GLASS.name) ?: ThemeMode.DARK_GLASS.name
+            val themeName = setObj?.optString("themeMode", ThemeMode.CLASSIC.name) ?: ThemeMode.CLASSIC.name
+            val fontName = setObj?.optString("fontChoice", com.example.ui.theme.AppFontChoice.VAZIRMATN.name)
+                ?: com.example.ui.theme.AppFontChoice.VAZIRMATN.name
             val gfxName = setObj?.optString("graphicsQuality", GraphicsQuality.HIGH.name) ?: GraphicsQuality.HIGH.name
             val settings = GameSettings(
                 musicEnabled = setObj?.optBoolean("musicEnabled", true) ?: true,
@@ -283,8 +308,10 @@ class SaveManager(
                 masterMuted = setObj?.optBoolean("masterMuted", false) ?: false,
                 vibrationEnabled = setObj?.optBoolean("vibrationEnabled", true) ?: true,
                 themeMode = ThemeMode.fromLegacy(themeName),
+                fontChoice = com.example.ui.theme.AppFontChoice.fromKey(fontName),
                 musicVolume = (setObj?.optDouble("musicVolume", 0.55) ?: 0.55).toFloat().coerceIn(0f, 1f),
                 sfxVolume = (setObj?.optDouble("sfxVolume", 0.85) ?: 0.85).toFloat().coerceIn(0f, 1f),
+                uiVolume = (setObj?.optDouble("uiVolume", 0.70) ?: 0.70).toFloat().coerceIn(0f, 1f),
                 graphicsQuality = GraphicsQuality.entries.firstOrNull { it.name == gfxName } ?: GraphicsQuality.HIGH,
                 reduceAnimations = setObj?.optBoolean("reduceAnimations", false) ?: false,
                 blurIntensity = (setObj?.optDouble("blurIntensity", 0.70) ?: 0.70).toFloat().coerceIn(0f, 1f),
@@ -311,14 +338,49 @@ class SaveManager(
                 bestWinStreak = statsObj?.optInt("bestWinStreak", 0)?.coerceAtLeast(0) ?: 0
             )
 
+            val savedCwMap = mutableMapOf<Int, String>()
+            val savedCwObj = root.optJSONObject("savedCrosswords")
+            if (savedCwObj != null) {
+                val keys = savedCwObj.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    val id = k.toIntOrNull() ?: continue
+                    val value = savedCwObj.optString(k, "")
+                    if (value.isNotBlank()) savedCwMap[id] = value
+                }
+            }
+
+            val ledgerList = mutableListOf<CoinLedgerEntry>()
+            val ledgerArr = root.optJSONArray("coinLedger")
+            if (ledgerArr != null) {
+                for (i in 0 until ledgerArr.length()) {
+                    val obj = ledgerArr.optJSONObject(i) ?: continue
+                    ledgerList.add(
+                        CoinLedgerEntry(
+                            timestampMillis = obj.optLong("timestampMillis", 0L),
+                            delta = obj.optInt("delta", 0),
+                            reasonFa = obj.optString("reasonFa", ""),
+                            balanceAfter = obj.optInt("balanceAfter", 0).coerceAtLeast(0)
+                        )
+                    )
+                }
+            }
+
+            val rawLastHub = root.optString("lastPlayedHubGame", HubGameId.WORD_CONNECT.name)
+            val safeLastHub = if (rawLastHub == "MAZE") HubGameId.WORD_CONNECT.name else rawLastHub
+
             return SaveData(
                 schemaVersion = root.optInt("schemaVersion", SaveData.CURRENT_SCHEMA_VERSION).coerceAtLeast(1),
                 coins = root.optInt("coins", CoinManager.INITIAL_COINS).coerceAtLeast(0),
                 xp = root.optInt("xp", 0).coerceAtLeast(0),
                 lastPlayedLevelId = root.optInt("lastPlayedLevelId", 1).coerceAtLeast(1),
-                lastPlayedHubGame = root.optString("lastPlayedHubGame", HubGameId.HIDDEN_LETTERS.name),
+                lastPlayedHubGame = safeLastHub,
                 levelProgress = progressMap,
+                completedWordConnect = parseIntSet(root.optJSONArray("completedWordConnect")),
+                completedSudokus = parseIntSet(root.optJSONArray("completedSudokus")),
+                savedSudokuJson = root.optString("savedSudokuJson", ""),
                 completedCrosswords = parseIntSet(root.optJSONArray("completedCrosswords")),
+                savedCrosswords = savedCwMap,
                 completedPuzzles = parseIntSet(root.optJSONArray("completedPuzzles")),
                 completedMazes = parseIntSet(root.optJSONArray("completedMazes")),
                 completedDecoders = parseIntSet(root.optJSONArray("completedDecoders")),
@@ -331,6 +393,7 @@ class SaveManager(
                 dailyLoginStreak = root.optInt("dailyLoginStreak", 0).coerceAtLeast(0),
                 adsRemoved = root.optBoolean("adsRemoved", false),
                 transactions = txList,
+                coinLedger = ledgerList.take(60),
                 inventory = inventory,
                 settings = settings,
                 completedDailyDates = parseStringSet(root.optJSONArray("completedDailyDates")).filter { it.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) }.toSet(),
