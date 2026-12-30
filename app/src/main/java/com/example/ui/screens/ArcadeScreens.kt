@@ -411,8 +411,9 @@ fun MemoryPlayScreen(
         )
     }
 
-    LaunchedEffect(session.completed) {
-        if (!session.completed) {
+    // The clock only runs once the player has dismissed the rules sheet.
+    LaunchedEffect(session.completed, showRules) {
+        if (!session.completed && !showRules) {
             while (true) {
                 delay(1000)
                 elapsedSec += 1
@@ -695,7 +696,10 @@ fun DifferencePlayScreen(
     var recorded by remember(stageId) { mutableStateOf(false) }
     val completed = foundIds.size >= stage.differences.size || elapsedSec >= stage.timeLimitSec
     val success = foundIds.size >= stage.differences.size
-    val reward = if (success) DifferenceEngine.rewardFor(stage, wrongTaps, elapsedSec) else 0
+    // A hint highlights (without crediting) one difference and costs 5 coins of reward.
+    val reward = if (success) {
+        (DifferenceEngine.rewardFor(stage, wrongTaps, elapsedSec) - if (hintUsed) 5 else 0).coerceAtLeast(5)
+    } else 0
     val score = foundIds.size * 120 + (stage.timeLimitSec - elapsedSec).coerceAtLeast(0) * 2 - wrongTaps * 15
 
     if (showRules) {
@@ -709,8 +713,8 @@ fun DifferencePlayScreen(
             onDismiss = { showRules = false }
         )
     }
-    LaunchedEffect(completed) {
-        if (!completed) {
+    LaunchedEffect(completed, showRules) {
+        if (!completed && !showRules) {
             while (true) { delay(1000); elapsedSec += 1 }
         }
     }
@@ -750,7 +754,6 @@ fun DifferencePlayScreen(
                             if (target != null) {
                                 hintUsed = true
                                 hintDiffId = target.id
-                                foundIds = foundIds + target.id
                                 audio.playClueDiscovered()
                             }
                         }
