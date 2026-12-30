@@ -28,10 +28,8 @@ class LevelManager private constructor(
         if (current.isDaily) return null
         val modeLevels = levelsForMode(current.mode)
         val idx = modeLevels.indexOfFirst { it.id == current.id }
-        if (idx >= 0 && idx + 1 < modeLevels.size) {
-            return modeLevels[idx + 1]
-        }
-        return allLevels.firstOrNull { it.id > current.id }
+        // "Next level" always stays inside the same mode; never jump across modes.
+        return if (idx >= 0 && idx + 1 < modeLevels.size) modeLevels[idx + 1] else null
     }
 
     /**

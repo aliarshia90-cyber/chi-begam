@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -32,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,6 +43,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.game.ClassicSessionCodec
 import com.example.game.GameMode
 import com.example.game.GameUiState
 import com.example.game.LevelData
@@ -52,6 +55,7 @@ import com.example.ui.components.iconVector
 import com.example.ui.theme.CoinGold
 import com.example.ui.theme.LocalVisualConfig
 import com.example.ui.theme.NumericSemiBoldStyle
+import com.example.ui.theme.PremiumGold
 import com.example.ui.theme.SuccessGreen
 
 @Composable
@@ -70,6 +74,14 @@ fun LevelSelectScreen(
     val completedCount = levelManager.completedCountForMode(mode, progressMap)
     val modeStars = levels.sumOf { progressMap[it.id]?.stars ?: 0 }
     val progressRatio = (completedCount.toFloat() / levels.size.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val todayKey = uiState.dailyDateKey.ifBlank { levelManager.todayDateKey() }
+    val inProgressLevelIds = remember(uiState.saveData.savedClassicSessions, todayKey) {
+        uiState.saveData.savedClassicSessions.values
+            .mapNotNull { ClassicSessionCodec.decode(it) }
+            .filter { it.hasProgress && it.isValidFor(todayKey) && !it.isDaily }
+            .map { it.levelId }
+            .toSet()
+    }
 
     val visual = LocalVisualConfig.current
     val cardSurface = MaterialTheme.colorScheme.surface
@@ -185,6 +197,7 @@ fun LevelSelectScreen(
                     val unlocked = levelManager.isLevelUnlocked(level, progressMap)
                     val completed = progress?.completed == true
                     val stars = progress?.stars ?: 0
+                    val inProgress = !completed && unlocked && level.id in inProgressLevelIds
 
                     LevelTile(
                         number = index + 1,
@@ -192,6 +205,7 @@ fun LevelSelectScreen(
                         unlocked = unlocked,
                         completed = completed,
                         stars = stars,
+                        inProgress = inProgress,
                         onClick = { onLevelClick(level) },
                         modifier = Modifier.testTag("level_tile_${level.id}")
                     )
@@ -208,17 +222,20 @@ private fun LevelTile(
     unlocked: Boolean,
     completed: Boolean,
     stars: Int,
+    inProgress: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val visual = LocalVisualConfig.current
     val bgColor = when {
         completed -> if (visual.isDark) SuccessGreen.copy(alpha = 0.22f) else mode.softColor
+        inProgress -> PremiumGold.copy(alpha = if (visual.isDark) 0.24f else 0.18f)
         unlocked -> MaterialTheme.colorScheme.surface
         else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f)
     }
     val borderColor = when {
         completed -> SuccessGreen
+        inProgress -> PremiumGold
         unlocked -> mode.primaryColor
         else -> MaterialTheme.colorScheme.outline
     }
@@ -276,6 +293,13 @@ private fun LevelTile(
                             )
                         }
                     }
+                } else if (inProgress) {
+                    Icon(
+                        imageVector = Icons.Rounded.PlayArrow,
+                        contentDescription = "در حال انجام — برای ادامه بزنید",
+                        tint = PremiumGold,
+                        modifier = Modifier.size(15.dp)
+                    )
                 } else {
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,

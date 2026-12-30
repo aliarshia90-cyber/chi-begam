@@ -122,6 +122,11 @@ class SaveManager(
             root.put("completedWordConnect", JSONArray(data.completedWordConnect.sorted()))
             root.put("completedSudokus", JSONArray(data.completedSudokus.sorted()))
             root.put("savedSudokuJson", data.savedSudokuJson)
+            val savedClassicObj = JSONObject()
+            data.savedClassicSessions.forEach { (id, payload) ->
+                if (payload.isNotBlank()) savedClassicObj.put(id.toString(), payload)
+            }
+            root.put("savedClassicSessions", savedClassicObj)
             root.put("completedCrosswords", JSONArray(data.completedCrosswords.sorted()))
             val savedCwObj = JSONObject()
             data.savedCrosswords.forEach { (id, payload) ->
@@ -350,6 +355,18 @@ class SaveManager(
                 }
             }
 
+            val savedClassicMap = mutableMapOf<Int, String>()
+            val savedClassicObj = root.optJSONObject("savedClassicSessions")
+            if (savedClassicObj != null) {
+                val keys = savedClassicObj.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    val id = k.toIntOrNull() ?: continue
+                    val value = savedClassicObj.optString(k, "")
+                    if (value.isNotBlank()) savedClassicMap[id] = value
+                }
+            }
+
             val ledgerList = mutableListOf<CoinLedgerEntry>()
             val ledgerArr = root.optJSONArray("coinLedger")
             if (ledgerArr != null) {
@@ -379,6 +396,7 @@ class SaveManager(
                 completedWordConnect = parseIntSet(root.optJSONArray("completedWordConnect")),
                 completedSudokus = parseIntSet(root.optJSONArray("completedSudokus")),
                 savedSudokuJson = root.optString("savedSudokuJson", ""),
+                savedClassicSessions = savedClassicMap,
                 completedCrosswords = parseIntSet(root.optJSONArray("completedCrosswords")),
                 savedCrosswords = savedCwMap,
                 completedPuzzles = parseIntSet(root.optJSONArray("completedPuzzles")),

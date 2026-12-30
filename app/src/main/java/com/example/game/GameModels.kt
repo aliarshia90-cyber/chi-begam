@@ -329,6 +329,8 @@ data class SaveData(
     val completedWordConnect: Set<Int> = emptySet(),
     val completedSudokus: Set<Int> = emptySet(),
     val savedSudokuJson: String = "",
+    // Per-level autosave for the 4 classic phrase modes (levelId -> ClassicSessionCodec JSON)
+    val savedClassicSessions: Map<Int, String> = emptyMap(),
     val completedCrosswords: Set<Int> = emptySet(),
     val savedCrosswords: Map<Int, String> = emptyMap(),
     val completedPuzzles: Set<Int> = emptySet(),
@@ -377,7 +379,7 @@ data class SaveData(
     }
 
     companion object {
-        const val CURRENT_SCHEMA_VERSION = 5
+        const val CURRENT_SCHEMA_VERSION = 6
     }
 }
 
