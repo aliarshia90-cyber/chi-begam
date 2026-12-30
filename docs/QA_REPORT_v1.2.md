@@ -31,7 +31,7 @@
 | اعلان روزانه | یادآور واقعی با AlarmManager + بررسی مجوز و تنظیم در گیرنده | `dailyReminderRespectsThePersistedPreference` |
 | ذخیره‌سازی | اسکیمای ۷ + مهاجرت + چرخهٔ دوباره | `schemaSevenRoundTripsArcadeAndAvatarProgress`, `legacySaveWithoutArcadeFieldsMigratesSafely`, `arcadeProgressSurvivesSecondSaveCycle` |
 
-جمع تست‌های تازه: **۱۲ تست** در `app/src/test/java/com/example/ArcadeUpgradeTest.kt` (به‌همراه تست‌های قبلی).
+جمع تست‌های تازه: **۱۵ تست** در `app/src/test/java/com/example/ArcadeUpgradeTest.kt` (به‌همراه ۲۹ تست از قبل موجود؛ مجموع ۴۴ تست در پروژه).
 
 ## ۴. بازبینی دستی کد و ریسک‌های رفع‌شده
 
