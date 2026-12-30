@@ -490,7 +490,7 @@ class MainActivity : ComponentActivity() {
                                     )
 
                                     AppScreen.BlitzPlay -> BlitzPlayScreen(
-                                        questions = viewModel.proRepo.dailyVerifiedQuiz(uiState.dailyDateKey, 18),
+                                        questions = viewModel.proRepo.dailyVerifiedQuiz(uiState.dailyDateKey, 30),
                                         saveData = uiState.saveData,
                                         todayDateKey = uiState.dailyDateKey,
                                         onBack = viewModel::navigateBack,
