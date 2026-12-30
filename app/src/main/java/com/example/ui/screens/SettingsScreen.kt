@@ -474,7 +474,7 @@ fun SettingsScreen(
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         InfoRow(Icons.Rounded.HelpOutline, "راهنمای بازی") {
                             infoDialogTitle = "راهنمای «هوش برنده»"
-                            infoDialogBody = "هوش برنده شامل اتصال حروف (بازی اصلی با چرخ دایره‌ای)، سودوکو ۹×۹ با پاسخ یکتا، جدول کلمات روزنامه‌ای، پازل تصویری، اطلاعات عمومی، رمزگشا و معماهای کلاسیک است."
+                            infoDialogBody = "هوش برنده شامل اتصال حروف (بازی اصلی با چرخ دایره‌ای)، سودوکو ۹×۹ با پاسخ یکتا، جدول کلمات روزنامه‌ای، پازل تصویری، اطلاعات عمومی منبع‌دار، رمزگشا، چالش حافظه، پیدا کردن تفاوت‌ها، مسابقه رکورد ۶۰ ثانیه، چالش روزانه و معماهای کلاسیک است. تمام محتوا بدون نیاز به اینترنت اجرا می‌شود."
                         }
                         InfoRow(Icons.Rounded.PrivacyTip, "حریم خصوصی") {
                             infoDialogTitle = "حریم خصوصی"
@@ -485,7 +485,7 @@ fun SettingsScreen(
                         }
                         InfoRow(Icons.Rounded.SupportAgent, "نسخه برنامه: ${PersianText.toPersianDigits(BuildConfig.VERSION_NAME)} (هوش برنده)") {
                             infoDialogTitle = "درباره نسخه"
-                            infoDialogBody = "هوش برنده (Hoosh-e Barandeh) نسخه ${BuildConfig.VERSION_NAME} • ۵ تم ساختاری، ۴ فونت فارسی آفلاین (وزیرمتن، استعداد، لاله‌زار، نوتو) و موتور صوتی چندصدایی."
+                            infoDialogBody = "هوش برنده (Hoosh-e Barandeh) نسخه ${BuildConfig.VERSION_NAME} • ۵ تم ساختاری، ۴ فونت فارسی آفلاین (وزیرمتن، استعداد، لاله‌زار، نوتو)، موتور صوتی چندصدایی، ۳ حالت بازی جدید و بانک سؤالات تأییدشده با لینک مرجع."
                         }
                     }
                 }

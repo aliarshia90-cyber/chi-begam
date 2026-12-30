@@ -161,7 +161,7 @@ val AppShapes = Shapes(
  * Rich structural design configuration passed down via CompositionLocal
  * so every theme alters layout, corner radii, elevation, button style, and icons.
  */
-data class ChiMigeVisualConfig(
+data class HooshBarandehVisualConfig(
     val themeMode: ThemeMode = ThemeMode.CLASSIC,
     val fontChoice: AppFontChoice = AppFontChoice.VAZIRMATN,
     val isDark: Boolean = false,
@@ -278,10 +278,10 @@ data class ChiMigeVisualConfig(
         }
 }
 
-val LocalVisualConfig = staticCompositionLocalOf { ChiMigeVisualConfig() }
+val LocalVisualConfig = staticCompositionLocalOf { HooshBarandehVisualConfig() }
 
 @Composable
-fun ChiMigeTheme(
+fun HooshBarandehTheme(
     themeMode: ThemeMode = ThemeMode.CLASSIC,
     fontChoice: AppFontChoice = AppFontChoice.VAZIRMATN,
     fontScale: Float = 1f,
@@ -304,7 +304,7 @@ fun ChiMigeTheme(
     }
     val typography = buildAppTypography(scale = fontScale, fontChoice = fontChoice)
     val fontFamily = resolveFontFamily(fontChoice)
-    val visualConfig = ChiMigeVisualConfig(
+    val visualConfig = HooshBarandehVisualConfig(
         themeMode = themeMode,
         fontChoice = fontChoice,
         isDark = isDark,

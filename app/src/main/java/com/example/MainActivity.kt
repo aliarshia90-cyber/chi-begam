@@ -55,6 +55,11 @@ import com.example.ui.components.GlassProfileIcon
 import com.example.ui.components.GlassRewardsIcon
 import com.example.ui.components.GlassShopIcon
 import com.example.ui.screens.AboutScreen
+import com.example.ui.screens.BlitzPlayScreen
+import com.example.ui.screens.DifferenceHubScreen
+import com.example.ui.screens.DifferencePlayScreen
+import com.example.ui.screens.MemoryHubScreen
+import com.example.ui.screens.MemoryPlayScreen
 import com.example.ui.screens.CrosswordHubScreen
 import com.example.ui.screens.CrosswordPlayScreen
 import com.example.ui.screens.DecoderHubScreen
@@ -76,10 +81,11 @@ import com.example.ui.screens.TriviaHubScreen
 import com.example.ui.screens.TriviaPlayScreen
 import com.example.ui.screens.WordConnectHubScreen
 import com.example.ui.screens.WordConnectPlayScreen
+import com.example.game.ShopCatalog
 import com.example.game.ThemeMode
 import com.example.game.WordConnectEngine
 import com.example.game.SudokuEngine
-import com.example.ui.theme.ChiMigeTheme
+import com.example.ui.theme.HooshBarandehTheme
 import com.example.ui.theme.LocalAppFontFamily
 import com.example.ui.theme.LocalVisualConfig
 import com.example.ui.theme.LuminousTurquoise
@@ -98,7 +104,7 @@ class MainActivity : ComponentActivity() {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val settings = uiState.saveData.settings
 
-            ChiMigeTheme(
+            HooshBarandehTheme(
                 themeMode = settings.themeMode,
                 fontChoice = settings.fontChoice,
                 fontScale = settings.fontScale,
@@ -161,7 +167,8 @@ class MainActivity : ComponentActivity() {
                                             onOpenLuckyWheel = { viewModel.navigateTo(AppScreen.LuckyWheel) },
                                             onOpenShop = { viewModel.selectTab(MainTab.SHOP) },
                                             onOpenRewards = { viewModel.selectTab(MainTab.REWARDS) },
-                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) }
+                                            onOpenSettings = { viewModel.navigateTo(AppScreen.Settings) },
+                                            onOpenBlitz = { viewModel.navigateTo(AppScreen.BlitzPlay) }
                                         )
 
                                         MainTab.GAMES -> GamesHubScreen(
@@ -183,7 +190,9 @@ class MainActivity : ComponentActivity() {
                                             onRequestBazaarPurchase = viewModel::requestBazaarPurchase,
                                             onRefreshBilling = viewModel::refreshBillingConnection,
                                             onRestorePurchases = viewModel::restoreBazaarPurchases,
-                                            onOpenRewards = { viewModel.selectTab(MainTab.REWARDS) }
+                                            onOpenRewards = { viewModel.selectTab(MainTab.REWARDS) },
+                                            onBuyContentPack = viewModel::buyContentPack,
+                                            onOpenContentPack = { pack -> viewModel.navigateTo(AppScreen.TriviaPlay(null, pack.id)) }
                                         )
 
                                         MainTab.REWARDS -> RewardsScreen(
@@ -381,12 +390,19 @@ class MainActivity : ComponentActivity() {
                                         saveData = uiState.saveData,
                                         onBack = viewModel::navigateBack,
                                         onShopClick = { viewModel.selectTab(MainTab.SHOP) },
-                                        onStartCategory = { cat -> viewModel.navigateTo(AppScreen.TriviaPlay(cat)) }
+                                        onStartCategory = { cat -> viewModel.navigateTo(AppScreen.TriviaPlay(cat)) },
+                                        onBuyPack = viewModel::buyContentPack,
+                                        onOpenPack = { pack -> viewModel.navigateTo(AppScreen.TriviaPlay(null, pack.id)) }
                                     )
 
                                     is AppScreen.TriviaPlay -> TriviaPlayScreen(
                                         category = screen.category,
-                                        questions = viewModel.proRepo.triviaForCategory(screen.category),
+                                        questions = if (screen.packId != null) {
+                                            viewModel.proRepo.triviaForPack(screen.packId)
+                                        } else {
+                                            viewModel.proRepo.triviaForCategory(screen.category)
+                                        },
+                                        titleOverride = ShopCatalog.getPackById(screen.packId.orEmpty())?.titleFa,
                                         saveData = uiState.saveData,
                                         viewModel = viewModel,
                                         onBack = viewModel::navigateBack,
@@ -433,6 +449,54 @@ class MainActivity : ComponentActivity() {
                                         onWinSound = viewModel.audioManager::playWheelWin,
                                         onBack = viewModel::navigateBack,
                                         onShopClick = { viewModel.selectTab(MainTab.SHOP) }
+                                    )
+
+                                    AppScreen.MemoryHub -> MemoryHubScreen(
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onStart = { idx -> viewModel.navigateTo(AppScreen.MemoryPlay(idx)) },
+                                        audio = viewModel.audioManager
+                                    )
+
+                                    is AppScreen.MemoryPlay -> MemoryPlayScreen(
+                                        difficultyIndex = screen.difficultyIndex,
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onComplete = { diff, moves, mismatches, elapsed, score ->
+                                            viewModel.recordMemoryCompleted(diff, moves, mismatches, elapsed, score)
+                                        },
+                                        audio = viewModel.audioManager
+                                    )
+
+                                    AppScreen.DifferenceHub -> DifferenceHubScreen(
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onStart = { id -> viewModel.navigateTo(AppScreen.DifferencePlay(id)) },
+                                        audio = viewModel.audioManager
+                                    )
+
+                                    is AppScreen.DifferencePlay -> DifferencePlayScreen(
+                                        stageId = screen.stageId,
+                                        saveData = uiState.saveData,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onComplete = { stage, wrong, elapsed, score ->
+                                            viewModel.recordDifferenceCompleted(stage, wrong, elapsed, score)
+                                        },
+                                        audio = viewModel.audioManager
+                                    )
+
+                                    AppScreen.BlitzPlay -> BlitzPlayScreen(
+                                        questions = viewModel.proRepo.dailyVerifiedQuiz(uiState.dailyDateKey, 18),
+                                        saveData = uiState.saveData,
+                                        todayDateKey = uiState.dailyDateKey,
+                                        onBack = viewModel::navigateBack,
+                                        onShopClick = { viewModel.selectTab(MainTab.SHOP) },
+                                        onComplete = viewModel::recordBlitzCompleted,
+                                        audio = viewModel.audioManager
                                     )
                                 }
                             }

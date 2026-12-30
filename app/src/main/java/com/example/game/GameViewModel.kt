@@ -273,6 +273,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             AppScreen.TriviaHub, is AppScreen.TriviaPlay -> MusicTheme.TRIVIA
             AppScreen.Settings, AppScreen.About -> MusicTheme.HOME
             AppScreen.LuckyWheel -> MusicTheme.LUCKY_WHEEL
+            AppScreen.MemoryHub, is AppScreen.MemoryPlay -> MusicTheme.PUZZLE
+            AppScreen.DifferenceHub, is AppScreen.DifferencePlay -> MusicTheme.DECODER
+            AppScreen.BlitzPlay -> MusicTheme.TRIVIA
         }
         audioManager.setTheme(theme)
     }
@@ -334,6 +337,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             HubGameId.PICTURE_PHRASE -> navigateTo(AppScreen.LevelSelect(GameMode.PICTURE_PHRASE))
             HubGameId.THREE_CLUES -> navigateTo(AppScreen.LevelSelect(GameMode.THREE_CLUES))
             HubGameId.HYBRID -> navigateTo(AppScreen.LevelSelect(GameMode.HYBRID))
+            HubGameId.MEMORY_MATCH -> navigateTo(AppScreen.MemoryHub)
+            HubGameId.SPOT_DIFFERENCE -> navigateTo(AppScreen.DifferenceHub)
+            HubGameId.BLITZ -> navigateTo(AppScreen.BlitzPlay)
         }
     }
 
@@ -1086,6 +1092,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 CosmeticCategory.THEME -> save.copy(
                     settings = save.settings.copy(themeMode = item.targetThemeMode ?: save.settings.themeMode)
                 )
+                CosmeticCategory.AVATAR -> save.copy(equippedAvatarId = item.id)
             }
             saveManager.save(updated)
             audioManager.playButtonClick()
@@ -1111,6 +1118,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             CosmeticCategory.THEME -> withOwned.copy(
                 settings = withOwned.settings.copy(themeMode = item.targetThemeMode ?: withOwned.settings.themeMode)
             )
+            CosmeticCategory.AVATAR -> withOwned.copy(equippedAvatarId = item.id)
         }
         saveManager.save(equipped)
         audioManager.playPurchaseSuccess()
@@ -1439,6 +1447,119 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             )
         }
         showToast("تمامی اطلاعات بازی با موفقیت بازنشانی شد.", isError = false)
+    }
+
+    // ─── New Arcade Modes: Memory, Spot the Difference & 60s Blitz ───────────
+
+    fun recordMemoryCompleted(
+        difficulty: MemoryDifficulty,
+        moves: Int,
+        mismatches: Int,
+        elapsedSec: Int,
+        score: Int
+    ) {
+        val save = _uiState.value.saveData
+        val prevLevel = save.playerLevel
+        // Rebuild a completed session so reward bonuses (perfect/speed/efficiency) match real play.
+        val finishedSession = MemorySession(
+            difficulty = difficulty,
+            cards = emptyList(),
+            matchedPairs = (0 until difficulty.pairs).toSet(),
+            moves = moves,
+            mismatches = mismatches,
+            completed = true
+        )
+        val reward = MemoryEngine.rewardFor(finishedSession, elapsedSec)
+        val key = difficulty.ordinal
+        val updated = save.copy(
+            coins = save.coins + reward,
+            xp = save.xp + reward * 2,
+            memoryBestMoves = save.memoryBestMoves + (key to save.memoryBestMoves[key]?.let { minOf(it, moves) } ?: moves),
+            memoryBestScores = save.memoryBestScores + (key to maxOf(save.memoryBestScores[key] ?: 0, score)),
+            stats = save.stats.copy(
+                totalCorrect = save.stats.totalCorrect + 1,
+                totalCoinsEarned = save.stats.totalCoinsEarned + reward,
+                totalScore = save.stats.totalScore + score
+            ),
+            coinLedger = save.copy(coins = save.coins + reward).appendLedger(reward, "چالش حافظه")
+        )
+        persistWithLevelUpCheck(updated, prevLevel, reward, "حافظه تکمیل شد!")
+    }
+
+    fun recordDifferenceCompleted(stage: DifferenceStage, wrongTaps: Int, elapsedSec: Int, score: Int) {
+        val save = _uiState.value.saveData
+        val prevLevel = save.playerLevel
+        val reward = DifferenceEngine.rewardFor(stage, wrongTaps, elapsedSec)
+        val updated = save.copy(
+            coins = save.coins + reward,
+            xp = save.xp + reward * 2,
+            differenceCompleted = save.differenceCompleted + stage.id,
+            differenceBestScores = save.differenceBestScores +
+                (stage.id to maxOf(save.differenceBestScores[stage.id] ?: 0, score)),
+            stats = save.stats.copy(
+                totalCorrect = save.stats.totalCorrect + 1,
+                totalCoinsEarned = save.stats.totalCoinsEarned + reward,
+                totalScore = save.stats.totalScore + score
+            ),
+            coinLedger = save.copy(coins = save.coins + reward).appendLedger(reward, "پیدا کردن تفاوت‌ها")
+        )
+        persistWithLevelUpCheck(updated, prevLevel, reward, "همهٔ تفاوت‌ها پیدا شدند!")
+    }
+
+    fun recordBlitzCompleted(session: BlitzSession, isDaily: Boolean) {
+        val save = _uiState.value.saveData
+        val prevLevel = save.playerLevel
+        val reward = BlitzEngine.coinReward(session)
+        val xp = BlitzEngine.xpReward(session)
+        val today = levelManager.todayDateKey()
+        val updated = save.copy(
+            coins = save.coins + reward,
+            xp = save.xp + xp,
+            blitzBestScore = maxOf(save.blitzBestScore, session.score),
+            blitzBestCorrect = maxOf(save.blitzBestCorrect, session.correct),
+            blitzGamesPlayed = save.blitzGamesPlayed + 1,
+            dailyBlitzBestScore = if (isDaily && save.dailyBlitzDate == today) {
+                maxOf(save.dailyBlitzBestScore, session.score)
+            } else if (isDaily) session.score else save.dailyBlitzBestScore,
+            dailyBlitzDate = if (isDaily) today else save.dailyBlitzDate,
+            stats = save.stats.copy(
+                totalCorrect = save.stats.totalCorrect + session.correct,
+                totalWrongAttempts = save.stats.totalWrongAttempts + session.wrong,
+                triviaAnswered = save.stats.triviaAnswered + session.answered,
+                triviaCorrect = save.stats.triviaCorrect + session.correct,
+                triviaBestStreak = maxOf(save.stats.triviaBestStreak, session.maxStreak),
+                triviaBestScore = maxOf(save.stats.triviaBestScore, session.score),
+                totalCoinsEarned = save.stats.totalCoinsEarned + reward,
+                totalScore = save.stats.totalScore + session.score
+            ),
+            coinLedger = save.copy(coins = save.coins + reward).appendLedger(reward, "مسابقه رکورد")
+        )
+        persistWithLevelUpCheck(updated, prevLevel, reward, "مسابقه رکورد پایان یافت!")
+    }
+
+    fun buyContentPack(pack: ContentPack) {
+        val save = _uiState.value.saveData
+        if (ShopCatalog.isPackOwned(save, pack)) {
+            audioManager.playButtonClick()
+            showToast("«${pack.titleFa}» از قبل خریداری شده است.", isError = false)
+            return
+        }
+        val remaining = CoinManager.spend(save.coins, pack.coinCost)
+        if (remaining == null) {
+            audioManager.playWrong()
+            showToast("سکه کافی نیست! نیاز به ${PersianText.toPersianDigits(pack.coinCost)} سکه دارید.", isError = true)
+            return
+        }
+        val updated = save.copy(
+            coins = remaining,
+            ownedCosmetics = save.ownedCosmetics + pack.id,
+            stats = save.stats.copy(totalCoinsSpent = save.stats.totalCoinsSpent + pack.coinCost),
+            coinLedger = save.copy(coins = remaining).appendLedger(-pack.coinCost, "بسته موضوعی ${pack.titleFa}")
+        )
+        saveManager.save(updated)
+        audioManager.playPurchaseSuccess()
+        _uiState.update { it.copy(saveData = updated) }
+        showToast("«${pack.titleFa}» باز شد و برای همیشه در اختیار شماست!", isError = false)
     }
 
     fun dismissToast() = _uiState.update { it.copy(toastMessage = null) }

@@ -149,6 +149,23 @@ class SaveManager(
             root.put("equippedFrameId", data.equippedFrameId)
             root.put("equippedEffectId", data.equippedEffectId)
             root.put("equippedBackdropId", data.equippedBackdropId)
+            root.put("equippedAvatarId", data.equippedAvatarId)
+
+            val memoryBestMovesObj = JSONObject()
+            data.memoryBestMoves.forEach { (k, v) -> memoryBestMovesObj.put(k.toString(), v) }
+            root.put("memoryBestMoves", memoryBestMovesObj)
+            val memoryBestScoresObj = JSONObject()
+            data.memoryBestScores.forEach { (k, v) -> memoryBestScoresObj.put(k.toString(), v) }
+            root.put("memoryBestScores", memoryBestScoresObj)
+            root.put("differenceCompleted", JSONArray(data.differenceCompleted.sorted()))
+            val differenceBestScoresObj = JSONObject()
+            data.differenceBestScores.forEach { (k, v) -> differenceBestScoresObj.put(k.toString(), v) }
+            root.put("differenceBestScores", differenceBestScoresObj)
+            root.put("blitzBestScore", data.blitzBestScore.coerceAtLeast(0))
+            root.put("blitzBestCorrect", data.blitzBestCorrect.coerceAtLeast(0))
+            root.put("blitzGamesPlayed", data.blitzGamesPlayed.coerceAtLeast(0))
+            root.put("dailyBlitzBestScore", data.dailyBlitzBestScore.coerceAtLeast(0))
+            root.put("dailyBlitzDate", data.dailyBlitzDate)
 
             val txArr = JSONArray()
             data.transactions.forEach { tx ->
@@ -239,6 +256,18 @@ class SaveManager(
                     add(arr.optInt(i))
                 }
             }
+        }
+
+        private fun parseIntScoreMap(obj: JSONObject?): Map<Int, Int> {
+            if (obj == null) return emptyMap()
+            val result = mutableMapOf<Int, Int>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                val intKey = key.toIntOrNull() ?: continue
+                result[intKey] = obj.optInt(key, 0).coerceAtLeast(0)
+            }
+            return result
         }
 
         private fun parseStringSet(arr: JSONArray?): Set<String> {
@@ -423,6 +452,16 @@ class SaveManager(
                 equippedFrameId = root.optString("equippedFrameId", "frame_default").ifBlank { "frame_default" },
                 equippedEffectId = root.optString("equippedEffectId", "fx_default").ifBlank { "fx_default" },
                 equippedBackdropId = root.optString("equippedBackdropId", "bg_default").ifBlank { "bg_default" },
+                equippedAvatarId = root.optString("equippedAvatarId", "avatar_default").ifBlank { "avatar_default" },
+                memoryBestMoves = parseIntScoreMap(root.optJSONObject("memoryBestMoves")),
+                memoryBestScores = parseIntScoreMap(root.optJSONObject("memoryBestScores")),
+                differenceCompleted = parseIntSet(root.optJSONArray("differenceCompleted")),
+                differenceBestScores = parseIntScoreMap(root.optJSONObject("differenceBestScores")),
+                blitzBestScore = root.optInt("blitzBestScore", 0).coerceAtLeast(0),
+                blitzBestCorrect = root.optInt("blitzBestCorrect", 0).coerceAtLeast(0),
+                blitzGamesPlayed = root.optInt("blitzGamesPlayed", 0).coerceAtLeast(0),
+                dailyBlitzBestScore = root.optInt("dailyBlitzBestScore", 0).coerceAtLeast(0),
+                dailyBlitzDate = root.optString("dailyBlitzDate", ""),
                 stats = stats
             )
         }

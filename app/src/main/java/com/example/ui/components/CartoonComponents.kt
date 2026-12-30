@@ -561,6 +561,9 @@ fun GameMode.iconVector(): ImageVector = when (this) {
     GameMode.PICTURE_PHRASE -> Icons.Rounded.Image
     GameMode.THREE_CLUES -> Icons.Rounded.Lightbulb
     GameMode.HYBRID -> Icons.Rounded.Extension
+    GameMode.MEMORY_MATCH -> Icons.Rounded.GridView
+    GameMode.SPOT_DIFFERENCE -> Icons.Rounded.Search
+    GameMode.BLITZ -> Icons.Rounded.Bolt
 }
 
 fun HubGameId.iconVector(): ImageVector = when (this) {
@@ -574,6 +577,9 @@ fun HubGameId.iconVector(): ImageVector = when (this) {
     HubGameId.PICTURE_PHRASE -> Icons.Rounded.Image
     HubGameId.THREE_CLUES -> Icons.Rounded.Lightbulb
     HubGameId.HYBRID -> Icons.Rounded.Extension
+    HubGameId.MEMORY_MATCH -> Icons.Rounded.GridOn
+    HubGameId.SPOT_DIFFERENCE -> Icons.Rounded.Search
+    HubGameId.BLITZ -> Icons.Rounded.Bolt
 }
 
 @Composable

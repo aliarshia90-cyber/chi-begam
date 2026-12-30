@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    name: Build, unit tests and debug APK
+    name: Build, unit tests and APK artifacts
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -51,6 +51,56 @@ jobs:
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
 
+      - name: Prepare CI signing key
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -e
+          if [ -n "${KEYSTORE_BASE64}" ]; then
+            if [ -f ./my-upload-key.jks ]; then
+              echo "Using repository keystore for signing."
+            else
+              echo "${KEYSTORE_BASE64}" | base64 -d > "${RUNNER_TEMP}/ci-upload-key.jks"
+              echo "KEYSTORE_PATH=${RUNNER_TEMP}/ci-upload-key.jks" >> "${GITHUB_ENV}"
+              echo "Using keystore from KEYSTORE_BASE64 secret."
+            fi
+            echo "available=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "No release keystore available; release APK/AAB steps will be skipped."
+            echo "available=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Build signed release APK
+        if: ${{ steps.signing.outputs.available == 'true' }}
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Build signed release AAB
+        if: ${{ steps.signing.outputs.available == 'true' }}
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+
+      - name: Verify release APK is non-empty
+        if: ${{ steps.signing.outputs.available == 'true' }}
+        run: |
+          set -e
+          APK=$(find app/build/outputs/apk/release -name "*.apk" -type f | head -n 1)
+          if [ -z "${APK}" ]; then
+            echo "::error::Release APK was not produced."
+            exit 1
+          fi
+          SIZE=$(stat -c%s "${APK}")
+          echo "Release APK: ${APK} (${SIZE} bytes)"
+          if [ "${SIZE}" -lt 1000000 ]; then
+            echo "::error::Release APK looks empty or truncated."
+            exit 1
+          fi
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -68,3 +118,21 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload release APK
+        if: ${{ success() && steps.signing.outputs.available == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoosh-e-barandeh-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload release AAB
+        if: ${{ success() && steps.signing.outputs.available == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoosh-e-barandeh-release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
+          retention-days: 30

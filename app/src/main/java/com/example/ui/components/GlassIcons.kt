@@ -497,6 +497,9 @@ fun GlassModeIcon(mode: GameMode, modifier: Modifier = Modifier, iconSize: Dp = 
         GameMode.PICTURE_PHRASE -> HubGameId.PICTURE_PHRASE
         GameMode.THREE_CLUES -> HubGameId.THREE_CLUES
         GameMode.HYBRID -> HubGameId.HYBRID
+        GameMode.MEMORY_MATCH -> HubGameId.MEMORY_MATCH
+        GameMode.SPOT_DIFFERENCE -> HubGameId.SPOT_DIFFERENCE
+        GameMode.BLITZ -> HubGameId.BLITZ
     }
     GlassGameIcon(gameId = hub, modifier = modifier, iconSize = iconSize)
 }
@@ -718,6 +721,34 @@ fun GlassGameIcon(
                 }
                 drawPath(shield, brush = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.96f), Color(0xFFFEF08A))))
                 drawPath(drawStarPath(Offset(w * 0.50f, h * 0.48f), w * 0.18f, w * 0.08f, 5), color = Color(0xFFB45309))
+            }
+            HubGameId.MEMORY_MATCH -> {
+                drawGlassTileBase(Color(0xFFD8B4FE), Color(0xFF7E22CE), Color(0xFFA855F7))
+                drawRoundRect(color = Color.White.copy(alpha = 0.95f), topLeft = Offset(w * 0.20f, h * 0.24f), size = Size(w * 0.26f, h * 0.34f), cornerRadius = CornerRadius(w * 0.06f, w * 0.06f))
+                drawRoundRect(color = Color(0xFFFDE68A), topLeft = Offset(w * 0.54f, h * 0.24f), size = Size(w * 0.26f, h * 0.34f), cornerRadius = CornerRadius(w * 0.06f, w * 0.06f))
+                drawRoundRect(color = Color(0xFFC4B5FD), topLeft = Offset(w * 0.20f, h * 0.62f), size = Size(w * 0.26f, h * 0.18f), cornerRadius = CornerRadius(w * 0.06f, w * 0.06f))
+                drawRoundRect(color = Color(0xFFC4B5FD), topLeft = Offset(w * 0.54f, h * 0.62f), size = Size(w * 0.26f, h * 0.18f), cornerRadius = CornerRadius(w * 0.06f, w * 0.06f))
+                drawPath(drawStarPath(Offset(w * 0.33f, h * 0.41f), w * 0.09f, w * 0.04f, 5), color = Color(0xFF7E22CE))
+            }
+            HubGameId.SPOT_DIFFERENCE -> {
+                drawGlassTileBase(Color(0xFF99F6E4), Color(0xFF0F766E), LuminousTurquoise)
+                drawRoundRect(color = Color.White.copy(alpha = 0.92f), topLeft = Offset(w * 0.16f, h * 0.26f), size = Size(w * 0.30f, h * 0.40f), cornerRadius = CornerRadius(w * 0.05f, w * 0.05f))
+                drawRoundRect(color = Color(0xFFCCFBF1), topLeft = Offset(w * 0.54f, h * 0.26f), size = Size(w * 0.30f, h * 0.40f), cornerRadius = CornerRadius(w * 0.05f, w * 0.05f))
+                drawCircle(color = Color(0xFF0F766E), radius = w * 0.075f, center = Offset(w * 0.31f, h * 0.46f))
+                drawCircle(color = Color(0xFFF59E0B), radius = w * 0.075f, center = Offset(w * 0.69f, h * 0.46f))
+            }
+            HubGameId.BLITZ -> {
+                drawGlassTileBase(Color(0xFFFDE68A), Color(0xFFB45309), PremiumGold)
+                val bolt = Path().apply {
+                    moveTo(w * 0.58f, h * 0.14f)
+                    lineTo(w * 0.30f, h * 0.54f)
+                    lineTo(w * 0.48f, h * 0.54f)
+                    lineTo(w * 0.42f, h * 0.86f)
+                    lineTo(w * 0.72f, h * 0.44f)
+                    lineTo(w * 0.54f, h * 0.44f)
+                    close()
+                }
+                drawPath(bolt, brush = Brush.verticalGradient(listOf(Color.White, Color(0xFFF59E0B))))
             }
         }
     }

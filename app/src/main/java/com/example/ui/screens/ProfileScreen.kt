@@ -120,6 +120,13 @@ fun ProfileScreen(
                                 style = NumericSemiBoldStyle.copy(fontSize = 12.5.sp),
                                 color = LuminousTurquoise
                             )
+                            com.example.game.ShopCatalog.getItemById(saveData.equippedAvatarId)?.let { badge ->
+                                Text(
+                                    text = "نشان: ${badge.titleFa}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = PremiumGold
+                                )
+                            }
                         }
                     }
                     LinearProgressIndicator(
