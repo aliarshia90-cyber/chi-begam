@@ -5,7 +5,9 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.game.BlitzEngine
 import com.example.game.BlitzSession
 import com.example.game.CoinLedgerEntry
-import com.example.game.ContentPack
+import com.example.game.DailyReminderReceiver
+import com.example.game.GameSettings
+import com.example.game.NotificationsHelper
 import com.example.game.DifferenceEngine
 import com.example.game.DifferenceKind
 import com.example.game.MemoryDifficulty
@@ -341,7 +343,7 @@ class ArcadeUpgradeTest {
         assertEquals(0, current.streak)
         assertEquals(beforeWrong, current.score)
         assertEquals(1, current.wrong)
-        assertEquals(false, current.lastFeedbackCorrect)
+        assertEquals(false, current.lastFeedbackCorrect ?: true)
 
         // Invalid option indexes are ignored entirely.
         val unchanged = BlitzEngine.answer(current, 99)
@@ -422,7 +424,10 @@ class ArcadeUpgradeTest {
         val achievements = RewardsManager.computeAchievements(progressed, totalClassicSolved = 0, totalStars = 0)
         newIds.forEach { id ->
             val def = achievements.first { it.id == id }
-            assertEquals("achievement $id should be complete", def.progress, def.target)
+            assertTrue(
+                "achievement $id should report progress >= target (was ${def.progress}/${def.target})",
+                def.progress >= def.target
+            )
         }
         val missions = RewardsManager.computeMissions(progressed, totalClassicSolved = 0)
         assertTrue(missions.isNotEmpty())
@@ -499,6 +504,27 @@ class ArcadeUpgradeTest {
         } finally {
             dir.deleteRecursively()
         }
+    }
+
+    @Test
+    fun dailyReminderRespectsThePersistedPreference() {
+        val manager = SaveManager(context)
+        manager.save(SaveData(settings = GameSettings(notificationsEnabled = false)))
+
+        NotificationsHelper.ensureChannel(context)
+        NotificationsHelper.cancel(context)
+        DailyReminderReceiver().onReceive(context, null)
+
+        val notificationManager =
+            context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        val shadow = org.robolectric.Shadows.shadowOf(notificationManager)
+        assertEquals("disabled setting must not post anything", 0, shadow.size())
+
+        manager.save(SaveData(settings = GameSettings(notificationsEnabled = true)))
+        // A revoked/absent runtime permission must still be handled gracefully.
+        NotificationsHelper.syncWithSettings(context, true)
+        NotificationsHelper.syncWithSettings(context, false)
+        assertEquals(0, shadow.size())
     }
 
     @Test

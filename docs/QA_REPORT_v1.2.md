@@ -28,9 +28,10 @@
 | مسابقهٔ ۶۰ ثانیه | رشته، زمان جایزه، پاداش سکه/تجربه | `blitzRewardsStreaksAndCapsBonusTime`, `blitzTickingAndTerminalRewards` |
 | فروشگاه و اقتصاد | بسته‌های محتوایی، آواتار، یکتایی شناسه و قیمت‌ها، خرید تکراری | `shopCatalogHasUniqueIdsAndSanePrices` |
 | دستاوردها | ۴ دستاورد تازه + مأموریت ۹ بخشی | `newModeAchievementsAreWiredToArcadeProgress` |
+| اعلان روزانه | یادآور واقعی با AlarmManager + بررسی مجوز و تنظیم در گیرنده | `dailyReminderRespectsThePersistedPreference` |
 | ذخیره‌سازی | اسکیمای ۷ + مهاجرت + چرخهٔ دوباره | `schemaSevenRoundTripsArcadeAndAvatarProgress`, `legacySaveWithoutArcadeFieldsMigratesSafely`, `arcadeProgressSurvivesSecondSaveCycle` |
 
-جمع تست‌های تازه: **۱۱ تست** در `app/src/test/java/com/example/ArcadeUpgradeTest.kt` (به‌همراه تست‌های قبلی).
+جمع تست‌های تازه: **۱۲ تست** در `app/src/test/java/com/example/ArcadeUpgradeTest.kt` (به‌همراه تست‌های قبلی).
 
 ## ۴. بازبینی دستی کد و ریسک‌های رفع‌شده
 

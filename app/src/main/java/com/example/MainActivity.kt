@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -38,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,6 +50,7 @@ import com.example.game.AppScreen
 import com.example.game.GameViewModel
 import com.example.game.GraphicsQuality
 import com.example.game.MainTab
+import com.example.game.NotificationsHelper
 import com.example.ui.components.FloatingToast
 import com.example.ui.components.GlassGamesHubIcon
 import com.example.ui.components.GlassHomeIcon
@@ -103,6 +106,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val settings = uiState.saveData.settings
+            val appContext = LocalContext.current
+
+            // Keep the real daily reminder in sync with the persisted preference.
+            LaunchedEffect(settings.notificationsEnabled) {
+                NotificationsHelper.syncWithSettings(appContext, settings.notificationsEnabled)
+            }
 
             HooshBarandehTheme(
                 themeMode = settings.themeMode,

@@ -1418,7 +1418,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun setAnimationIntensity(intensity: Float) = updateSettings { it.copy(animationIntensity = intensity.coerceIn(0f, 1f)) }
     fun setFontScale(scale: Float) = updateSettings { it.copy(fontScale = scale.coerceIn(0.85f, 1.25f)) }
     fun toggleShowTimer(enabled: Boolean) = updateSettings { it.copy(showTimer = enabled) }
-    fun toggleNotifications(enabled: Boolean) = updateSettings { it.copy(notificationsEnabled = enabled) }
+    fun toggleNotifications(enabled: Boolean) {
+        updateSettings { it.copy(notificationsEnabled = enabled) }
+        NotificationsHelper.syncWithSettings(getApplication(), enabled)
+        if (enabled && !NotificationsHelper.canPost(getApplication())) {
+            showToast(
+                "برای دریافت یادآور روزانه، اجازهٔ اعلان را در تنظیمات اندروید فعال کنید.",
+                isError = true
+            )
+        }
+    }
 
     private fun updateSettings(transform: (GameSettings) -> GameSettings) {
         _uiState.update { state ->
