@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MonetizationOn
 import androidx.compose.material.icons.rounded.Spellcheck
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.TipsAndUpdates
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -52,7 +53,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -94,6 +97,7 @@ import com.example.ui.theme.LocalVisualConfig
 import com.example.ui.theme.NumericSemiBoldStyle
 import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.SuccessGreenDark
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -144,6 +148,18 @@ fun GameplayScreen(
     val mutedCol = MaterialTheme.colorScheme.onSurfaceVariant
     val tier = DifficultyTier.fromLevel(level.difficulty)
 
+    // Live elapsed timer (matches the time bonus used by the scoring system)
+    var nowMillis by remember(level.id) { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(level.id, gameplay.victory) {
+        while (gameplay.victory == null) {
+            nowMillis = System.currentTimeMillis()
+            delay(1000L)
+        }
+    }
+    val elapsedSec = ((nowMillis - gameplay.startedAtMillis) / 1000L).coerceAtLeast(0L)
+    val showLiveTimer = uiState.saveData.settings.showTimer && gameplay.victory == null
+    val timerLabel = PersianText.toPersianDigits("%02d:%02d".format(elapsedSec / 60, elapsedSec % 60))
+
     WarmCartoonBackground(accentBlob = mode.primaryColor) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -178,6 +194,30 @@ fun GameplayScreen(
                             .height(8.dp)
                             .clip(RoundedCornerShape(50))
                     )
+                    if (showLiveTimer) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = mode.primaryColor.copy(alpha = 0.16f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Timer,
+                                    contentDescription = "زمان سپری‌شده",
+                                    tint = mode.primaryColor,
+                                    modifier = Modifier.size(13.dp)
+                                )
+                                Text(
+                                    text = timerLabel,
+                                    style = NumericSemiBoldStyle.copy(fontSize = 12.sp),
+                                    color = mode.primaryColor
+                                )
+                            }
+                        }
+                    }
                     Surface(
                         shape = RoundedCornerShape(50),
                         color = tier.color.copy(alpha = 0.2f)

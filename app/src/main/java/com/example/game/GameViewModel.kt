@@ -3,6 +3,7 @@ package com.example.game
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,19 +64,22 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val saveManager = SaveManager(application)
     val audioManager = AudioManager(application)
     private val billingManager: BillingGateway = CafeBazaarBillingManager(application)
+    private var classicPersistJob: Job? = null
 
     private val _uiState = MutableStateFlow(GameUiState())
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
     init {
-        val loaded = saveManager.load()
+        val todayKey = levelManager.todayDateKey()
+        val rawLoaded = saveManager.load()
+        val loaded = pruneClassicSessions(rawLoaded, todayKey)
+        if (loaded !== rawLoaded) saveManager.save(loaded)
         audioManager.applySettings(loaded.settings)
         audioManager.setTheme(MusicTheme.HOME)
         if (loaded.settings.musicEnabled) {
             audioManager.startBackgroundMusic()
         }
         billingManager.connect()
-        val todayKey = levelManager.todayDateKey()
         val daily = levelManager.getDailyLevel()
         _uiState.value = GameUiState(
             currentScreen = AppScreen.TabHost(MainTab.HOME),
@@ -90,6 +94,133 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun hasMigrationBackup(): Boolean = saveManager.hasBackupFile()
 
+    // ─── Classic phrase modes: autosave & resume ──────────────────────────────
+
+    private fun elapsedOf(gp: GameplayState): Long =
+        (System.currentTimeMillis() - gp.startedAtMillis).coerceAtLeast(0L)
+
+    /**
+     * Persists the current classic board (slots, tiles, clues, typed answer, timer)
+     * so the player can leave mid-level and resume exactly where they stopped.
+     */
+    private fun persistClassicSession(gp: GameplayState, debounceMillis: Long = 0L) {
+        if (gp.victory != null) return
+        val snapshot = ClassicSessionSnapshot(
+            levelId = gp.level.id,
+            isDaily = gp.level.isDaily,
+            dateKey = levelManager.todayDateKey(),
+            slots = gp.slots,
+            tiles = gp.tiles,
+            typedAnswer = gp.typedAnswer,
+            useKeyboardMode = gp.useKeyboardMode,
+            revealedClueCount = gp.revealedClueCount,
+            bonusVisualUnlocked = gp.bonusVisualUnlocked,
+            extrasRemoved = gp.extrasRemoved,
+            hintsUsedThisAttempt = gp.hintsUsedThisAttempt,
+            wrongAttemptsThisRun = gp.wrongAttemptsThisRun,
+            elapsedMillis = elapsedOf(gp),
+            savedAtMillis = System.currentTimeMillis()
+        )
+        val json = ClassicSessionCodec.encode(snapshot)
+        val write: () -> Unit = {
+            val current = _uiState.value.saveData
+            if (current.savedClassicSessions[gp.level.id] != json) {
+                val updated = current.copy(
+                    savedClassicSessions = current.savedClassicSessions + (gp.level.id to json)
+                )
+                saveManager.save(updated)
+                _uiState.update { it.copy(saveData = updated) }
+            }
+        }
+        if (debounceMillis > 0L) {
+            classicPersistJob?.cancel()
+            classicPersistJob = viewModelScope.launch {
+                delay(debounceMillis)
+                write()
+            }
+        } else {
+            classicPersistJob?.cancel()
+            classicPersistJob = null
+            write()
+        }
+    }
+
+    private fun clearClassicSession(levelId: Int, saveData: SaveData): SaveData {
+        if (saveData.savedClassicSessions.isEmpty()) return saveData
+        val next = saveData.savedClassicSessions - levelId
+        return if (next.size == saveData.savedClassicSessions.size) saveData else saveData.copy(savedClassicSessions = next)
+    }
+
+    /** Drops stale / corrupt / already-completed classic sessions once at startup. */
+    private fun pruneClassicSessions(save: SaveData, todayKey: String): SaveData {
+        if (save.savedClassicSessions.isEmpty()) return save
+        val cleaned = save.savedClassicSessions.filterValues { raw ->
+            val session = ClassicSessionCodec.decode(raw) ?: return@filterValues false
+            if (!session.hasProgress) return@filterValues false
+            if (!session.isValidFor(todayKey)) return@filterValues false
+            val level = levelManager.getLevelById(session.levelId) ?: return@filterValues false
+            if (level.isDaily != session.isDaily) return@filterValues false
+            if (!level.isDaily && save.levelProgress[level.id]?.completed == true) return@filterValues false
+            true
+        }
+        return if (cleaned == save.savedClassicSessions) save else save.copy(savedClassicSessions = cleaned)
+    }
+
+    /** Returns the saved session only when it is still safe to restore for this level. */
+    private fun pendingClassicSession(level: LevelData): ClassicSessionSnapshot? {
+        val raw = _uiState.value.saveData.savedClassicSessions[level.id] ?: return null
+        val session = ClassicSessionCodec.decode(raw) ?: return null
+        if (session.levelId != level.id || !session.hasProgress) return null
+        if (session.isDaily != level.isDaily) return null
+        if (!session.isValidFor(levelManager.todayDateKey())) return null
+
+        val (freshSlots, freshTiles) = levelManager.buildTileBoard(level)
+        if (freshSlots.size != session.slots.size || freshTiles.size != session.tiles.size) return null
+        if (freshSlots.indices.any { i ->
+                PersianText.normalizeForMatch(freshSlots[i].expectedLetter) !=
+                    PersianText.normalizeForMatch(session.slots[i].expectedLetter)
+            }) return null
+        val freshLetters = freshTiles.map { PersianText.normalizeForMatch(it.letter) }.sorted()
+        val savedLetters = session.tiles.map { PersianText.normalizeForMatch(it.letter) }.sorted()
+        if (freshLetters != savedLetters) return null
+        val tileIds = session.tiles.map { it.id }.toSet()
+        if (session.slots.any { it.placedTileId != null && it.placedTileId !in tileIds }) return null
+        return session
+    }
+
+    /** Builds the gameplay state for a level, restoring an autosaved session when available. */
+    private fun gameplayForLevel(level: LevelData): Pair<GameplayState, Boolean> {
+        val session = pendingClassicSession(level)
+        if (session != null) {
+            val startedAt = System.currentTimeMillis() - session.elapsedMillis
+            val restored = GameplayState(
+                level = level,
+                slots = session.slots,
+                tiles = session.tiles,
+                typedAnswer = session.typedAnswer,
+                useKeyboardMode = session.useKeyboardMode,
+                revealedClueCount = session.revealedClueCount,
+                bonusVisualUnlocked = session.bonusVisualUnlocked,
+                extrasRemoved = session.extrasRemoved,
+                hintsUsedThisAttempt = session.hintsUsedThisAttempt,
+                wrongAttemptsThisRun = session.wrongAttemptsThisRun,
+                startedAtMillis = startedAt
+            )
+            return restored to true
+        }
+        val (slots, tiles) = levelManager.buildTileBoard(level)
+        val initialClues = when (level.mode) {
+            GameMode.THREE_CLUES, GameMode.HYBRID -> 1
+            else -> 0
+        }
+        return GameplayState(
+            level = level,
+            slots = slots,
+            tiles = tiles,
+            revealedClueCount = initialClues
+        ) to false
+    }
+
     fun onAppResumed() {
         val settings = _uiState.value.saveData.settings
         if (settings.musicEnabled && settings.musicVolume > 0.01f) {
@@ -99,6 +230,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun onAppPaused() {
+        _uiState.value.gameplay?.let { gp ->
+            if (gp.victory == null) persistClassicSession(gp)
+        }
         audioManager.stopBackgroundMusic()
     }
 
@@ -164,6 +298,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun navigateBack() {
+        val active = _uiState.value.gameplay
+        if (active != null && active.victory == null && _uiState.value.currentScreen is AppScreen.Gameplay) {
+            persistClassicSession(active)
+        }
         audioManager.playButtonClick()
         _uiState.update { state ->
             val previous = if (state.backStack.isEmpty()) AppScreen.TabHost(MainTab.HOME) else state.backStack.last()
@@ -201,6 +339,25 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun continueLastLevel() {
         val save = _uiState.value.saveData
+        val todayKey = levelManager.todayDateKey()
+        // Prefer the most recent in-progress classic level so a half-solved board is never lost.
+        val resumeCandidates = save.savedClassicSessions.values
+            .mapNotNull { ClassicSessionCodec.decode(it) }
+            .filter { it.hasProgress && it.isValidFor(todayKey) }
+            .sortedByDescending { it.savedAtMillis }
+        for (session in resumeCandidates) {
+            val level = levelManager.getLevelById(session.levelId) ?: continue
+            if (level.isDaily) {
+                if (session.dateKey != todayKey) continue
+            } else {
+                if (save.levelProgress[level.id]?.completed == true) continue
+                if (!levelManager.isLevelUnlocked(level, save.levelProgress)) continue
+            }
+            if (pendingClassicSession(level) != null) {
+                startLevel(level)
+                return
+            }
+        }
         val candidate = levelManager.allLevels.firstOrNull {
             save.levelProgress[it.id]?.completed != true &&
                 levelManager.isLevelUnlocked(it, save.levelProgress)
@@ -225,25 +382,27 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
         audioManager.playLevelUnlock()
         audioManager.setTheme(MusicTheme.CLASSIC_GAME)
-        val (slots, tiles) = levelManager.buildTileBoard(level)
-        val initialClues = when (level.mode) {
-            GameMode.THREE_CLUES, GameMode.HYBRID -> 1
-            else -> 0
-        }
+        classicPersistJob?.cancel()
+        classicPersistJob = null
+        val (gp, resumed) = gameplayForLevel(level)
         _uiState.update { state ->
             val updatedSave = if (!level.isDaily) {
-                state.saveData.copy(
+                val base = state.saveData.copy(
                     lastPlayedLevelId = level.id,
                     lastPlayedHubGame = level.mode.name
-                ).also(saveManager::save)
-            } else state.saveData
+                )
+                (if (resumed) base else clearClassicSession(level.id, base)).also(saveManager::save)
+            } else {
+                (if (resumed) state.saveData else clearClassicSession(level.id, state.saveData)).also(saveManager::save)
+            }
             state.copy(
                 saveData = updatedSave,
                 backStack = state.backStack + state.currentScreen,
                 currentScreen = AppScreen.Gameplay(level.id, level.isDaily),
-                gameplay = GameplayState(level = level, slots = slots, tiles = tiles, revealedClueCount = initialClues)
+                gameplay = gp
             )
         }
+        if (resumed) showToast("ادامه بازی از جایی که رها کردید!", isError = false)
     }
 
     fun startNextLevel() {
@@ -256,19 +415,19 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (next != null) {
             audioManager.playLevelUnlock()
             audioManager.setTheme(MusicTheme.CLASSIC_GAME)
-            val (slots, tiles) = levelManager.buildTileBoard(next)
-            val initialClues = when (next.mode) {
-                GameMode.THREE_CLUES, GameMode.HYBRID -> 1
-                else -> 0
-            }
+            classicPersistJob?.cancel()
+            classicPersistJob = null
+            val (gp, resumed) = gameplayForLevel(next)
             _uiState.update { state ->
-                val updatedSave = state.saveData.copy(lastPlayedLevelId = next.id).also(saveManager::save)
+                val base = state.saveData.copy(lastPlayedLevelId = next.id)
+                val updatedSave = (if (resumed) base else clearClassicSession(next.id, base)).also(saveManager::save)
                 state.copy(
                     saveData = updatedSave,
                     currentScreen = AppScreen.Gameplay(next.id, false),
-                    gameplay = GameplayState(level = next, slots = slots, tiles = tiles, revealedClueCount = initialClues)
+                    gameplay = gp
                 )
             }
+            if (resumed) showToast("ادامه بازی از جایی که رها کردید!", isError = false)
         } else {
             goHome()
         }
@@ -286,9 +445,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val newSlots = gp.slots.toMutableList()
         newSlots[emptySlotIndex] = newSlots[emptySlotIndex].copy(placedTileId = tile.id, placedLetter = tile.letter)
         val newTiles = gp.tiles.map { if (it.id == tileId) it.copy(isSelected = true) else it }
-        _uiState.update {
-            it.copy(gameplay = gp.copy(slots = newSlots, tiles = newTiles, wrongMessage = null, infoBanner = null))
-        }
+        val nextGp = gp.copy(slots = newSlots, tiles = newTiles, wrongMessage = null, infoBanner = null)
+        _uiState.update { it.copy(gameplay = nextGp) }
+        persistClassicSession(nextGp)
     }
 
     fun onSlotClicked(globalIndex: Int) {
@@ -303,7 +462,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             if (it.globalIndex == globalIndex) it.copy(placedTileId = null, placedLetter = null) else it
         }
         val newTiles = gp.tiles.map { if (it.id == tileId) it.copy(isSelected = false) else it }
-        _uiState.update { it.copy(gameplay = gp.copy(slots = newSlots, tiles = newTiles, wrongMessage = null)) }
+        val nextGp = gp.copy(slots = newSlots, tiles = newTiles, wrongMessage = null)
+        _uiState.update { it.copy(gameplay = nextGp) }
+        persistClassicSession(nextGp)
     }
 
     fun onEraseLastLetter() {
@@ -312,7 +473,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (gp.useKeyboardMode) {
             if (gp.typedAnswer.isNotEmpty()) {
                 audioManager.playLetterErase()
-                _uiState.update { it.copy(gameplay = gp.copy(typedAnswer = gp.typedAnswer.dropLast(1), wrongMessage = null)) }
+                val nextGp = gp.copy(typedAnswer = gp.typedAnswer.dropLast(1), wrongMessage = null)
+                _uiState.update { it.copy(gameplay = nextGp) }
+                persistClassicSession(nextGp)
             }
             return
         }
@@ -325,26 +488,34 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (gp.victory != null) return
         audioManager.playLetterErase()
         if (gp.useKeyboardMode) {
-            _uiState.update { it.copy(gameplay = gp.copy(typedAnswer = "", wrongMessage = null)) }
+            val nextGp = gp.copy(typedAnswer = "", wrongMessage = null)
+            _uiState.update { it.copy(gameplay = nextGp) }
+            persistClassicSession(nextGp)
             return
         }
         val releasedIds = gp.slots.filter { !it.isLockedHint && it.placedTileId != null }.mapNotNull { it.placedTileId }.toSet()
         val newSlots = gp.slots.map { if (!it.isLockedHint) it.copy(placedTileId = null, placedLetter = null) else it }
         val newTiles = gp.tiles.map { if (it.id in releasedIds) it.copy(isSelected = false) else it }
-        _uiState.update { it.copy(gameplay = gp.copy(slots = newSlots, tiles = newTiles, wrongMessage = null)) }
+        val nextGp = gp.copy(slots = newSlots, tiles = newTiles, wrongMessage = null)
+        _uiState.update { it.copy(gameplay = nextGp) }
+        persistClassicSession(nextGp)
     }
 
     fun toggleInputMode() {
         val gp = _uiState.value.gameplay ?: return
         if (gp.victory != null) return
         audioManager.playButtonClick()
-        _uiState.update { it.copy(gameplay = gp.copy(useKeyboardMode = !gp.useKeyboardMode, wrongMessage = null)) }
+        val nextGp = gp.copy(useKeyboardMode = !gp.useKeyboardMode, wrongMessage = null)
+        _uiState.update { it.copy(gameplay = nextGp) }
+        persistClassicSession(nextGp)
     }
 
     fun onTypedAnswerChanged(value: String) {
         val gp = _uiState.value.gameplay ?: return
         if (gp.victory != null) return
-        _uiState.update { it.copy(gameplay = gp.copy(typedAnswer = value, wrongMessage = null)) }
+        val nextGp = gp.copy(typedAnswer = value, wrongMessage = null)
+        _uiState.update { it.copy(gameplay = nextGp) }
+        persistClassicSession(nextGp, debounceMillis = 600L)
     }
 
     fun submitAnswer() {
@@ -377,17 +548,19 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val updatedSave = state.saveData.copy(
                 stats = state.saveData.stats.copy(totalWrongAttempts = state.saveData.stats.totalWrongAttempts + 1)
             )
-            saveManager.save(updatedSave)
+            val nextGp = gp.copy(
+                wrongAttemptsThisRun = gp.wrongAttemptsThisRun + 1,
+                wrongShakeTrigger = gp.wrongShakeTrigger + 1,
+                wrongMessage = "دوباره امتحان کن! نزدیک شدی..."
+            )
             _uiState.update {
                 it.copy(
                     saveData = updatedSave,
-                    gameplay = gp.copy(
-                        wrongAttemptsThisRun = gp.wrongAttemptsThisRun + 1,
-                        wrongShakeTrigger = gp.wrongShakeTrigger + 1,
-                        wrongMessage = "دوباره امتحان کن! نزدیک شدی..."
-                    )
+                    gameplay = nextGp
                 )
             }
+            saveManager.save(updatedSave)
+            persistClassicSession(nextGp)
         }
     }
 
@@ -457,14 +630,17 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        saveManager.save(updatedSave)
+        classicPersistJob?.cancel()
+        classicPersistJob = null
+        val finalSave = clearClassicSession(level.id, updatedSave)
+        saveManager.save(finalSave)
         audioManager.setTheme(MusicTheme.VICTORY)
         audioManager.playCorrect()
         if (leveledUp) {
             viewModelScope.launch {
                 delay(380L)
                 audioManager.playLevelUp()
-                showToast("تبریک! به سطح ${PersianText.toPersianDigits(updatedSave.playerLevel)} رسیدید (+${PersianText.toPersianDigits(levelUpBonus)} سکه)!", isError = false)
+                showToast("تبریک! به سطح ${PersianText.toPersianDigits(finalSave.playerLevel)} رسیدید (+${PersianText.toPersianDigits(levelUpBonus)} سکه)!", isError = false)
             }
         } else if (rewardEarned > 0) {
             viewModelScope.launch {
@@ -477,8 +653,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val hasNext = !level.isDaily && levelManager.getNextLevel(level) != null
         _uiState.update {
             it.copy(
-                saveData = updatedSave,
-                dailyCompletedToday = updatedSave.completedDailyDates.contains(todayKey),
+                saveData = finalSave,
+                dailyCompletedToday = finalSave.completedDailyDates.contains(todayKey),
                 gameplay = gp.copy(
                     wrongMessage = null,
                     victory = VictoryInfo(
@@ -587,18 +763,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         } else null
         mutableSlots[slotIdx] = targetSlot.copy(placedTileId = chosenTileId, placedLetter = targetSlot.expectedLetter, isLockedHint = true)
 
-        _uiState.update {
-            it.copy(
-                saveData = updatedSave,
-                gameplay = gp.copy(
-                    slots = mutableSlots,
-                    tiles = mutableTiles,
-                    useKeyboardMode = false,
-                    hintsUsedThisAttempt = gp.hintsUsedThisAttempt + 1,
-                    infoBanner = "یک حرف درست نمایان شد • $msg"
-                )
-            )
-        }
+        val nextGp = gp.copy(
+            slots = mutableSlots,
+            tiles = mutableTiles,
+            useKeyboardMode = false,
+            hintsUsedThisAttempt = gp.hintsUsedThisAttempt + 1,
+            infoBanner = "یک حرف درست نمایان شد • $msg"
+        )
+        _uiState.update { it.copy(saveData = updatedSave, gameplay = nextGp) }
+        persistClassicSession(nextGp)
     }
 
     private fun applyRemoveExtras(gp: GameplayState, updatedSave: SaveData, msg: String) {
@@ -607,18 +780,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             if (it.placedTileId in extraTileIds && !it.isLockedHint) it.copy(placedTileId = null, placedLetter = null) else it
         }
         val newTiles = gp.tiles.map { if (it.id in extraTileIds) it.copy(isRemoved = true, isSelected = false) else it }
-        _uiState.update {
-            it.copy(
-                saveData = updatedSave,
-                gameplay = gp.copy(
-                    slots = newSlots,
-                    tiles = newTiles,
-                    extrasRemoved = true,
-                    hintsUsedThisAttempt = gp.hintsUsedThisAttempt + 1,
-                    infoBanner = "حروف اضافی حذف شدند • $msg"
-                )
-            )
-        }
+        val nextGp = gp.copy(
+            slots = newSlots,
+            tiles = newTiles,
+            extrasRemoved = true,
+            hintsUsedThisAttempt = gp.hintsUsedThisAttempt + 1,
+            infoBanner = "حروف اضافی حذف شدند • $msg"
+        )
+        _uiState.update { it.copy(saveData = updatedSave, gameplay = nextGp) }
+        persistClassicSession(nextGp)
     }
 
     private fun applyShowClue(gp: GameplayState, updatedSave: SaveData, msg: String) {
@@ -626,17 +796,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val newClueCount = if (!unlockBonusVisualFirst) (gp.revealedClueCount + 1).coerceAtMost(gp.level.clues.size) else gp.revealedClueCount
         val bonusUnlocked = gp.bonusVisualUnlocked || unlockBonusVisualFirst
         val infoText = if (unlockBonusVisualFirst) "تصویر کمکی باز شد! • $msg" else "سرنخ شماره ${PersianText.toPersianDigits(newClueCount)} باز شد! • $msg"
-        _uiState.update {
-            it.copy(
-                saveData = updatedSave,
-                gameplay = gp.copy(
-                    revealedClueCount = newClueCount,
-                    bonusVisualUnlocked = bonusUnlocked,
-                    hintsUsedThisAttempt = gp.hintsUsedThisAttempt + 1,
-                    infoBanner = infoText
-                )
-            )
-        }
+        val nextGp = gp.copy(
+            revealedClueCount = newClueCount,
+            bonusVisualUnlocked = bonusUnlocked,
+            hintsUsedThisAttempt = gp.hintsUsedThisAttempt + 1,
+            infoBanner = infoText
+        )
+        _uiState.update { it.copy(saveData = updatedSave, gameplay = nextGp) }
+        persistClassicSession(nextGp)
     }
 
     // ─── Word Connect & Sudoku 9x9 Core Game Actions ─────────────────────────
