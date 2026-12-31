@@ -168,3 +168,60 @@ jobs:
           path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Publish verified CI summary
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          if [ -z "${PR_NUMBER}" ]; then
+            PR_NUMBER=$(gh pr list --head "${GITHUB_REF_NAME}" --state open --json number -q '.[0].number' || true)
+          fi
+          if [ -z "${PR_NUMBER}" ]; then
+            echo "No pull request found for branch ${GITHUB_REF_NAME}."
+            exit 0
+          fi
+          python3 - > ci-summary.md <<'PY'
+          import glob, os, xml.etree.ElementTree as ET
+
+          tests = failures = errors = skipped = 0
+          failing = []
+          for path in glob.glob("app/build/test-results/testDebugUnitTest/*.xml"):
+              try:
+                  root = ET.parse(path).getroot()
+              except Exception:
+                  continue
+              suite = root if root.tag == "testsuite" else root.find("testsuite")
+              if suite is None:
+                  continue
+              tests += int(suite.get("tests", 0))
+              failures += int(suite.get("failures", 0))
+              errors += int(suite.get("errors", 0))
+              skipped += int(suite.get("skipped", 0))
+              for case in suite.iter("testcase"):
+                  if case.find("failure") is not None or case.find("error") is not None:
+                      failing.append(case.get("name", "?"))
+
+          apks = []
+          for pattern in ("app/build/outputs/apk/debug/*.apk", "app/build/outputs/apk/release/*.apk"):
+              for path in sorted(glob.glob(pattern)):
+                  apks.append((path, os.path.getsize(path)))
+          bundles = [(p, os.path.getsize(p)) for p in sorted(glob.glob("app/build/outputs/bundle/*/*.aab"))]
+
+          print("### CI summary (verified on GitHub Actions)")
+          print()
+          print(f"- Unit tests: **{tests}** executed, {failures} failures, {errors} errors, {skipped} skipped")
+          if failing:
+              print("- Failing tests: " + ", ".join(failing[:20]))
+          if apks:
+              for path, size in apks:
+                  print(f"- APK: `{path}` — {size:,} bytes (non-empty: {size > 1_000_000})")
+          else:
+              print("- APK: none produced")
+          for path, size in bundles:
+              print(f"- AAB: `{path}` — {size:,} bytes")
+          print(f"- Runner: `{os.environ.get('RUNNER_OS', 'linux')}`, run id `{os.environ.get('GITHUB_RUN_ID', '')}`")
+          PY
+          gh pr comment "${PR_NUMBER}" --body-file ci-summary.md || true
