@@ -41,8 +41,10 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Spellcheck
 import androidx.compose.material.icons.rounded.ViewQuilt
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.DonutLarge
 import androidx.compose.material.icons.rounded.Grid4x4
 import androidx.compose.material3.Icon
@@ -561,7 +563,7 @@ fun GameMode.iconVector(): ImageVector = when (this) {
     GameMode.PICTURE_PHRASE -> Icons.Rounded.Image
     GameMode.THREE_CLUES -> Icons.Rounded.Lightbulb
     GameMode.HYBRID -> Icons.Rounded.Extension
-    GameMode.MEMORY_MATCH -> Icons.Rounded.GridView
+    GameMode.MEMORY_MATCH -> Icons.Rounded.Grid4x4
     GameMode.SPOT_DIFFERENCE -> Icons.Rounded.Search
     GameMode.BLITZ -> Icons.Rounded.Bolt
 }

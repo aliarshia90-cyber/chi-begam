@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Style
@@ -941,6 +942,7 @@ private fun CosmeticShopCard(
                         CosmeticCategory.THEME -> Icons.Rounded.Palette
                         CosmeticCategory.EFFECT -> Icons.Rounded.AutoAwesome
                         CosmeticCategory.BACKDROP -> Icons.Rounded.Wallpaper
+                        CosmeticCategory.AVATAR -> Icons.Rounded.Person
                     }
                     Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
                 }

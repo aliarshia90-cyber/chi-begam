@@ -102,6 +102,7 @@ import com.example.ui.theme.CoinGoldDark
 import com.example.ui.theme.DeepNavy
 import com.example.ui.theme.ErrorRed
 import com.example.ui.theme.LocalAppFontFamily
+import com.example.ui.theme.LuminousTurquoise
 import com.example.ui.theme.NumericSemiBoldStyle
 import com.example.ui.theme.PremiumGold
 import com.example.ui.theme.SuccessGreen

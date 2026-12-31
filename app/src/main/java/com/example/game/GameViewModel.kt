@@ -1420,8 +1420,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleShowTimer(enabled: Boolean) = updateSettings { it.copy(showTimer = enabled) }
     fun toggleNotifications(enabled: Boolean) {
         updateSettings { it.copy(notificationsEnabled = enabled) }
-        NotificationsHelper.syncWithSettings(getApplication(), enabled)
-        if (enabled && !NotificationsHelper.canPost(getApplication())) {
+        NotificationsHelper.syncWithSettings(getApplication<Application>(), enabled)
+        if (enabled && !NotificationsHelper.canPost(getApplication<Application>())) {
             showToast(
                 "برای دریافت یادآور روزانه، اجازهٔ اعلان را در تنظیمات اندروید فعال کنید.",
                 isError = true
@@ -1483,7 +1483,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val updated = save.copy(
             coins = save.coins + reward,
             xp = save.xp + reward * 2,
-            memoryBestMoves = save.memoryBestMoves + (key to save.memoryBestMoves[key]?.let { minOf(it, moves) } ?: moves),
+            memoryBestMoves = save.memoryBestMoves +
+                (key to (save.memoryBestMoves[key]?.let { minOf(it, moves) } ?: moves)),
             memoryBestScores = save.memoryBestScores + (key to maxOf(save.memoryBestScores[key] ?: 0, score)),
             stats = save.stats.copy(
                 totalCorrect = save.stats.totalCorrect + 1,

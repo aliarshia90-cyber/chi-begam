@@ -304,6 +304,7 @@ object ShopCatalog {
         CosmeticCategory.EFFECT -> save.equippedEffectId == item.id
         CosmeticCategory.BACKDROP -> save.equippedBackdropId == item.id
         CosmeticCategory.THEME -> item.targetThemeMode != null && save.settings.themeMode == item.targetThemeMode
+        CosmeticCategory.AVATAR -> save.equippedAvatarId == item.id
     }
 
     fun getItemById(id: String): ShopCosmeticItem? =
