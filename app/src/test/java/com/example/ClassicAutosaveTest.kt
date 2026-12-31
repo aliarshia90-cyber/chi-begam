@@ -189,7 +189,18 @@ class ClassicAutosaveTest {
     @Test
     fun nextLevelStaysInsideItsOwnMode() {
         val manager = LevelManager(context)
-        for (mode in GameMode.entries) {
+        // MEMORY_MATCH / SPOT_DIFFERENCE / BLITZ are standalone arcade hubs in v1.2 and do not
+        // use the classic letter-wheel level bank, so only the four wheel modes are checked here.
+        val arcadeOnlyModes = setOf(GameMode.MEMORY_MATCH, GameMode.SPOT_DIFFERENCE, GameMode.BLITZ)
+        val wheelModes = GameMode.entries.filter { it !in arcadeOnlyModes }
+        assertEquals(4, wheelModes.size)
+        arcadeOnlyModes.forEach { mode ->
+            assertTrue(
+                "Arcade mode $mode must not expose classic levels",
+                manager.levelsForMode(mode).isEmpty()
+            )
+        }
+        for (mode in wheelModes) {
             val levels = manager.levelsForMode(mode)
             assertTrue("Mode $mode has no levels", levels.isNotEmpty())
             for ((idx, level) in levels.withIndex()) {

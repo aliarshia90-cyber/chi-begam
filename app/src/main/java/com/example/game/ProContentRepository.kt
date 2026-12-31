@@ -24,7 +24,9 @@ class ProContentRepository(context: Context? = null) {
 
     init {
         val loadedTrivia = if (context != null) {
-            loadTrivia(context, "trivia_science.json") + loadTrivia(context, "trivia_culture.json")
+            loadTrivia(context, "trivia_science.json") +
+                loadTrivia(context, "trivia_culture.json") +
+                loadTrivia(context, "trivia_verified.json")
         } else emptyList()
         triviaQuestions = loadedTrivia.distinctBy { it.id }.sortedWith(compareBy({ it.difficulty }, { it.id }))
 
@@ -39,8 +41,27 @@ class ProContentRepository(context: Context? = null) {
         mysteryChambers = if (context != null) MysteryLabyrinthRepository.loadChambers(context) else emptyList()
     }
 
+    val verifiedQuestions: List<TriviaQuestion>
+        get() = triviaQuestions.filter { it.referenceUrl.isNotBlank() }
+
     fun triviaForCategory(category: PuzzleCategory?): List<TriviaQuestion> =
         if (category == null) triviaQuestions else triviaQuestions.filter { it.category == category }
+
+    fun triviaForPack(packId: String?): List<TriviaQuestion> {
+        val pack = ShopCatalog.CONTENT_PACKS.firstOrNull { it.id == packId } ?: return triviaQuestions
+        return triviaQuestions.filter { it.category in pack.categories }
+    }
+
+    /**
+     * Deterministic personal-best quiz set for the daily 60-second challenge.
+     * Only uses questions whose answers are backed by a verified reference URL.
+     */
+    fun dailyVerifiedQuiz(dateKey: String, count: Int = 12): List<TriviaQuestion> {
+        val pool = verifiedQuestions
+        if (pool.isEmpty()) return emptyList()
+        val seed = dateKey.hashCode().toLong() and 0x7FFFFFFFL
+        return pool.shuffled(kotlin.random.Random(seed)).take(count.coerceAtMost(pool.size))
+    }
 
     fun getCrosswordById(id: Int): CrosswordLevel? = crosswordLevels.firstOrNull { it.id == id }
     fun getPuzzleById(id: Int): PicturePuzzleLevel? = puzzleLevels.firstOrNull { it.id == id }
@@ -65,7 +86,9 @@ class ProContentRepository(context: Context? = null) {
                     options = List(optArr.length()) { idx -> optArr.getString(idx) },
                     correctIndex = obj.getInt("correctIndex"),
                     explanation = obj.optString("explanation", ""),
-                    source = obj.optString("source", "")
+                    source = obj.optString("source", ""),
+                    referenceUrl = obj.optString("referenceUrl", ""),
+                    imageKey = obj.optString("imageKey", "")
                 )
             }
         } catch (_: Exception) {

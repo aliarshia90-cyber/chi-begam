@@ -112,6 +112,42 @@ object RewardsManager {
                 xpReward = 260,
                 progress = save.completedDailyDates.size,
                 target = 7
+            ),
+            AchievementDef(
+                id = "ach_memory_3",
+                titleFa = "حافظهٔ فولادی",
+                descriptionFa = "هر سه سطح چالش حافظه (آسان، متوسط، سخت) را کامل کنید.",
+                coinReward = 60,
+                xpReward = 210,
+                progress = save.memoryBestMoves.size,
+                target = 3
+            ),
+            AchievementDef(
+                id = "ach_difference_4",
+                titleFa = "چشم تیزبین",
+                descriptionFa = "۴ صحنهٔ پیدا کردن تفاوت‌ها را کامل کنید.",
+                coinReward = 65,
+                xpReward = 220,
+                progress = save.differenceCompleted.size,
+                target = 4
+            ),
+            AchievementDef(
+                id = "ach_blitz_5",
+                titleFa = "برق‌آسا",
+                descriptionFa = "۵ بار در مسابقهٔ رکورد ۶۰ ثانیه شرکت کنید.",
+                coinReward = 55,
+                xpReward = 200,
+                progress = save.blitzGamesPlayed,
+                target = 5
+            ),
+            AchievementDef(
+                id = "ach_blitz_500",
+                titleFa = "ذهن درخشان",
+                descriptionFa = "در یک مسابقهٔ ۶۰ ثانیه‌ای به ۵۰۰ امتیاز برسید.",
+                coinReward = 90,
+                xpReward = 300,
+                progress = save.blitzBestScore,
+                target = 500
             )
         )
     }
@@ -129,7 +165,7 @@ object RewardsManager {
         MissionDef(
             id = "mis_all_rounder",
             titleFa = "ماجراجوی چندبعدی",
-            descriptionFa = "در حداقل ۳ بخش مختلف (اتصال حروف، سودوکو، جدول، پازل، رمزگشا یا دانستنی) امتیاز بگیرید.",
+            descriptionFa = "در حداقل ۴ بخش مختلف (اتصال حروف، سودوکو، جدول، پازل، رمزگشا، دانستنی، حافظه، تفاوت‌ها یا رکورد ۶۰ ثانیه) امتیاز بگیرید.",
             coinReward = 55,
             xpReward = 170,
             progress = listOf(
@@ -138,9 +174,12 @@ object RewardsManager {
                 save.completedCrosswords.isNotEmpty(),
                 save.completedPuzzles.isNotEmpty(),
                 save.completedDecoders.isNotEmpty(),
-                save.stats.triviaCorrect > 0
+                save.stats.triviaCorrect > 0,
+                save.memoryBestMoves.isNotEmpty(),
+                save.differenceCompleted.isNotEmpty(),
+                save.blitzGamesPlayed > 0
             ).count { it },
-            target = 3
+            target = 4
         ),
         MissionDef(
             id = "mis_streak_5",

@@ -111,6 +111,32 @@ enum class GameMode(
         primaryColor = ModeHybridBlue,
         darkColor = ModeHybridBlueDark,
         softColor = ModeHybridBlueSoft
+    ),
+
+    // v7 arcade modes (own hubs/screens rather than the classic letter-wheel engine).
+    MEMORY_MATCH(
+        titleFa = "چالش حافظه",
+        subtitleFa = "جفت‌سازی کارت‌های نمادین در سه سطح سختی",
+        totalCount = 3,
+        primaryColor = Color(0xFFA855F7),
+        darkColor = Color(0xFF7E22CE),
+        softColor = Color(0xFFE9D5FF)
+    ),
+    SPOT_DIFFERENCE(
+        titleFa = "پیدا کردن تفاوت‌ها",
+        subtitleFa = "یافتن تفاوت‌های پنهان دو تصویر با زمان محدود",
+        totalCount = 12,
+        primaryColor = Color(0xFF14B8A6),
+        darkColor = Color(0xFF0F766E),
+        softColor = Color(0xFFCCFBF1)
+    ),
+    BLITZ(
+        titleFa = "مسابقه رکورد ۶۰ ثانیه",
+        subtitleFa = "پاسخ سریع به سؤال‌های تأییدشده و شکستن رکورد",
+        totalCount = 1,
+        primaryColor = Color(0xFFF59E0B),
+        darkColor = Color(0xFFB45309),
+        softColor = Color(0xFFFDE68A)
     )
 }
 
@@ -134,7 +160,10 @@ enum class HubGameId(
     HIDDEN_LETTERS("حروف پنهان", "چیدن حروف عبارت‌ها", ModeHiddenPurple, "کلاسیک"),
     PICTURE_PHRASE("تصویر گویا", "حدس عبارت از نشانه‌ها", ModePictureTeal, "کلاسیک"),
     THREE_CLUES("سه سرنخ", "رسیدن به جواب با ۳ راهنما", ModeCluesAmber, "کلاسیک"),
-    HYBRID("معمای ترکیبی", "تصویر + سرنخ + حروف", ModeHybridBlue, "کلاسیک")
+    HYBRID("معمای ترکیبی", "تصویر + سرنخ + حروف", ModeHybridBlue, "کلاسیک"),
+    MEMORY_MATCH("چالش حافظه", "جفت‌سازی کارت‌های نمادین با ۳ سختی", Color(0xFFA855F7), "جدید"),
+    SPOT_DIFFERENCE("پیدا کردن تفاوت‌ها", "یافتن تفاوت‌های دو تصویر در زمان محدود", Color(0xFF14B8A6), "جدید"),
+    BLITZ("مسابقه رکورد", "۶۰ ثانیه سؤال سریع و شکستن رکورد شخصی", Color(0xFFF59E0B), "جدید")
 }
 
 enum class PuzzleCategory(val titleFa: String) {
@@ -359,6 +388,17 @@ data class SaveData(
     val equippedFrameId: String = "frame_default",
     val equippedEffectId: String = "fx_default",
     val equippedBackdropId: String = "bg_default",
+    val equippedAvatarId: String = "avatar_default",
+    // v7: new arcade modes progress & personal bests
+    val memoryBestMoves: Map<Int, Int> = emptyMap(),
+    val memoryBestScores: Map<Int, Int> = emptyMap(),
+    val differenceCompleted: Set<Int> = emptySet(),
+    val differenceBestScores: Map<Int, Int> = emptyMap(),
+    val blitzBestScore: Int = 0,
+    val blitzBestCorrect: Int = 0,
+    val blitzGamesPlayed: Int = 0,
+    val dailyBlitzBestScore: Int = 0,
+    val dailyBlitzDate: String = "",
     val stats: GameStats = GameStats()
 ) {
     val playerLevel: Int
@@ -379,7 +419,7 @@ data class SaveData(
     }
 
     companion object {
-        const val CURRENT_SCHEMA_VERSION = 6
+        const val CURRENT_SCHEMA_VERSION = 7
     }
 }
 
@@ -398,10 +438,15 @@ sealed interface AppScreen {
     data object DecoderHub : AppScreen
     data class DecoderPlay(val levelId: Int) : AppScreen
     data object TriviaHub : AppScreen
-    data class TriviaPlay(val category: PuzzleCategory?) : AppScreen
+    data class TriviaPlay(val category: PuzzleCategory?, val packId: String? = null) : AppScreen
     data object Settings : AppScreen
     data object About : AppScreen
     data object LuckyWheel : AppScreen
+    data object MemoryHub : AppScreen
+    data class MemoryPlay(val difficultyIndex: Int) : AppScreen
+    data object DifferenceHub : AppScreen
+    data class DifferencePlay(val stageId: Int) : AppScreen
+    data object BlitzPlay : AppScreen
 }
 
 data class LetterTile(

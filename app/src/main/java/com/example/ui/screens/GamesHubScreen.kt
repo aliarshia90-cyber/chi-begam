@@ -66,7 +66,7 @@ fun GamesHubScreen(
                         color = PremiumGold
                     )
                     Text(
-                        text = "اتصال حروف، سودوکو و ۸ بازی فکری دیگر • آفلاین",
+                        text = "اتصال حروف، سودوکو، حافظه، تفاوت‌ها و بازی‌های فکری • آفلاین",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -103,6 +103,9 @@ fun GamesHubScreen(
                             val list = levelManager.levelsForMode(GameMode.HYBRID)
                             list.count { saveData.levelProgress[it.id]?.completed == true } to list.size
                         }
+                        HubGameId.MEMORY_MATCH -> saveData.memoryBestScores.size to com.example.game.MemoryDifficulty.entries.size
+                        HubGameId.SPOT_DIFFERENCE -> saveData.differenceCompleted.size to com.example.game.DifferenceEngine.stageCount()
+                        HubGameId.BLITZ -> saveData.blitzGamesPlayed to 1
                     }
                     val progress = if (total > 0) (done.toFloat() / total.toFloat()).coerceIn(0f, 1f) else 0f
 

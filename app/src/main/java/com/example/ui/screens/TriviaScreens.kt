@@ -50,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.game.ContentPack
 import com.example.game.DifficultyTier
 import com.example.game.GameViewModel
 import com.example.game.PersianText
@@ -79,7 +80,9 @@ fun TriviaHubScreen(
     saveData: SaveData,
     onBack: () -> Unit,
     onShopClick: () -> Unit,
-    onStartCategory: (PuzzleCategory?) -> Unit
+    onStartCategory: (PuzzleCategory?) -> Unit,
+    onBuyPack: (ContentPack) -> Unit = {},
+    onOpenPack: (ContentPack) -> Unit = {}
 ) {
     BackHandler(onBack = onBack)
     val categories = PuzzleCategory.ALL_24
@@ -105,6 +108,13 @@ fun TriviaHubScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                item(span = { GridItemSpan(2) }) {
+                    ContentPacksSection(
+                        saveData = saveData,
+                        onBuyPack = onBuyPack,
+                        onOpenPack = onOpenPack
+                    )
+                }
                 item(span = { GridItemSpan(2) }) {
                     GlassCard(
                         borderColor = PremiumGold.copy(alpha = 0.7f),
@@ -197,7 +207,8 @@ fun TriviaPlayScreen(
     saveData: SaveData,
     viewModel: GameViewModel,
     onBack: () -> Unit,
-    onShopClick: () -> Unit
+    onShopClick: () -> Unit,
+    titleOverride: String? = null
 ) {
     BackHandler(onBack = onBack)
     val deck = remember(category, questions) { questions.shuffled() }
@@ -229,7 +240,7 @@ fun TriviaPlayScreen(
     WarmCartoonBackground(accentBlob = ModeTriviaGold) {
         Column(modifier = Modifier.fillMaxSize()) {
             GameTopBar(
-                title = category?.titleFa ?: "ماراتن دانستنی‌ها",
+                title = titleOverride ?: category?.titleFa ?: "ماراتن دانستنی‌ها",
                 subtitle = if (deck.isNotEmpty() && !finished)
                     "سؤال ${PersianText.toPersianDigits(index + 1)} از ${PersianText.toPersianDigits(deck.size)}"
                 else "پایان آزمون",
@@ -450,7 +461,7 @@ fun TriviaPlayScreen(
                                     ) {
                                         Icon(Icons.Rounded.MenuBook, contentDescription = null, tint = LuminousTurquoise, modifier = Modifier.size(16.dp))
                                         Text(
-                                            text = "منبع: ${currentQ.source}",
+                                            text = "منبع: ${currentQ.source}${if (currentQ.referenceUrl.isNotBlank()) " (لینک مرجع در داده‌های بازی ثبت شده است)" else ""}",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = LuminousTurquoise
                                         )

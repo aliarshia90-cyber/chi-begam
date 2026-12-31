@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
+  issues: write
 
 concurrency:
   group: android-ci-${{ github.workflow }}-${{ github.ref }}
@@ -17,7 +19,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    name: Build, unit tests and debug APK
+    name: Build, unit tests and APK artifacts
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -46,10 +48,90 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Run unit tests
-        run: ./gradlew --no-daemon testDebugUnitTest
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest 2>&1 | tee gradle-test.log
+
+      - name: Publish build diagnostics to pull request
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          if [ -z "${PR_NUMBER}" ]; then
+            PR_NUMBER=$(gh pr list --head "${GITHUB_REF_NAME}" --state open --json number -q '.[0].number' || true)
+          fi
+          if [ -z "${PR_NUMBER}" ]; then
+            echo "No pull request found for branch ${GITHUB_REF_NAME}; diagnostics stay in the run log."
+            exit 0
+          fi
+          {
+            echo "### CI diagnostics (Gradle unit-test step)"
+            echo '```text'
+            grep -E "e: file|error:|FAILED|What went wrong|Execution failed|Compilation error|Unresolved reference" gradle-test.log | head -n 120 || tail -n 80 gradle-test.log
+            echo '```'
+            if ls app/build/test-results/testDebugUnitTest/*.xml >/dev/null 2>&1; then
+              echo "### Failing test details"
+              echo '```text'
+              grep -h -m 40 -A 4 "<failure" app/build/test-results/testDebugUnitTest/*.xml | head -n 200 || true
+              echo '```'
+            fi
+          } > ci-diagnostics.md
+          gh pr comment "${PR_NUMBER}" --body-file ci-diagnostics.md || true
 
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
+
+      - name: Prepare CI signing key
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -e
+          if [ -n "${KEYSTORE_BASE64}" ]; then
+            if [ -f ./my-upload-key.jks ]; then
+              echo "Using repository keystore for signing."
+            else
+              echo "${KEYSTORE_BASE64}" | base64 -d > "${RUNNER_TEMP}/ci-upload-key.jks"
+              echo "KEYSTORE_PATH=${RUNNER_TEMP}/ci-upload-key.jks" >> "${GITHUB_ENV}"
+              echo "Using keystore from KEYSTORE_BASE64 secret."
+            fi
+            echo "available=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "No release keystore available; release APK/AAB steps will be skipped."
+            echo "available=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Build signed release APK
+        if: ${{ steps.signing.outputs.available == 'true' }}
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Build signed release AAB
+        if: ${{ steps.signing.outputs.available == 'true' }}
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+
+      - name: Verify release APK is non-empty
+        if: ${{ steps.signing.outputs.available == 'true' }}
+        run: |
+          set -e
+          APK=$(find app/build/outputs/apk/release -name "*.apk" -type f | head -n 1)
+          if [ -z "${APK}" ]; then
+            echo "::error::Release APK was not produced."
+            exit 1
+          fi
+          SIZE=$(stat -c%s "${APK}")
+          echo "Release APK: ${APK} (${SIZE} bytes)"
+          if [ "${SIZE}" -lt 1000000 ]; then
+            echo "::error::Release APK looks empty or truncated."
+            exit 1
+          fi
 
       - name: Upload test reports
         if: always()
@@ -68,3 +150,78 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload release APK
+        if: ${{ success() && steps.signing.outputs.available == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoosh-e-barandeh-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload release AAB
+        if: ${{ success() && steps.signing.outputs.available == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoosh-e-barandeh-release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish verified CI summary
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          if [ -z "${PR_NUMBER}" ]; then
+            PR_NUMBER=$(gh pr list --head "${GITHUB_REF_NAME}" --state open --json number -q '.[0].number' || true)
+          fi
+          if [ -z "${PR_NUMBER}" ]; then
+            echo "No pull request found for branch ${GITHUB_REF_NAME}."
+            exit 0
+          fi
+          python3 - > ci-summary.md <<'PY'
+          import glob, os, xml.etree.ElementTree as ET
+
+          tests = failures = errors = skipped = 0
+          failing = []
+          for path in glob.glob("app/build/test-results/testDebugUnitTest/*.xml"):
+              try:
+                  root = ET.parse(path).getroot()
+              except Exception:
+                  continue
+              suite = root if root.tag == "testsuite" else root.find("testsuite")
+              if suite is None:
+                  continue
+              tests += int(suite.get("tests", 0))
+              failures += int(suite.get("failures", 0))
+              errors += int(suite.get("errors", 0))
+              skipped += int(suite.get("skipped", 0))
+              for case in suite.iter("testcase"):
+                  if case.find("failure") is not None or case.find("error") is not None:
+                      failing.append(case.get("name", "?"))
+
+          apks = []
+          for pattern in ("app/build/outputs/apk/debug/*.apk", "app/build/outputs/apk/release/*.apk"):
+              for path in sorted(glob.glob(pattern)):
+                  apks.append((path, os.path.getsize(path)))
+          bundles = [(p, os.path.getsize(p)) for p in sorted(glob.glob("app/build/outputs/bundle/*/*.aab"))]
+
+          print("### CI summary (verified on GitHub Actions)")
+          print()
+          print(f"- Unit tests: **{tests}** executed, {failures} failures, {errors} errors, {skipped} skipped")
+          if failing:
+              print("- Failing tests: " + ", ".join(failing[:20]))
+          if apks:
+              for path, size in apks:
+                  print(f"- APK: `{path}` — {size:,} bytes (non-empty: {size > 1_000_000})")
+          else:
+              print("- APK: none produced")
+          for path, size in bundles:
+              print(f"- AAB: `{path}` — {size:,} bytes")
+          print(f"- Runner: `{os.environ.get('RUNNER_OS', 'linux')}`, run id `{os.environ.get('GITHUB_RUN_ID', '')}`")
+          PY
+          gh pr comment "${PR_NUMBER}" --body-file ci-summary.md || true

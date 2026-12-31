@@ -59,6 +59,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -117,6 +118,10 @@ fun SettingsScreen(
     BackHandler(onBack = onBack)
     val fontFamily = LocalAppFontFamily.current
     var showResetDialog by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val notificationPermissionLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted -> onNotificationsToggle(granted) }
     var infoDialogTitle by remember { mutableStateOf<String?>(null) }
     var infoDialogBody by remember { mutableStateOf("") }
 
@@ -450,7 +455,31 @@ fun SettingsScreen(
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SectionTitle(Icons.Rounded.Timer, "تنظیمات گیم‌پلی", RoyalPurple)
                         ToggleRow(Icons.Rounded.Timer, "نمایش تایمر در بازی‌ها", settings.showTimer, onShowTimerToggle)
-                        ToggleRow(Icons.Rounded.Notifications, "اعلان یادآور چالش روزانه", settings.notificationsEnabled, onNotificationsToggle)
+                        ToggleRow(
+                            icon = Icons.Rounded.Notifications,
+                            label = "اعلان یادآور چالش روزانه",
+                            checked = settings.notificationsEnabled,
+                            onCheckedChange = { enabled ->
+                                if (!enabled) {
+                                    onNotificationsToggle(false)
+                                } else if (
+                                    android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+                                    androidx.core.content.ContextCompat.checkSelfPermission(
+                                        context,
+                                        android.Manifest.permission.POST_NOTIFICATIONS
+                                    ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                                ) {
+                                    notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                } else {
+                                    onNotificationsToggle(true)
+                                }
+                            }
+                        )
+                        Text(
+                            text = "یادآور روزانه ساعت ۱۹:۳۰ روی همین دستگاه نمایش داده می‌شود و به اینترنت نیاز ندارد.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
 
@@ -474,7 +503,7 @@ fun SettingsScreen(
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         InfoRow(Icons.Rounded.HelpOutline, "راهنمای بازی") {
                             infoDialogTitle = "راهنمای «هوش برنده»"
-                            infoDialogBody = "هوش برنده شامل اتصال حروف (بازی اصلی با چرخ دایره‌ای)، سودوکو ۹×۹ با پاسخ یکتا، جدول کلمات روزنامه‌ای، پازل تصویری، اطلاعات عمومی، رمزگشا و معماهای کلاسیک است."
+                            infoDialogBody = "هوش برنده شامل اتصال حروف (بازی اصلی با چرخ دایره‌ای)، سودوکو ۹×۹ با پاسخ یکتا، جدول کلمات روزنامه‌ای، پازل تصویری، اطلاعات عمومی منبع‌دار، رمزگشا، چالش حافظه، پیدا کردن تفاوت‌ها، مسابقه رکورد ۶۰ ثانیه، چالش روزانه و معماهای کلاسیک است. تمام محتوا بدون نیاز به اینترنت اجرا می‌شود."
                         }
                         InfoRow(Icons.Rounded.PrivacyTip, "حریم خصوصی") {
                             infoDialogTitle = "حریم خصوصی"
@@ -485,7 +514,7 @@ fun SettingsScreen(
                         }
                         InfoRow(Icons.Rounded.SupportAgent, "نسخه برنامه: ${PersianText.toPersianDigits(BuildConfig.VERSION_NAME)} (هوش برنده)") {
                             infoDialogTitle = "درباره نسخه"
-                            infoDialogBody = "هوش برنده (Hoosh-e Barandeh) نسخه ${BuildConfig.VERSION_NAME} • ۵ تم ساختاری، ۴ فونت فارسی آفلاین (وزیرمتن، استعداد، لاله‌زار، نوتو) و موتور صوتی چندصدایی."
+                            infoDialogBody = "هوش برنده (Hoosh-e Barandeh) نسخه ${BuildConfig.VERSION_NAME} • ۵ تم ساختاری، ۴ فونت فارسی آفلاین (وزیرمتن، استعداد، لاله‌زار، نوتو)، موتور صوتی چندصدایی، ۳ حالت بازی جدید و بانک سؤالات تأییدشده با لینک مرجع."
                         }
                     }
                 }

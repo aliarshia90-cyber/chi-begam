@@ -86,7 +86,8 @@ fun HomeScreen(
     onOpenLuckyWheel: () -> Unit,
     onOpenShop: () -> Unit,
     onOpenRewards: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onOpenBlitz: () -> Unit = {}
 ) {
     val visual = LocalVisualConfig.current
     val fontFamily = LocalAppFontFamily.current
@@ -573,7 +574,74 @@ fun HomeScreen(
                 }
             }
 
-            // Section Header: All Mind Games (No Maze!)
+            // Daily Intelligence & 60-second Personal Best Challenge
+            Surface(
+                onClick = onOpenBlitz,
+                shape = RoundedCornerShape(visual.cardCornerRadius),
+                color = DeepNavy,
+                shadowElevation = visual.cardElevationDp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(104.dp)
+                    .border(
+                        visual.cardBorderWidthDp,
+                        PremiumGold.copy(alpha = 0.72f),
+                        RoundedCornerShape(visual.cardCornerRadius)
+                    )
+                    .testTag("home_blitz_button")
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    AsyncImage(
+                        model = R.drawable.img_mode_blitz,
+                        contentDescription = "مسابقه رکورد ۶۰ ثانیه",
+                        placeholder = painterResource(id = R.drawable.img_mode_blitz),
+                        error = painterResource(id = R.drawable.img_mode_blitz),
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Brush.horizontalGradient(listOf(Color(0xE6070C1E), Color(0x991B1035), Color(0x33070C1E))))
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxSize().padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp))
+                                .background(PremiumGold.copy(alpha = 0.24f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = PremiumGold, modifier = Modifier.size(28.dp))
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = "چالش هوش ۶۰ ثانیه‌ای",
+                                fontFamily = fontFamily,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp,
+                                color = Color.White
+                            )
+                            Text(
+                                text = "به رکورد شخصی خود برسید و سکه بگیرید",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color(0xFFFDE68A)
+                            )
+                            if (saveData.blitzBestScore > 0) {
+                                Text(
+                                    text = "بهترین رکورد: ${PersianText.toPersianDigits(saveData.blitzBestScore)}",
+                                    style = NumericSemiBoldStyle.copy(fontSize = 11.5.sp),
+                                    color = SuccessGreen
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Section Header: All Mind Games
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -605,6 +673,9 @@ fun HomeScreen(
             val featuredGames = listOf(
                 HubGameId.WORD_CONNECT,
                 HubGameId.SUDOKU,
+                HubGameId.MEMORY_MATCH,
+                HubGameId.SPOT_DIFFERENCE,
+                HubGameId.BLITZ,
                 HubGameId.CROSSWORD,
                 HubGameId.PICTURE_PUZZLE,
                 HubGameId.TRIVIA,

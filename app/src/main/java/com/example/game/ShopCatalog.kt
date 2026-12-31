@@ -1,13 +1,26 @@
 package com.example.game
 
 import androidx.compose.ui.graphics.Color
+import com.example.R
 
 enum class CosmeticCategory(val titleFa: String) {
     FRAME("پوسته و قاب"),
     THEME("تم ویژه"),
     EFFECT("افکت بصری"),
-    BACKDROP("پس‌زمینه اختصاصی")
+    BACKDROP("پس‌زمینه اختصاصی"),
+    AVATAR("آواتار و نشان")
 }
+
+data class ContentPack(
+    val id: String,
+    val titleFa: String,
+    val descriptionFa: String,
+    val coinCost: Int,
+    val categories: Set<PuzzleCategory>,
+    val artworkRes: Int,
+    val accent: Color,
+    val badgeFa: String? = null
+)
 
 data class ShopCosmeticItem(
     val id: String,
@@ -185,6 +198,83 @@ object ShopCatalog {
             coinCost = 120,
             accent = Color(0xFF8B5CF6),
             badgeFa = "عکس واقعی"
+        ),
+
+        // Avatars & Profile Badges
+        ShopCosmeticItem(
+            id = "avatar_default",
+            titleFa = "نشان اندیشمند",
+            descriptionFa = "نشان پیش‌فرض پروفایل هوش برنده.",
+            category = CosmeticCategory.AVATAR,
+            coinCost = 0,
+            accent = Color(0xFF94A3B8),
+            defaultOwned = true
+        ),
+        ShopCosmeticItem(
+            id = "avatar_star",
+            titleFa = "نشان ستارهٔ دانش",
+            descriptionFa = "نشان طلایی برای علاقه‌مندان به دانش و کشف.",
+            category = CosmeticCategory.AVATAR,
+            coinCost = 55,
+            accent = Color(0xFFF59E0B),
+            badgeFa = "ویژه"
+        ),
+        ShopCosmeticItem(
+            id = "avatar_owl",
+            titleFa = "نشان بوم تیزهوش",
+            descriptionFa = "نماد بیداری، تمرکز و تفکر ژرف.",
+            category = CosmeticCategory.AVATAR,
+            coinCost = 65,
+            accent = Color(0xFF14B8A6)
+        ),
+        ShopCosmeticItem(
+            id = "avatar_crown",
+            titleFa = "نشان تاج برنده",
+            descriptionFa = "نشان افتخار برای قهرمانان مسابقهٔ رکورد.",
+            category = CosmeticCategory.AVATAR,
+            coinCost = 90,
+            accent = Color(0xFF8B5CF6),
+            badgeFa = "پرفروش"
+        )
+    )
+
+    val CONTENT_PACKS: List<ContentPack> = listOf(
+        ContentPack(
+            id = "pack_science",
+            titleFa = "بستهٔ علم و فضا",
+            descriptionFa = "سؤالات تأییدشده دربارهٔ نجوم، زیست‌شناسی، فیزیک و فناوری با منبع معتبر.",
+            coinCost = 70,
+            categories = setOf(
+                PuzzleCategory.ASTRONOMY, PuzzleCategory.BIOLOGY, PuzzleCategory.PHYSICS,
+                PuzzleCategory.CHEMISTRY, PuzzleCategory.TECH_AI, PuzzleCategory.INVENTIONS
+            ),
+            artworkRes = R.drawable.img_pack_science,
+            accent = Color(0xFF38BDF8),
+            badgeFa = "منبع‌دار"
+        ),
+        ContentPack(
+            id = "pack_nature",
+            titleFa = "بستهٔ طبیعت و جهان",
+            descriptionFa = "جانوران، اقیانوس‌ها، رودها و جغرافیای طبیعی با ارجاع به منابع مرجع.",
+            coinCost = 70,
+            categories = setOf(PuzzleCategory.BIOLOGY, PuzzleCategory.GEOGRAPHY, PuzzleCategory.GENERAL),
+            artworkRes = R.drawable.img_pack_nature,
+            accent = Color(0xFF34D399),
+            badgeFa = "منبع‌دار"
+        ),
+        ContentPack(
+            id = "pack_heritage",
+            titleFa = "بستهٔ میراث و فرهنگ",
+            descriptionFa = "تاریخ ایران، باغ و قنات، شاهنامه، هنر و تمدن‌های جهان.",
+            coinCost = 80,
+            categories = setOf(
+                PuzzleCategory.IRAN_HISTORY, PuzzleCategory.WORLD_HISTORY,
+                PuzzleCategory.PERSIAN_LIT, PuzzleCategory.POETRY,
+                PuzzleCategory.CULTURE_ART, PuzzleCategory.CINEMA_MUSIC
+            ),
+            artworkRes = R.drawable.img_pack_heritage,
+            accent = Color(0xFFF59E0B),
+            badgeFa = "ویژه ایران"
         )
     )
 
@@ -214,8 +304,13 @@ object ShopCatalog {
         CosmeticCategory.EFFECT -> save.equippedEffectId == item.id
         CosmeticCategory.BACKDROP -> save.equippedBackdropId == item.id
         CosmeticCategory.THEME -> item.targetThemeMode != null && save.settings.themeMode == item.targetThemeMode
+        CosmeticCategory.AVATAR -> save.equippedAvatarId == item.id
     }
 
     fun getItemById(id: String): ShopCosmeticItem? =
         COSMETIC_ITEMS.firstOrNull { it.id == id }
+
+    fun isPackOwned(save: SaveData, pack: ContentPack): Boolean = pack.id in save.ownedCosmetics
+
+    fun getPackById(id: String): ContentPack? = CONTENT_PACKS.firstOrNull { it.id == id }
 }

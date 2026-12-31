@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Style
@@ -58,6 +59,7 @@ import com.example.R
 import com.example.game.BillingState
 import com.example.game.CafeBazaarBillingManager
 import com.example.game.CoinManager
+import com.example.game.ContentPack
 import com.example.game.CosmeticCategory
 import com.example.game.HintType
 import com.example.game.PersianText
@@ -91,7 +93,8 @@ private val SHOP_TABS = listOf(
     "بسته‌ها و تجربه",
     "پوسته و تم",
     "افکت و پس‌زمینه",
-    "خریدهای من"
+    "خریدهای من",
+    "محتوا و نشان‌ها"
 )
 
 @Composable
@@ -106,7 +109,9 @@ fun ShopScreen(
     onRequestBazaarPurchase: (String) -> Unit,
     onRefreshBilling: () -> Unit,
     onRestorePurchases: () -> Unit,
-    onOpenRewards: () -> Unit
+    onOpenRewards: () -> Unit,
+    onBuyContentPack: (ContentPack) -> Unit = {},
+    onOpenContentPack: (ContentPack) -> Unit = {}
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
 
@@ -114,6 +119,7 @@ fun ShopScreen(
     val themeItems = remember { ShopCatalog.COSMETIC_ITEMS.filter { it.category == CosmeticCategory.THEME } }
     val effectItems = remember { ShopCatalog.COSMETIC_ITEMS.filter { it.category == CosmeticCategory.EFFECT } }
     val backdropItems = remember { ShopCatalog.COSMETIC_ITEMS.filter { it.category == CosmeticCategory.BACKDROP } }
+    val avatarItems = remember { ShopCatalog.COSMETIC_ITEMS.filter { it.category == CosmeticCategory.AVATAR } }
 
     WarmCartoonBackground(accentBlob = PremiumGold) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -600,7 +606,7 @@ fun ShopScreen(
                     }
 
                     // Tab 5: My Purchases & Equipped Summary
-                    else -> {
+                    5 -> {
                         item {
                             EquippedSummaryCard(saveData = saveData)
                         }
@@ -718,6 +724,36 @@ fun ShopScreen(
                             }
                         }
                     }
+
+                    // Tab 6: Verified Content Packs & Avatars
+                    6 -> {
+                        item {
+                            ContentPacksSection(
+                                saveData = saveData,
+                                onBuyPack = onBuyContentPack,
+                                onOpenPack = onOpenContentPack
+                            )
+                        }
+                        item {
+                            Spacer(Modifier.height(4.dp))
+                            ShopSectionHeader(
+                                icon = Icons.Rounded.AutoAwesome,
+                                title = "آواتار و نشان‌های پروفایل",
+                                subtitle = "نشان اختصاصی برای پروفایل قهرمان هوش برنده",
+                                accent = RoyalPurple
+                            )
+                        }
+                        items(avatarItems, key = { it.id }) { item ->
+                            CosmeticShopCard(
+                                item = item,
+                                isOwned = ShopCatalog.isOwned(saveData, item),
+                                isEquipped = ShopCatalog.isEquipped(saveData, item),
+                                coins = saveData.coins,
+                                onAction = { onBuyCosmeticOrEquip(item) }
+                            )
+                        }
+                    }
+                    else -> Unit
                 }
                 item { Spacer(Modifier.height(14.dp)) }
             }
@@ -906,6 +942,7 @@ private fun CosmeticShopCard(
                         CosmeticCategory.THEME -> Icons.Rounded.Palette
                         CosmeticCategory.EFFECT -> Icons.Rounded.AutoAwesome
                         CosmeticCategory.BACKDROP -> Icons.Rounded.Wallpaper
+                        CosmeticCategory.AVATAR -> Icons.Rounded.Person
                     }
                     Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
                 }

@@ -151,7 +151,7 @@ class GameEngineTest {
             assertTrue("Decoder ${d.id} explanation blank", d.explanation.isNotBlank())
         }
 
-        assertEquals(127, repo.triviaQuestions.size)
+        assertEquals("127 legacy + 45 source-backed questions", 172, repo.triviaQuestions.size)
         val coveredCats = repo.triviaQuestions.map { it.category }.toSet()
         assertEquals("All 24 trivia categories must be populated", 24, PuzzleCategory.ALL_24.count { it in coveredCats })
         for (q in repo.triviaQuestions) {

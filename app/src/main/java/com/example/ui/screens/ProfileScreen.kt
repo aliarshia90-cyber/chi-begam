@@ -120,6 +120,13 @@ fun ProfileScreen(
                                 style = NumericSemiBoldStyle.copy(fontSize = 12.5.sp),
                                 color = LuminousTurquoise
                             )
+                            com.example.game.ShopCatalog.getItemById(saveData.equippedAvatarId)?.let { badge ->
+                                Text(
+                                    text = "نشان: ${badge.titleFa}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = PremiumGold
+                                )
+                            }
                         }
                     }
                     LinearProgressIndicator(
@@ -158,6 +165,32 @@ fun ProfileScreen(
                     GameRecordRow(HubGameId.DECODER, "رمزگشا", "${PersianText.toPersianDigits(saveData.completedDecoders.size)} رمز", ModeDecoderEmerald)
                     GameRecordRow(HubGameId.TRIVIA, "اطلاعات عمومی (دقت ${PersianText.toPersianDigits(triviaAccuracy)}٪)", "رگبار: ${PersianText.toPersianDigits(saveData.stats.triviaBestStreak)}", ModeTriviaGold)
                     GameRecordRow(HubGameId.HIDDEN_LETTERS, "معماهای کلاسیک (۴ حالت)", "${PersianText.toPersianDigits(totalClassicCompleted)} از ${PersianText.toPersianDigits(totalClassicCount)}", PremiumGold)
+                    GameRecordRow(
+                        HubGameId.MEMORY_MATCH,
+                        "چالش حافظه",
+                        if (saveData.memoryBestMoves.isEmpty()) {
+                            "هنوز بازی نشده"
+                        } else {
+                            "${PersianText.toPersianDigits(saveData.memoryBestMoves.size)} سطح • بهترین ${PersianText.toPersianDigits(saveData.memoryBestMoves.values.min())} حرکت"
+                        },
+                        Color(0xFFA855F7)
+                    )
+                    GameRecordRow(
+                        HubGameId.SPOT_DIFFERENCE,
+                        "پیدا کردن تفاوت‌ها",
+                        "${PersianText.toPersianDigits(saveData.differenceCompleted.size)} از ${PersianText.toPersianDigits(com.example.game.DifferenceEngine.stageCount())} صحنه",
+                        Color(0xFF14B8A6)
+                    )
+                    GameRecordRow(
+                        HubGameId.BLITZ,
+                        "مسابقه رکورد ۶۰ ثانیه",
+                        if (saveData.blitzGamesPlayed == 0) {
+                            "هنوز بازی نشده"
+                        } else {
+                            "بهترین ${PersianText.toPersianDigits(saveData.blitzBestScore)} • ${PersianText.toPersianDigits(saveData.blitzGamesPlayed)} بازی"
+                        },
+                        Color(0xFFF59E0B)
+                    )
                 }
             }
 

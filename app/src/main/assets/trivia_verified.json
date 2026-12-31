@@ -1,0 +1,767 @@
+[
+  {
+    "id": 201,
+    "category": "ASTRONOMY",
+    "difficulty": 2,
+    "question": "بزرگ‌ترین قمر منظومهٔ خورشیدی کدام است و به دور کدام سیاره می‌گردد؟",
+    "options": [
+      "گانی‌مد، به دور مشتری",
+      "تیتان، به دور زحل",
+      "فوبوس، به دور مریخ",
+      "ماه، به دور زمین"
+    ],
+    "correctIndex": 0,
+    "explanation": "گانی‌مد با قطر حدود ۵٬۲۶۸ کیلومتر از سیارهٔ عطارد هم بزرگ‌تر است و یکی از چهار قمر گالیله‌ای مشتری به شمار می‌رود.",
+    "source": "ناسا · رصدخانهٔ پیشرانش جت",
+    "referenceUrl": "https://science.nasa.gov/jupiter/jupiter-moons/",
+    "imageKey": "science"
+  },
+  {
+    "id": 202,
+    "category": "ASTRONOMY",
+    "difficulty": 3,
+    "question": "کدام یک از قمرهای مشتری پرفعال‌ترین آتشفشان‌های منظومهٔ خورشیدی را دارد؟",
+    "options": [
+      "اروپا",
+      "آیو",
+      "کالیستو",
+      "گانی‌مد"
+    ],
+    "correctIndex": 1,
+    "explanation": "آیو بر اثر نیروهای کششی مشتری و قمرهای همسایه درون‌گرم شده و صدها آتشفشان فعال دارد.",
+    "source": "ناسا · قمرهای مشتری",
+    "referenceUrl": "https://science.nasa.gov/jupiter/jupiter-moons/",
+    "imageKey": "science"
+  },
+  {
+    "id": 203,
+    "category": "ASTRONOMY",
+    "difficulty": 3,
+    "question": "بلندترین آتشفشان شناخته‌شدهٔ منظومهٔ خورشیدی در کدام سیاره قرار دارد؟",
+    "options": [
+      "زمین",
+      "مریخ",
+      "زهره",
+      "مشتری"
+    ],
+    "correctIndex": 1,
+    "explanation": "کوه المپوس مونس در مریخ حدود ۲۲ کیلومتر بلندا دارد و نزدیک به ۲٫۵ برابر بلندتر از اورست است؛ این آتشفشان سپری عظیمی است.",
+    "source": "ناسا · حقایق مریخ",
+    "referenceUrl": "https://science.nasa.gov/mars/facts/",
+    "imageKey": "science"
+  },
+  {
+    "id": 204,
+    "category": "ASTRONOMY",
+    "difficulty": 4,
+    "question": "بزرگ‌ترین درهٔ شناخته‌شدهٔ منظومهٔ خورشیدی (والس مارینریس) در کجاست؟",
+    "options": [
+      "روی ماه",
+      "روی مریخ",
+      "روی زهره",
+      "روی عطارد"
+    ],
+    "correctIndex": 1,
+    "explanation": "سامانهٔ دره‌های والس مارینریس در مریخ نزدیک به ۴ هزار کیلومتر طول دارد.",
+    "source": "ناسا · حقایق مریخ",
+    "referenceUrl": "https://science.nasa.gov/mars/facts/",
+    "imageKey": "science"
+  },
+  {
+    "id": 205,
+    "category": "ASTRONOMY",
+    "difficulty": 3,
+    "question": "کدام فضاپیمای ناسا نخستین بار از مرز منظومهٔ خورشیدی عبور کرد و وارد فضای میان‌ستاره‌ای شد؟",
+    "options": [
+      "ویجر ۱",
+      "پایونر ۱۰",
+      "تلسکوپ هابل",
+      "کپلر"
+    ],
+    "correctIndex": 0,
+    "explanation": "ویجر ۱ در اوت ۲۰۱۲ از هلیوسفر بیرون رفت و دورترین جسم ساختهٔ دست بشر به شمار می‌رود.",
+    "source": "ناسا · مأموریت ویجر ۱",
+    "referenceUrl": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "imageKey": "science"
+  },
+  {
+    "id": 206,
+    "category": "ASTRONOMY",
+    "difficulty": 4,
+    "question": "یک «روز مریخی» (سول) تقریباً معادل چند ساعت زمینی است؟",
+    "options": [
+      "حدود ۱۲ ساعت",
+      "حدود ۲۴٫۶ ساعت",
+      "حدود ۳۶ ساعت",
+      "حدود ۴۸ ساعت"
+    ],
+    "correctIndex": 1,
+    "explanation": "مریخ در حدود ۲۴ ساعت و ۳۶ دقیقه یک بار به دور خود می‌چرخد، بنابراین طول روز آن به زمین نزدیک است.",
+    "source": "ناسا · حقایق مریخ",
+    "referenceUrl": "https://science.nasa.gov/mars/facts/",
+    "imageKey": "science"
+  },
+  {
+    "id": 207,
+    "category": "BIOLOGY",
+    "difficulty": 1,
+    "question": "بزرگ‌ترین جانوری که تاکنون بر روی زمین زیسته است کدام است؟",
+    "options": [
+      "فیل آفریقایی",
+      "نهنگ آبی",
+      "دایناسور براکیوسوروس",
+      "کرگدن"
+    ],
+    "correctIndex": 1,
+    "explanation": "نهنگ آبی می‌تواند بیش از ۳۰ متر طول و حدود ۱۵۰ تن وزن داشته باشد؛ قلب آن تنها حدود ۱۸۰ کیلوگرم است.",
+    "source": "بریتانیکا · نهنگ آبی",
+    "referenceUrl": "https://www.britannica.com/animal/blue-whale",
+    "imageKey": "nature"
+  },
+  {
+    "id": 208,
+    "category": "BIOLOGY",
+    "difficulty": 2,
+    "question": "یک اختاپوس چند قلب دارد؟",
+    "options": [
+      "یک قلب",
+      "دو قلب",
+      "سه قلب",
+      "چهار قلب"
+    ],
+    "correctIndex": 2,
+    "explanation": "دو قلب شش‌هایی خون را از آبشش‌ها عبور می‌دهند و قلب سوم خون اکسیژن‌دار را به سراسر بدن می‌فرستد.",
+    "source": "بریتانیکا · کالبدشناسی اختاپوس",
+    "referenceUrl": "https://www.britannica.com/science/How-Many-Hearts-Does-an-Octopus-Have",
+    "imageKey": "nature"
+  },
+  {
+    "id": 209,
+    "category": "BIOLOGY",
+    "difficulty": 1,
+    "question": "سریع‌ترین جانور خشکی جهان کدام است؟",
+    "options": [
+      "یوزپلنگ",
+      "اسب عربی",
+      "شیر",
+      "آهو"
+    ],
+    "correctIndex": 0,
+    "explanation": "یوزپلنگ می‌تواند در مسافت‌های کوتاه به سرعت حدود ۱۱۴ کیلومتر بر ساعت برسد.",
+    "source": "بریتانیکا · سرعت یوزپلنگ",
+    "referenceUrl": "https://www.britannica.com/science/How-Fast-Are-Cheetahs",
+    "imageKey": "nature"
+  },
+  {
+    "id": 210,
+    "category": "BIOLOGY",
+    "difficulty": 3,
+    "question": "بزرگ‌ترین مجموعهٔ صخرهٔ مرجانی جهان کدام است؟",
+    "options": [
+      "صخرهٔ مرجانی بزرگ استرالیا",
+      "مجمع‌الجزایر مالدیو",
+      "دریای سرخ",
+      "جزایر گالاپاگوس"
+    ],
+    "correctIndex": 0,
+    "explanation": "صخرهٔ مرجانی بزرگ در شمال شرق استرالیا بیش از ۲ هزار کیلومتر امتداد دارد و در فهرست میراث جهانی یونسکو است.",
+    "source": "بریتانیکا · صخرهٔ مرجانی بزرگ",
+    "referenceUrl": "https://www.britannica.com/place/Great-Barrier-Reef",
+    "imageKey": "nature"
+  },
+  {
+    "id": 211,
+    "category": "BIOLOGY",
+    "difficulty": 4,
+    "question": "جفت بازهای مکمل در مولکول DNA کدام‌اند؟",
+    "options": [
+      "آدنین با گوانین و سیتوزین با تیمین",
+      "آدنین با تیمین و گوانین با سیتوزین",
+      "آدنین با سیتوزین و گوانین با تیمین",
+      "فقط آدنین با تیمین"
+    ],
+    "correctIndex": 1,
+    "explanation": "آدنین همیشه با تیمین و گوانین همیشه با سیتوزین جفت می‌شود؛ این مکملی مبنای کپی‌برداری دقیق ژنتیکی است.",
+    "source": "بریتانیکا · ساختار DNA",
+    "referenceUrl": "https://www.britannica.com/science/nucleic-acid/Deoxyribonucleic-acid-DNA",
+    "imageKey": "science"
+  },
+  {
+    "id": 212,
+    "category": "INVENTIONS",
+    "difficulty": 3,
+    "question": "جدول تناوبی عناصر را در سال ۱۸۶۹ چه کسی ارائه کرد؟",
+    "options": [
+      "دیمیتری مندلیف",
+      "آنتوان لاوازیه",
+      "ماری کوری",
+      "گرگور مندل"
+    ],
+    "correctIndex": 0,
+    "explanation": "مندلیف عناصر را بر پایهٔ جرم اتمی و خواص شیمیایی چید و حتی وجود سه عنصر کشف‌نشده را پیش‌بینی کرد.",
+    "source": "بریتانیکا · تاریخ جدول تناوبی",
+    "referenceUrl": "https://www.britannica.com/story/when-was-the-periodic-table-invented",
+    "imageKey": "science"
+  },
+  {
+    "id": 213,
+    "category": "INVENTIONS",
+    "difficulty": 3,
+    "question": "چه کسی نخستین فردی بود که دو جایزهٔ نوبل در دو رشتهٔ علمی متفاوت دریافت کرد؟",
+    "options": [
+      "ماری کوری",
+      "لینوس پاولینگ",
+      "آلبرت اینشتین",
+      "الکساندر فلمینگ"
+    ],
+    "correctIndex": 0,
+    "explanation": "ماری کوری جایزهٔ فیزیک ۱۹۰۳ و جایزهٔ شیمی ۱۹۱۱ را دربارهٔ پدیدهٔ پرتوزایی و کشف رادیم و پولونیم دریافت کرد.",
+    "source": "بنیاد نوبل · زنان برندهٔ جایزهٔ نوبل",
+    "referenceUrl": "https://www.nobelprize.org/prizes/lists/nobel-prize-awarded-women/",
+    "imageKey": "science"
+  },
+  {
+    "id": 214,
+    "category": "BIOLOGY",
+    "difficulty": 4,
+    "question": "در زیست‌شناسی مولکولی، هر سه باز متوالی DNA که یک اسیدآمینه را مشخص می‌کند چه نام دارد؟",
+    "options": [
+      "کودون",
+      "ژنوم",
+      "آلل",
+      "پرایمر"
+    ],
+    "correctIndex": 0,
+    "explanation": "کودون واحد سه‌حرفی رمز ژنتیکی است که در فرایند ترجمه، جایگاه یک اسیدآمینه را در پروتئین تعیین می‌کند.",
+    "source": "بریتانیکا · فرانسیس کریک",
+    "referenceUrl": "https://www.britannica.com/biography/Francis-Crick",
+    "imageKey": "science"
+  },
+  {
+    "id": 215,
+    "category": "ASTRONOMY",
+    "difficulty": 5,
+    "question": "چهار قمر بزرگ مشتری که گالیله در سال ۱۶۱۰ کشف کرد چه نام دارند؟",
+    "options": [
+      "آیو، اروپا، گانی‌مد، کالیستو",
+      "فوبوس، دیموس، آیو، اروپا",
+      "تیتان، انسلادوس، میماس، تیتانیا",
+      "ماه، فوبوس، آیو، تیتان"
+    ],
+    "correctIndex": 0,
+    "explanation": "این چهار قمر «قمرهای گالیله‌ای» نامیده می‌شوند و نخستین قمرهای کشف‌شدهٔ بیرون از زمین هستند.",
+    "source": "ناسا · قمرهای مشتری",
+    "referenceUrl": "https://science.nasa.gov/jupiter/jupiter-moons/",
+    "imageKey": "science"
+  },
+  {
+    "id": 216,
+    "category": "ASTRONOMY",
+    "difficulty": 5,
+    "question": "کدام فضاپیما نخستین بار از کنار سیاره‌های اورانوس و نپتون عبور کرد؟",
+    "options": [
+      "ویجر ۲",
+      "ویجر ۱",
+      "پایونر ۱۰",
+      "کاسینی"
+    ],
+    "correctIndex": 0,
+    "explanation": "ویجر ۲ تنها فضاپیمایی است که تاکنون از کنار اورانوس در ۱۹۸۶ و نپتون در ۱۹۸۹ گذر کرده است.",
+    "source": "ناسا · مأموریت ویجر",
+    "referenceUrl": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "imageKey": "science"
+  },
+  {
+    "id": 217,
+    "category": "ASTRONOMY",
+    "difficulty": 5,
+    "question": "ویجر ۱ در کدام سال وارد فضای میان‌ستاره‌ای شد؟",
+    "options": [
+      "۲۰۱۲",
+      "۱۹۹۰",
+      "۲۰۰۴",
+      "۲۰۱۸"
+    ],
+    "correctIndex": 0,
+    "explanation": "ویجر ۱ در ۲۵ اوت ۲۰۱۲ از هلیوسفر خارج شد و نخستین ابزار ساختهٔ بشر در فضای میان‌ستاره‌ای گردید.",
+    "source": "ناسا · ویجر ۱",
+    "referenceUrl": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "imageKey": "science"
+  },
+  {
+    "id": 218,
+    "category": "ASTRONOMY",
+    "difficulty": 2,
+    "question": "کدام قمر مریخ بزرگ‌تر و نزدیک‌تر به این سیاره است؟",
+    "options": [
+      "فوبوس",
+      "دیموس",
+      "آیو",
+      "اروپا"
+    ],
+    "correctIndex": 0,
+    "explanation": "فوبوس قمر درونی و بزرگ‌تر مریخ است و به‌آرامی به سوی این سیاره نزدیک‌تر می‌شود.",
+    "source": "ناسا · حقایق مریخ",
+    "referenceUrl": "https://science.nasa.gov/mars/facts/",
+    "imageKey": "science"
+  },
+  {
+    "id": 219,
+    "category": "ASTRONOMY",
+    "difficulty": 4,
+    "question": "جو مریخ عمدتاً از کدام گاز تشکیل شده است؟",
+    "options": [
+      "دی‌اکسید کربن",
+      "اکسیژن",
+      "نیتروژن",
+      "هیدروژن"
+    ],
+    "correctIndex": 0,
+    "explanation": "اتمسفر بسیار نازک مریخ بیشتر از دی‌اکسید کربن و مقدار کمی نیتروژن و آرگون تشکیل شده است.",
+    "source": "ناسا · حقایق مریخ",
+    "referenceUrl": "https://science.nasa.gov/mars/facts/",
+    "imageKey": "science"
+  },
+  {
+    "id": 220,
+    "category": "BIOLOGY",
+    "difficulty": 5,
+    "question": "نهنگ آبی عمدتاً از کدام موجود ریز تغذیه می‌کند؟",
+    "options": [
+      "کریل و سخت‌پوستان ریز",
+      "ماهی‌های بزرگ",
+      "جلبک‌های سطحی",
+      "اختاپوس‌ها"
+    ],
+    "correctIndex": 0,
+    "explanation": "نهنگ آبی با صفحه‌های استخوانی دهانش آب را فیلتر می‌کند و هر روز مقدار زیادی کریل می‌خورد.",
+    "source": "بریتانیکا · نهنگ آبی",
+    "referenceUrl": "https://www.britannica.com/animal/blue-whale",
+    "imageKey": "nature"
+  },
+  {
+    "id": 221,
+    "category": "BIOLOGY",
+    "difficulty": 6,
+    "question": "قلب نهنگ آبی معمولاً حدود چه وزنی دارد؟",
+    "options": [
+      "حدود ۱۸۰ کیلوگرم",
+      "حدود ۵ کیلوگرم",
+      "حدود ۲ تن",
+      "حدود ۵۰ گرم"
+    ],
+    "correctIndex": 0,
+    "explanation": "قلب نهنگ آبی که بزرگ‌ترین قلب جانوران است، معمولاً در حدود ۱۸۰ کیلوگرم وزن دارد.",
+    "source": "بریتانیکا · نهنگ آبی",
+    "referenceUrl": "https://www.britannica.com/animal/blue-whale",
+    "imageKey": "nature"
+  },
+  {
+    "id": 222,
+    "category": "BIOLOGY",
+    "difficulty": 4,
+    "question": "اختاپوس از چند بازو برخوردار است؟",
+    "options": [
+      "۶",
+      "۸",
+      "۱۰",
+      "۱۲"
+    ],
+    "correctIndex": 1,
+    "explanation": "نام اختاپوس از واژهٔ یونانی به معنای «هشت‌پا» آمده و این جانور هشت بازو دارد.",
+    "source": "بریتانیکا · اختاپوس",
+    "referenceUrl": "https://www.britannica.com/science/How-Many-Hearts-Does-an-Octopus-Have",
+    "imageKey": "nature"
+  },
+  {
+    "id": 223,
+    "category": "GEOGRAPHY",
+    "difficulty": 3,
+    "question": "بر اساس فهرست منابع مرجع جغرافیایی، کدام رود در ردهٔ نخست طولانی‌ترین رودهای جهان قرار می‌گیرد؟",
+    "options": [
+      "نیل",
+      "آمازون",
+      "یانگ‌تسه",
+      "می‌سی‌سی‌پی"
+    ],
+    "correctIndex": 0,
+    "explanation": "منابع مرجعی چون بریتانیکا نیل را با حدود ۶٬۶۵۰ کیلومتر طولانی‌ترین رود جهان می‌دانند، هرچند اندازه‌گیری آمازون محل بحث پژوهشی است.",
+    "source": "بریتانیکا · طولانی‌ترین رودها",
+    "referenceUrl": "https://www.britannica.com/science/worlds-longest-rivers-2225894",
+    "imageKey": "nature"
+  },
+  {
+    "id": 224,
+    "category": "GEOGRAPHY",
+    "difficulty": 2,
+    "question": "بزرگ‌ترین رود جهان از نظر حجم آبی که حمل می‌کند کدام است؟",
+    "options": [
+      "نیل",
+      "آمازون",
+      "دانوب",
+      "گنگ"
+    ],
+    "correctIndex": 1,
+    "explanation": "آمازون با اختلاف زیاد پرآب‌ترین رود کرهٔ زمین است و سالانه حجم عظیمی از آب شیرین را به اقیانوس اطلس می‌ریزد.",
+    "source": "بریتانیکا · رودآمازون",
+    "referenceUrl": "https://www.britannica.com/science/worlds-longest-rivers-2225894",
+    "imageKey": "nature"
+  },
+  {
+    "id": 225,
+    "category": "GEOGRAPHY",
+    "difficulty": 5,
+    "question": "صخرهٔ مرجانی بزرگ در سواحل کدام ایالت استرالیا گسترده شده است؟",
+    "options": [
+      "کوئینزلند",
+      "ویکتوریا",
+      "تاسمانی",
+      "استرالیای غربی"
+    ],
+    "correctIndex": 0,
+    "explanation": "این سامانهٔ مرجانی در امتداد سواحل شمال‌شرقی ایالت کوئینزلند کشیده شده است.",
+    "source": "بریتانیکا · صخرهٔ مرجانی بزرگ",
+    "referenceUrl": "https://www.britannica.com/place/Great-Barrier-Reef",
+    "imageKey": "nature"
+  },
+  {
+    "id": 226,
+    "category": "INVENTIONS",
+    "difficulty": 4,
+    "question": "مندلیف در جدول خود وجود کدام سه عنصر کشف‌نشده را پیش‌بینی کرد؟",
+    "options": [
+      "اسکاندیم، گالیم و ژرمانیوم",
+      "هلیم، نئون و آرگون",
+      "رادیم، پولونیم و اورانیم",
+      "طلا، نقره و مس"
+    ],
+    "correctIndex": 0,
+    "explanation": "مندلیف باگذاشتن جای خالی در جدول، خواص اسکاندیم، گالیم و ژرمانیوم را پیش از کشفشان پیش‌بینی نمود.",
+    "source": "بریتانیکا · جدول تناوبی",
+    "referenceUrl": "https://www.britannica.com/story/when-was-the-periodic-table-invented",
+    "imageKey": "science"
+  },
+  {
+    "id": 227,
+    "category": "INVENTIONS",
+    "difficulty": 5,
+    "question": "کدام یک از اعضای خانوادهٔ کوری برندهٔ جایزهٔ نوبل شیمی ۱۹۳۵ شد؟",
+    "options": [
+      "ایرن ژولیو-کوری",
+      "ماری کوری",
+      "پیر کوری",
+      "اوه کوری"
+    ],
+    "correctIndex": 0,
+    "explanation": "ایرن ژولیو-کوری به همراه همسرش فردریک ژولیو برای ساخت عنصرهای پرتوزای مصنوعی برندهٔ نوبل شیمی ۱۹۳۵ شد.",
+    "source": "بنیاد نوبل · زنان برندهٔ جایزهٔ نوبل",
+    "referenceUrl": "https://www.nobelprize.org/prizes/lists/nobel-prize-awarded-women/",
+    "imageKey": "science"
+  },
+  {
+    "id": 228,
+    "category": "INVENTIONS",
+    "difficulty": 4,
+    "question": "ماری کوری جایزهٔ نوبل شیمی ۱۹۱۱ را برای کشف کدام دو عنصر دریافت کرد؟",
+    "options": [
+      "رادیم و پولونیم",
+      "اکسیژن و هیدروژن",
+      "آهن و نیکل",
+      "کلر و سدیم"
+    ],
+    "correctIndex": 0,
+    "explanation": "کار او بر جداسازی رادیم و شناسایی پولونیم، بنیانپژوهش پرتوزایی را استوار کرد.",
+    "source": "بنیاد نوبل · زنان برندهٔ جایزهٔ نوبل",
+    "referenceUrl": "https://www.nobelprize.org/prizes/lists/nobel-prize-awarded-women/",
+    "imageKey": "science"
+  },
+  {
+    "id": 229,
+    "category": "IRAN_HISTORY",
+    "difficulty": 2,
+    "question": "تخت جمشید (پرسپولیس) توسط کدام پادشاه هخامنشی بنیان نهاده شد؟",
+    "options": [
+      "داریوش بزرگ",
+      "کوروش بزرگ",
+      "خشایارشا",
+      "اردشیر یکم"
+    ],
+    "correctIndex": 0,
+    "explanation": "ساخت سکوی عظیم پرسپولیس حدود سال ۵۱۸ پیش از میلاد به فرمان داریوش یکم آغاز شد و جانشینانش آن را تکمیل کردند.",
+    "source": "یونسکو · تخت جمشید",
+    "referenceUrl": "https://whc.unesco.org/en/list/114/",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 230,
+    "category": "IRAN_HISTORY",
+    "difficulty": 3,
+    "question": "میدان نقش جهان اصفهان در سدهٔ هفدهم به دستور کدام شاه صفوی ساخته شد؟",
+    "options": [
+      "شاه عباس یکم",
+      "شاه اسماعیل یکم",
+      "شاه صفی",
+      "نادرشاه"
+    ],
+    "correctIndex": 0,
+    "explanation": "شاه عباس یکم میدانی وسیع با چهار بنای مهم پیرامون آن ساخت که امروزه در فهرست میراث جهانی یونسکو ثبت است.",
+    "source": "یونسکو · میدان امام اصفهان",
+    "referenceUrl": "https://whc.unesco.org/en/list/115/",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 231,
+    "category": "IRAN_HISTORY",
+    "difficulty": 3,
+    "question": "شهر تاریخی یزد به‌خاطر کدام سامانهٔ سنتی تأمین آب و معماری خشتی در یونسکو ثبت شده است؟",
+    "options": [
+      "قنات و بادگیر",
+      "سدهای بتنی",
+      "آبراهه‌های رومی",
+      "چشمه‌های جوشان"
+    ],
+    "correctIndex": 0,
+    "explanation": "یزد بزرگ‌ترین شهر خشتی زندهٔ جهان است و آب آن از دیرباز به‌وسیلهٔ قنات تأمین می‌شده است.",
+    "source": "یونسکو · شهر تاریخی یزد",
+    "referenceUrl": "https://whc.unesco.org/en/decisions/6890/",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 232,
+    "category": "IRAN_HISTORY",
+    "difficulty": 4,
+    "question": "«چهارباغ» به‌عنوان اصل هندسی پایه‌ای باغ ایرانی نخستین بار در کدام مجموعهٔ شاهنشاهی نمود یافت؟",
+    "options": [
+      "پاسارگاد",
+      "تخت جمشید",
+      "کاخ سعدآباد",
+      "باغ فین"
+    ],
+    "correctIndex": 0,
+    "explanation": "باغ کاخ کوروش در پاسارگاد نخستین نمونهٔ کامل‌شدهٔ الگوی چهارباغ به شمار می‌رود که بیش از دو هزار سال دوام آورده است.",
+    "source": "یونسکو · باغ ایرانی",
+    "referenceUrl": "https://whc.unesco.org/en/decisions/4297",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 233,
+    "category": "IRAN_HISTORY",
+    "difficulty": 4,
+    "question": "سامانهٔ «قنات ایرانی» چگونه آب را به مناطق خشک می‌رساند؟",
+    "options": [
+      "با پمپ‌های بادی",
+      "با نیروی جاذبه در تونل‌های زیرزمینی",
+      "با لوله‌های مسی پرفشار",
+      "با حمل تانکر"
+    ],
+    "correctIndex": 1,
+    "explanation": "قنات آب سفرهٔ زیرزمینی را از طریق تونلی با شیب ملایم و تنها با نیروی جاذبه تا روستا و باغ‌ها جریان می‌دهد.",
+    "source": "یونسکو · قنات ایرانی",
+    "referenceUrl": "https://whc.unesco.org/en/list/1506/",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 234,
+    "category": "PERSIAN_LIT",
+    "difficulty": 3,
+    "question": "شاهنامهٔ فردوسی تقریباً دربرگیرندهٔ چند بیت است و در سال ۱۰۱۰ میلادی به پایان رسید؟",
+    "options": [
+      "نزدیک به ۶۰ هزار بیت",
+      "نزدیک به ۱۰ هزار بیت",
+      "نزدیک به ۱۵۰ هزار بیت",
+      "نزدیک به ۱ هزار بیت"
+    ],
+    "correctIndex": 0,
+    "explanation": "شاهنامه حماسهٔ ملی ایرانیان با نزدیک به ۶۰ هزار بیت است که روایت پادشاهان ایران را از روزگار اساطیری تا سدهٔ هفتم میلادی دربرمی‌گیرد.",
+    "source": "بریتانیکا · شاهنامه",
+    "referenceUrl": "https://www.britannica.com/topic/Shah-nameh",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 235,
+    "category": "PERSIAN_LIT",
+    "difficulty": 4,
+    "question": "شاهنامهٔ فردوسی برای کدام فرمانروا سروده شد؟",
+    "options": [
+      "سلطان محمود غزنوی",
+      "شاه عباس یکم",
+      "داریوش بزرگ",
+      "امیرکبیر"
+    ],
+    "correctIndex": 0,
+    "explanation": "فردوسی سرودن شاهنامه را برای سلطان محمود غزنوی آغاز و در سال ۱۰۱۰ میلادی به پایان رساند.",
+    "source": "بریتانیکا · شاهنامه",
+    "referenceUrl": "https://www.britannica.com/topic/Shah-nameh",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 236,
+    "category": "IRAN_HISTORY",
+    "difficulty": 5,
+    "question": "کدام یک از باغ‌های زیر بخشی از مجموعهٔ «باغ ایرانی» ثبت‌شده در یونسکو نیست؟",
+    "options": [
+      "باغ دولت‌آباد یزد",
+      "باغ عباس‌آباد بهشهر",
+      "باغ شازده ماهان",
+      "باغ لاله‌زار تهران"
+    ],
+    "correctIndex": 3,
+    "explanation": "باغ ایرانی شامل ۹ باغ از جمله دولت‌آباد، عباس‌آباد و شازده ماهان است؛ لاله‌زار بخشی از این فهرست نیست.",
+    "source": "یونسکو · باغ ایرانی",
+    "referenceUrl": "https://whc.unesco.org/en/decisions/4297",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 237,
+    "category": "IRAN_HISTORY",
+    "difficulty": 5,
+    "question": "شهر تاریخی یزد در کدام سال در فهرست میراث جهانی یونسکو ثبت شد؟",
+    "options": [
+      "۲۰۱۷",
+      "۲۰۱۱",
+      "۲۰۱۶",
+      "۱۹۷۹"
+    ],
+    "correctIndex": 0,
+    "explanation": "شهر تاریخی یزد در نشست چهل‌ویکم کمیتهٔ میراث جهانی در سال ۲۰۱۷ ثبت شد.",
+    "source": "یونسکو · شهر تاریخی یزد",
+    "referenceUrl": "https://whc.unesco.org/en/decisions/6890/",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 238,
+    "category": "IRAN_HISTORY",
+    "difficulty": 4,
+    "question": "کدام پادشاه هخامنشی بنیان‌گذار مجتمع کاخ‌های پاسارگاد بود؟",
+    "options": [
+      "کوروش بزرگ",
+      "داریوش بزرگ",
+      "خشایارشا",
+      "کامبوجیه دوم"
+    ],
+    "correctIndex": 0,
+    "explanation": "پاسارگاد نخستین پایتخت هخامنشیان بود که توسط کوروش بزرگ در سدهٔ ششم پیش از میلاد ساخته شد.",
+    "source": "یونسکو · باغ ایرانی",
+    "referenceUrl": "https://whc.unesco.org/en/decisions/4297",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 239,
+    "category": "WORLD_HISTORY",
+    "difficulty": 2,
+    "question": "ماچو پیچو در کدام کشور و متعلق به کدام تمدن است؟",
+    "options": [
+      "پرو · اینکا",
+      "مکزیک · مایا",
+      "مکزیک · آزتک",
+      "بولیوی · سومر"
+    ],
+    "correctIndex": 0,
+    "explanation": "ماچو پیچو شهرک کوهستانی اینکاها در رشته‌کوه آند در پرو است و در سال ۱۹۸۳ در فهرست یونسکو ثبت شد.",
+    "source": "بریتانیکا · ماچو پیچو",
+    "referenceUrl": "https://www.britannica.com/place/Machu-Picchu",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 240,
+    "category": "WORLD_HISTORY",
+    "difficulty": 3,
+    "question": "دیوار بزرگ چین در کدام سده به‌صورت یک سامانهٔ پیوستهٔ دفاعی متصل شد؟",
+    "options": [
+      "سدهٔ سوم پیش از میلاد",
+      "سدهٔ پانزدهم میلادی",
+      "سدهٔ نهم میلادی",
+      "سدهٔ نوزدهم میلادی"
+    ],
+    "correctIndex": 0,
+    "explanation": "امپراتور شی هوانگ‌دی در سدهٔ سوم پیش از میلاد بخش‌های پیشین دیوار را به یک شبکهٔ دفاعی یکپارچه پیوند داد.",
+    "source": "بریتانیکا · دیوار بزرگ چین",
+    "referenceUrl": "https://www.britannica.com/topic/Great-Wall-of-China",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 241,
+    "category": "WORLD_HISTORY",
+    "difficulty": 5,
+    "question": "دیوار بزرگ چین در چه سالی در فهرست میراث جهانی یونسکو ثبت شد؟",
+    "options": [
+      "۱۹۸۷",
+      "۱۹۷۹",
+      "۲۰۰۳",
+      "۲۰۱۱"
+    ],
+    "correctIndex": 0,
+    "explanation": "یونسکو دیوار بزرگ چین را در سال ۱۹۸۷ به‌عنوان میراث فرهنگی جهانی ثبت کرد.",
+    "source": "بریتانیکا · دیوار بزرگ چین",
+    "referenceUrl": "https://www.britannica.com/topic/Great-Wall-of-China",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 242,
+    "category": "CULTURE_ART",
+    "difficulty": 2,
+    "question": "تابلوی «مونالیزا» اثر کدام هنرمند رنسانس است؟",
+    "options": [
+      "لئوناردو داوینچی",
+      "میکل‌آنژ",
+      "رافائل",
+      "ون گوگ"
+    ],
+    "correctIndex": 0,
+    "explanation": "لئوناردو داوینچی کار نقاشی مونالیزا را حدود ۱۵۰۳ آغاز کرد و این اثر امروزه در موزهٔ لوور نگهداری می‌شود.",
+    "source": "بریتانیکا · مونالیزا",
+    "referenceUrl": "https://www.britannica.com/topic/Mona-Lisa-painting",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 243,
+    "category": "CULTURE_ART",
+    "difficulty": 3,
+    "question": "تکنیک «سفوماتو» که در مونالیزا به‌کار رفته، به چه معناست؟",
+    "options": [
+      "لایه‌های نازک رنگ روغن برای نرم کردن مرز نور و سایه",
+      "تراشیدن سنگ مرمر",
+      "رنگ‌آمیزی با آبرنگ روی کاغذ",
+      "حکاکی روی چوب"
+    ],
+    "correctIndex": 0,
+    "explanation": "سفوماتو با پوشاندن تدریجی لایه‌های شفاف روغنی، مرزهای تند را محو می‌کند و چهره را نرم و حجیم نشان می‌دهد.",
+    "source": "بریتانیکا · مونالیزا",
+    "referenceUrl": "https://www.britannica.com/topic/Mona-Lisa-painting",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 244,
+    "category": "CULTURE_ART",
+    "difficulty": 4,
+    "question": "تابلوی «شب پرستاره» را چه کسی و در چه سالی کشید؟",
+    "options": [
+      "ون گوگ، ۱۸۸۹",
+      "مونه، ۱۸۷۲",
+      "پیکاسو، ۱۹۳۷",
+      "داوینچی، ۱۵۰۳"
+    ],
+    "correctIndex": 0,
+    "explanation": "وینسنت ون گوگ این اثر را در سال ۱۸۸۹ بر پایهٔ مشاهده از پنجره و خیال خود در آسایشگاه سنت‌پل دو موسول کشید.",
+    "source": "بریتانیکا · شب پرستاره",
+    "referenceUrl": "https://www.britannica.com/art/painting",
+    "imageKey": "heritage"
+  },
+  {
+    "id": 245,
+    "category": "CULTURE_ART",
+    "difficulty": 5,
+    "question": "موزهٔ لوور تابلوی مونالیزا را در کدام شهر نگهداری می‌کند؟",
+    "options": [
+      "پاریس",
+      "رم",
+      "فلورانس",
+      "لندن"
+    ],
+    "correctIndex": 0,
+    "explanation": "مونالیزا از سدهٔ شانزدهم به‌تدریج به مجموعهٔ سلطنتی فرانسه پیوست و امروزه در موزهٔ لوور پاریس است.",
+    "source": "بریتانیکا · مونالیزا",
+    "referenceUrl": "https://www.britannica.com/topic/Mona-Lisa-painting",
+    "imageKey": "heritage"
+  }
+]

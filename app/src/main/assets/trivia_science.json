@@ -92,7 +92,7 @@
   {
     "id": 7,
     "category": "PHYSICS",
-    "difficulty": 7,
+    "difficulty": 6,
     "question": "کدام ذره بدون بار الکتریکی در هسته اتم قرار دارد؟",
     "options": [
       "پروتون",
@@ -197,7 +197,7 @@
   {
     "id": 14,
     "category": "CHEMISTRY",
-    "difficulty": 7,
+    "difficulty": 6,
     "question": "تبدیل مستقیم جامد به گاز چه نام دارد؟",
     "options": [
       "میعان",
@@ -632,7 +632,7 @@
   {
     "id": 43,
     "category": "PHILOSOPHY",
-    "difficulty": 7,
+    "difficulty": 6,
     "question": "در آزمایش فکری «اتاق چینی» جان سرل، چه پرسشی مطرح می‌شود؟",
     "options": [
       "تفاوت اجرای نماد با فهم واقعی",

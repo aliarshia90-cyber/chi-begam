@@ -90,7 +90,9 @@ data class TriviaQuestion(
     val options: List<String>,
     val correctIndex: Int,
     val explanation: String,
-    val source: String = ""
+    val source: String = "",
+    val referenceUrl: String = "",
+    val imageKey: String = ""
 )
 
 // ─── Progression: Achievements & Missions ───────────────────────────────────
