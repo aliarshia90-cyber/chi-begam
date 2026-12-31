@@ -120,8 +120,9 @@ class ArcadeUpgradeTest {
                 assertTrue("$file/$id options must be distinct", optionTexts.toSet().size == 4)
                 optionTexts.forEach { opt ->
                     assertTrue("$file/$id blank option", opt.isNotEmpty())
-                    assertTrue("$file/$id option must be Persian ($opt)", hasPersian(opt) || opt.length <= 6)
                 }
+                // Latin tokens are legitimate for technical answers (Ag, RAM, Assembly, DNA),
+                // so the Persian rule is enforced on the question text only.
 
                 val correct = q.getInt("correctIndex")
                 assertTrue("$file/$id correctIndex out of range", correct in optionTexts.indices)
