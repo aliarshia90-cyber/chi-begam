@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
+  issues: write
 
 concurrency:
   group: android-ci-${{ github.workflow }}-${{ github.ref }}
@@ -46,7 +48,31 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Run unit tests
-        run: ./gradlew --no-daemon testDebugUnitTest
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest 2>&1 | tee gradle-test.log
+
+      - name: Publish build diagnostics to pull request
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          if [ -z "${PR_NUMBER}" ]; then
+            PR_NUMBER=$(gh pr list --head "${GITHUB_REF_NAME}" --state open --json number -q '.[0].number' || true)
+          fi
+          if [ -z "${PR_NUMBER}" ]; then
+            echo "No pull request found for branch ${GITHUB_REF_NAME}; diagnostics stay in the run log."
+            exit 0
+          fi
+          {
+            echo "### CI diagnostics (Gradle unit-test step)"
+            echo '```text'
+            grep -E "e: file|error:|FAILED|What went wrong|Execution failed|Compilation error|Unresolved reference" gradle-test.log | head -n 120 || tail -n 80 gradle-test.log
+            echo '```'
+          } > ci-diagnostics.md
+          gh pr comment "${PR_NUMBER}" --body-file ci-diagnostics.md || true
 
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
