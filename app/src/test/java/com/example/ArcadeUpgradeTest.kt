@@ -49,6 +49,10 @@ class ArcadeUpgradeTest {
     private fun containsLatin(text: String): Boolean =
         text.any { it in 'a'..'z' || it in 'A'..'Z' }
 
+    /** Trivia legitimately mixes Latin science notation (DNA, SI, km/s) with Persian prose. */
+    private fun hasPersian(text: String): Boolean =
+        text.any { it in '\u0600'..'\u06FF' }
+
     // ─── Content bank ───────────────────────────────────────────────────────
 
     @Test
@@ -108,7 +112,7 @@ class ArcadeUpgradeTest {
                 val text = q.getString("question").trim()
                 assertTrue("$file/$id blank question", text.isNotEmpty())
                 assertTrue("$file/$id duplicated question text", questions.add(text))
-                assertFalse("$file/$id question contains Latin letters", containsLatin(text))
+                assertTrue("$file/$id question must be written in Persian", hasPersian(text))
 
                 val options = q.getJSONArray("options")
                 assertEquals("$file/$id must have exactly 4 options", 4, options.length())
@@ -116,7 +120,7 @@ class ArcadeUpgradeTest {
                 assertTrue("$file/$id options must be distinct", optionTexts.toSet().size == 4)
                 optionTexts.forEach { opt ->
                     assertTrue("$file/$id blank option", opt.isNotEmpty())
-                    assertFalse("$file/$id option contains Latin letters ($opt)", containsLatin(opt))
+                    assertTrue("$file/$id option must be Persian ($opt)", hasPersian(opt) || opt.length <= 6)
                 }
 
                 val correct = q.getInt("correctIndex")

@@ -71,6 +71,12 @@ jobs:
             echo '```text'
             grep -E "e: file|error:|FAILED|What went wrong|Execution failed|Compilation error|Unresolved reference" gradle-test.log | head -n 120 || tail -n 80 gradle-test.log
             echo '```'
+            if ls app/build/test-results/testDebugUnitTest/*.xml >/dev/null 2>&1; then
+              echo "### Failing test details"
+              echo '```text'
+              grep -h -m 40 -A 4 "<failure" app/build/test-results/testDebugUnitTest/*.xml | head -n 200 || true
+              echo '```'
+            fi
           } > ci-diagnostics.md
           gh pr comment "${PR_NUMBER}" --body-file ci-diagnostics.md || true
 
