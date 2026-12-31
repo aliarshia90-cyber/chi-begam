@@ -111,6 +111,32 @@ enum class GameMode(
         primaryColor = ModeHybridBlue,
         darkColor = ModeHybridBlueDark,
         softColor = ModeHybridBlueSoft
+    ),
+
+    // v7 arcade modes (own hubs/screens rather than the classic letter-wheel engine).
+    MEMORY_MATCH(
+        titleFa = "چالش حافظه",
+        subtitleFa = "جفت‌سازی کارت‌های نمادین در سه سطح سختی",
+        totalCount = 3,
+        primaryColor = Color(0xFFA855F7),
+        darkColor = Color(0xFF7E22CE),
+        softColor = Color(0xFFE9D5FF)
+    ),
+    SPOT_DIFFERENCE(
+        titleFa = "پیدا کردن تفاوت‌ها",
+        subtitleFa = "یافتن تفاوت‌های پنهان دو تصویر با زمان محدود",
+        totalCount = 12,
+        primaryColor = Color(0xFF14B8A6),
+        darkColor = Color(0xFF0F766E),
+        softColor = Color(0xFFCCFBF1)
+    ),
+    BLITZ(
+        titleFa = "مسابقه رکورد ۶۰ ثانیه",
+        subtitleFa = "پاسخ سریع به سؤال‌های تأییدشده و شکستن رکورد",
+        totalCount = 1,
+        primaryColor = Color(0xFFF59E0B),
+        darkColor = Color(0xFFB45309),
+        softColor = Color(0xFFFDE68A)
     )
 }
 

@@ -94,6 +94,8 @@ class LevelManager private constructor(
             GameMode.PICTURE_PHRASE -> if (answerLetters.size <= 6) 5 else 4
             GameMode.THREE_CLUES -> if (answerLetters.size <= 5) 5 else 4
             GameMode.HYBRID -> 4
+            // Arcade modes never build a letter wheel; this keeps the `when` exhaustive.
+            GameMode.MEMORY_MATCH, GameMode.SPOT_DIFFERENCE, GameMode.BLITZ -> 4
         }
 
         val normalizedUsed = answerLetters.map { PersianText.normalizeForMatch(it) }.toSet()
